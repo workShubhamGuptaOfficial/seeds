@@ -1,0 +1,299 @@
+<form [formGroup]="ngForm"  *ngIf="!showReport">
+    <div class="row my-4 w-90 mx-0">
+        <div class="col-12 d-flex justify-content-center verticle-content-middle">
+            <div class="main-content-form-wrapper px-0 py-2">
+                <div class="row">
+                    <div class="col-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                                <span class="heading_notofied">{{reportTitle}}</span>
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+
+
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Year</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <input type="text" class="form-control" formControlName="year_range" readonly>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Season</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <input type="text" class="form-control" formControlName="season_name" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Crop Name</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+
+                                    <input type="text" class="form-control" formControlName="crop_name" readonly>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                                <button (click)="goBack()"
+                                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    ← Back
+                                </button>
+
+                                <div class="dropdown float-right export_dropdown">
+                                    <button (click)="myFunction()"
+                                        class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down"
+                                            aria-hidden="true"> </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- rows.length -->
+                    <div class="container-fluid mt-3">
+
+
+                        <div class="card shadow-sm">
+                            <!-- Search Box -->
+                            <!-- placeholder="Search crop / metric / value..." -->
+                            <div class="pl-2 pt-2">
+                                <input type="text" class="form-control w-25" placeholder="Search Variety"
+                                    formControlName="searchText" (input)="applyFilter()" />
+                            </div>
+
+                            <div class="list-wrapper px-4 py-3">
+                                <div class="row d-md-flex ">
+                                    <div class="col-11 col-md-11 py-2 d-flex justify-content-center extra-header">
+                                        {{title}}
+                                    </div>
+                                    <div class="col-1 col-md-1 py-2 d-flex justify-content-center extra-header">
+                                        Unit: Quintal
+                                    </div>
+                                    <div class="col-11 col-md-12 py-2 d-flex justify-content-center extra-header1">
+
+                                        <div class="col-md-4 py-2">
+                                            Year:
+                                            {{ngForm.controls['year_range'].value || ''}}
+                                        </div>
+
+                                        <div class="col-md-4 py-2">
+                                            Season :
+                                            {{ngForm.controls['season_name'].value || ''}}
+                                        </div>
+
+                                        <div class="col-md-4 py-2 text-end">
+                                            As on Date :
+                                            {{ today | date:'dd/MM/yyyy' }}
+                                        </div>
+
+                                    </div>
+                                    <div class="seed-table-container">
+                                        <div class="seed-table-scroll">
+                                            <table class="table table-bordered seed-table mb-0"
+                                                id="fs-download-excel-tables">
+                                                <!-- your table -->
+                                                <thead class="data-row-header text-center">
+                                                    <tr></tr>
+                                                    <tr>
+                                                        <th>S.No.</th>
+                                                        <th>Variety Name</th>
+                                                        <th>Indent</th>
+                                                        <th>Forwarded (Seed Div)</th>
+                                                        <th>Forwarded (ICAR)</th>
+                                                        <th>Target Assigned</th>
+                                                        <th>Direct Indent</th>
+                                                        <th>Direct + National Indent</th>
+                                                        <th>BSP II</th>
+                                                        <th>Inspection</th>
+                                                        <th>Harvesting</th>
+                                                        <th>Intake Register</th>
+                                                        <th>Seed Processing</th>
+                                                        <th>Testing STL</th>
+                                                        <th>STL Approved</th>
+                                                        <th>STL Rejected</th>
+                                                        <th>Availability</th>
+                                                        <th>Tag Generation</th>
+                                                        <th>Allocation (Seed Div)</th>
+                                                        <th>Allocation (State)</th>
+                                                        <th>Lifting</th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <tr *ngFor="let data of rows; let i = index">
+                                                        <td>
+                                                            {{ i + 1 }}
+                                                        </td>
+                                                        <td class="crop-link w-bold text-start">
+                                                            <a (click)="openReport(data?.variety_code,data?.variety_name)"
+                                                                class="text-decoration-none text-primary fw-bold">
+                                                                {{ data?.variety_name }}
+                                                            </a>
+                                                        </td>
+                                                        <td>{{ (data?.metric_data?.indent_by_indenter || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.forwarded_by_seed_div || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.forwarded_by_icar || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.target_assigned_by_pdpc || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.direct_Indent || 0) | number:'1.2-2'
+                                                            }}</td>
+
+                                                        <td>{{ (data?.metric_data?.direct_national_indent || 0) |
+                                                            number:'1.2-2' }}</td>
+                                                        <td>{{ (data?.metric_data?.bsp_two || 0) | number:'1.2-2' }}
+                                                        </td>
+                                                        <td>{{ (data?.metric_data?.inspection_bsp_three || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.harvesting || 0) | number:'1.2-2' }}
+                                                        </td>
+
+                                                        <td>{{ (data?.metric_data?.intake_register || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.seed_processing_register || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.testing_by_stl || 0) | number:'1.2-2'
+                                                            }}</td>
+
+                                                        <td>{{ (data?.metric_data?.stl_report_status_approved || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.stl_report_status_rejected || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.availability_of_seeds || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.tag_generation || 0) | number:'1.2-2'
+                                                            }}</td>
+
+                                                        <td>{{ (data?.metric_data?.allocation_of_seed_by_seed_div || 0)
+                                                            | number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.allocation_of_seed_by_state || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td>{{ (data?.metric_data?.lifting_of_breeder_seed || 0) |
+                                                            number:'1.2-2' }}</td>
+                                                    </tr>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr class="grand-total-row">
+                                                        <td colspan="2" class="text-end">
+                                                            GRAND TOTAL (All Crops)</td>
+                                                        <td class="text-center">{{ (grandTotalData?.indent_by_indenter
+                                                            || 0) | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.forwarded_by_seed_div || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.forwarded_by_icar ||
+                                                            0) | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.target_assigned_by_pdpc || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.direct_Indent || 0)
+                                                            | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.direct_national_indent || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.bsp_two || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.inspection_bsp_three
+                                                            || 0) | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.harvesting || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.intake_register ||
+                                                            0) | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.seed_processing_register || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.testing_by_stl || 0)
+                                                            | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.stl_report_status_approved || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.stl_report_status_rejected || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.availability_of_seeds || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{ (grandTotalData?.tag_generation || 0)
+                                                            | number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.allocation_of_seed_by_seed_div || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.allocation_of_seed_by_state || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                        <td class="text-center">{{
+                                                            (grandTotalData?.lifting_of_breeder_seed || 0) |
+                                                            number:'1.2-2' }}</td>
+
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<div *ngIf="showReport">
+    <app-seed-all-data-merge-report-bspc [pageTitle]="pageTitle" [reportTitle]="reportTitle" [unit]="unit"
+        [year]="ngForm.value.year_of_indent" [season]="ngForm.value.season" [cropData]="selectedCrop"
+        [columns]="columns" (back)="onBack()"></app-seed-all-data-merge-report-bspc>
+</div>

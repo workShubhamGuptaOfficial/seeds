@@ -1,0 +1,455 @@
+<form [formGroup]="ngForm" class="pt-2">
+
+    <div class="main-inventory my-4">
+
+        <!-- ============================= -->
+        <!-- PAGE TITLE -->
+        <!-- ============================= -->
+
+        <span class="title-inventory1">
+            BSP4 Allocation
+        </span>
+
+        <!-- ============================= -->
+        <!-- FILTER SECTION -->
+        <!-- ============================= -->
+
+        <div class="col-12 pb-2 pt-2 pr-0">
+
+            <div class="row card-inventory form-group p-3">
+
+                <!-- LEFT FILTERS -->
+                <div class="col-12 col-lg-10">
+
+                    <div class="row">
+
+                        <!-- YEAR -->
+                        <div class="col-12 col-md-4">
+
+                            <label class="label-inventory required">
+
+                                Year of Indent
+
+                            </label>
+
+                            <select class="form-control input-inventory" formControlName="year">
+
+                                <option value="">
+
+                                    Please Select Year
+
+                                </option>
+
+                                <option *ngFor="let year of yearData" [value]="year.year">
+
+                                    {{ year.year_range }}
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- SEASON -->
+                        <div class="col-12 col-md-4">
+
+                            <label class="label-inventory required">
+
+                                Season
+
+                            </label>
+
+                            <select class="form-control input-inventory" formControlName="season">
+
+                                <option value="">
+
+                                    Select Season
+
+                                </option>
+
+                                <option *ngFor="let seasons of seasonData" [value]="seasons.season">
+
+                                    {{ seasons.season_name }}
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- CROP -->
+                        <div class="col-12 col-md-4">
+
+                            <label class="left-heading required">
+
+                                Crop
+
+                            </label>
+
+                            <div ngbDropdown class="d-inline-block w-100">
+
+                                <button class="btn w-100 toggle-button input-inventory text-start"
+                                    [disabled]="!ngForm.controls['season'].value" ngbDropdownToggle>
+
+                                    {{
+                                    selectCrop &&
+                                    selectCrop.length > 30
+                                    ? (selectCrop.substring(0, 23) + '...')
+                                    : selectCrop
+                                    ? selectCrop
+                                    : 'Select Crop'
+                                    }}
+
+                                </button>
+
+
+
+                                <div class="dropdown-menu w-100" ngbDropdownMenu>
+
+                                    <input type="text" class="form-control px-3" formControlName="crop_text"
+                                        (click)="cropdatatext()">
+
+                                    <button class="dropdown-item" *ngFor="let item of cropData" (click)="crop(item)">
+
+                                        {{ item.crop_name }}
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SEARCH BUTTON -->
+                <div class="col-12 col-lg-2 d-flex align-items-end">
+
+                    <button class="w-100 btn-inventory1 d-flex justify-content-center align-items-center"
+                        (click)="searchData()">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- EXPORT -->
+                <div class="col-12 d-flex justify-content-end mt-3" *ngIf="isSearchClicked">
+
+                    <div class="position-relative">
+
+                        <button class="form-button search" (click)="showExportOptions = !showExportOptions">
+
+                            Export To
+                            &nbsp;
+                            <i class="fa fa-angle-down"></i>
+
+                        </button>
+
+
+
+                        <ul class="dropdown-menu show mt-1" *ngIf="showExportOptions"
+                            style="display:block; position:absolute; right:0;">
+
+                            <li>
+
+                                <a class="dropdown-item" (click)="exportToExcel()">
+
+                                    <img src="assets/icons/excel.jpg" width="20">
+
+                                    &nbsp;
+
+                                    Excel
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ============================= -->
+        <!-- TABLE SECTION -->
+        <!-- ============================= -->
+
+        <div class="col-12 pt-3 pr-0" *ngIf="isSearchClicked">
+
+            <div class="row card-inventory pb-2">
+
+                <!-- SEARCH -->
+                <div class="col-md-3 mb-2">
+
+                    <input type="text" class="form-control" placeholder="Search Variety / BSPC..."
+                        formControlName="global_search" (input)="onSearchChange()" />
+
+                </div>
+
+
+
+                <!-- TABLE -->
+                <div class="col-12">
+
+                    <div class="table-container">
+
+                        <table class="table report-table">
+
+                            <!-- ============================= -->
+                            <!-- TABLE HEADER -->
+                            <!-- ============================= -->
+
+                            <thead>
+
+                                <tr class="data-row-header">
+
+                                    <th>Variety</th>
+
+                                    <th>Year</th>
+
+                                    <th>Type</th>
+
+                                    <th *ngFor="let state of states" [attr.title]="getStateFullName(state)">
+
+                                        {{ state }}
+
+                                    </th>
+
+                                    <th>Total</th>
+
+                                    <th>Production</th>
+
+                                    <th>BSPC Name (Sources)</th>
+
+                                    <th>Surplus</th>
+
+                                    <th>Deficit</th>
+
+                                </tr>
+
+                            </thead>
+
+
+
+                            <!-- ============================= -->
+                            <!-- TABLE BODY -->
+                            <!-- ============================= -->
+
+                            <tbody>
+
+                                <ng-container *ngFor="let v of allData">
+
+                                    <!-- I ROW -->
+                                    <tr class="indent-row">
+
+                                        <td [attr.rowspan]="getRowSpan(v)">
+
+                                            {{ v.variety_name }}
+
+                                        </td>
+
+                                        <td [attr.rowspan]="getRowSpan(v)">
+
+                                            {{ v.year | date:'yyyy' }}
+
+                                        </td>
+
+                                        <td>
+
+                                            <b>I</b>
+
+                                        </td>
+
+                                        <td *ngFor="let state of states">
+
+                                            {{ getIndent(v, state) | number:'1.2-2' }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ getTotal(v) | number:'1.2-2' }}
+
+                                        </td>
+                                        <td>{{ getVarietyTotalProduction(v) | number:'1.2-2' }}</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="text-warning">  {{ getTotal(v) - getVarietyTotalProduction(v) | number:'1.2-2' }}</td>
+
+                                    </tr>
+
+
+
+                                    <!-- A ROWS -->
+                                    <tr *ngFor="let row of getAllocationRows(v)">
+
+                                        <td>
+
+                                            <b>A</b>
+
+                                        </td>
+
+                                        <td *ngFor="let state of states">
+
+                                            {{ row[state] || '' }}
+
+                                        </td>
+
+                                        <td></td>
+
+                                        <td>
+
+                                            {{ getRowProduction(row) | number:'1.2-2' }}
+
+                                        </td>
+
+                                        <td>
+
+                                            {{ row.bspc_name }}
+
+                                        </td>
+
+                                        <td class="text-success">
+
+                                            {{ row.surplus | number:'1.2-2' }}
+
+                                        </td>
+
+                                        <td class="text-danger">
+                                            {{ (row.deficit | number:'1.2-2')}}
+
+                                        </td>
+                                    </tr>
+
+                                </ng-container>
+
+                            </tbody>
+
+
+
+                            <!-- ============================= -->
+                            <!-- TABLE FOOTER -->
+                            <!-- ============================= -->
+
+                            <tfoot class="sticky-footer">
+
+                                <!-- TOTAL INDENT -->
+                                <tr class="total-indent-row">
+
+                                    <td colspan="3">
+
+                                        Total Indent
+
+                                    </td>
+
+                                    <td *ngFor="let state of states">
+
+                                        {{ getGrandTotalIndent(state) | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ getOverallIndent() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ getOverallProduction() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td></td>
+
+                                    <td class="text-success">
+
+                                        {{ getOverallSurplus() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td class="text-danger">
+
+                                        {{ getOverallDeficit() | number:'1.2-2' }}
+
+                                    </td>
+
+                                </tr>
+
+
+
+                                <!-- TOTAL Allocation -->
+                                <tr class="total-production-row">
+
+                                    <td colspan="3">
+
+                                        Total Allocation
+                                    </td>
+
+                                    <td *ngFor="let state of states">
+
+                                        {{ getGrandTotalProduction(state) | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ getOverallProduction() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ getOverallProduction() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td></td>
+
+                                    <td class="text-success">
+
+                                        {{ getOverallSurplus() | number:'1.2-2' }}
+
+                                    </td>
+
+                                    <td class="text-danger">
+
+                                        {{ getOverallDeficit() | number:'1.2-2' }}
+
+                                    </td>
+
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

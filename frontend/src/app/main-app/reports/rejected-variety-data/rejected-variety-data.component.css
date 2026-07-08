@@ -1,0 +1,362 @@
+/* ================= WRAPPER ================= */
+
+.report-wrapper {
+
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 12px;
+    border: 1px solid #d6d6d6;
+
+    background: #fff;
+
+}
+
+/* ================= TABLE SCROLL ================= */
+
+.custom-table-wrapper {
+
+    max-height: calc(100vh - 180px);
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+}
+
+/* ================= TABLE ================= */
+
+.custom-report-table {
+
+    width: max-content;
+    min-width: 1800px;
+
+    margin-bottom: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+}
+
+/* ================= HEADER ================= */
+
+.custom-report-table thead th {
+
+    position: sticky;
+    top: 0;
+    z-index: 99;
+
+    background: #8b3f1f;
+    color: #fff;
+
+    text-align: center;
+    vertical-align: middle;
+
+    padding: 14px 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    border: 1px solid #d7d7d7;
+
+}
+
+/* ================= BODY ================= */
+
+.custom-report-table tbody td {
+
+    padding: 10px 12px;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+    border: 1px solid #e2e2e2;
+
+    background: #fff;
+
+}
+
+/* ================= HOVER ================= */
+
+.custom-report-table tbody tr:hover td {
+
+    background: #fffaf5;
+
+}
+
+/* ================= GROUP HEADER ================= */
+
+.group-header-row td {
+
+    background: linear-gradient(90deg, #fff5ea, #fff);
+
+    border-top: 2px solid #c65f1d !important;
+    border-bottom: 2px solid #e3e3e3 !important;
+
+    padding: 12px 16px !important;
+
+}
+
+/* ================= GROUP CONTENT ================= */
+
+.group-header-content {
+
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+/* ================= BADGES ================= */
+
+.group-badge {
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+/* ================= YEAR BADGE ================= */
+
+.year-badge {
+
+    background: #eef2ff;
+    color: #21409a;
+
+}
+
+/* ================= SEASON BADGE ================= */
+
+.season-badge {
+
+    background: #edf7ed;
+    color: #146c43;
+
+}
+
+/* ================= CROP BADGE ================= */
+
+.crop-badge {
+
+    background: #fff4e8;
+    color: #9a4d00;
+
+}
+
+/* ================= CROP CODE BADGE ================= */
+
+.crop-code-badge {
+
+    background: #fffbe7;
+    color: #8b6b00;
+
+}
+
+/* ================= VARIETY ================= */
+
+.variety-cell {
+
+    min-width: 300px;
+
+    background: #fff7fa !important;
+
+    color: #7b1e4d;
+
+    font-weight: 600;
+
+    text-align: center;
+    vertical-align: middle !important;
+
+}
+
+/* ================= VARIETY CODE ================= */
+
+.variety-code-cell {
+
+    min-width: 150px;
+
+    background: #faf7ff !important;
+
+    color: #53389e;
+
+    font-weight: 600;
+
+    text-align: center;
+    vertical-align: middle !important;
+
+}
+
+/* ================= STATUS ================= */
+
+.status-pill {
+
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+/* ================= SUCCESS ================= */
+
+.success-pill {
+
+    background: #d1f3df;
+    color: #0a7a39;
+
+}
+
+/* ================= DANGER ================= */
+
+.danger-pill {
+
+    background: #ffe1e1;
+    color: #c62828;
+
+}
+
+/* ================= WARNING ================= */
+
+.warning-pill {
+
+    background: #fff2cc;
+    color: #9a6700;
+
+}
+
+/* ================= REASON ================= */
+
+.reason-cell {
+
+    min-width: 240px;
+
+    white-space: normal;
+
+    line-height: 1.5;
+
+}
+
+/* ================= SCROLLBAR ================= */
+
+.custom-table-wrapper::-webkit-scrollbar {
+
+    width: 10px;
+    height: 10px;
+
+}
+
+.custom-table-wrapper::-webkit-scrollbar-thumb {
+
+    background: #b7b7b7;
+
+    border-radius: 20px;
+
+}
+
+.custom-table-wrapper::-webkit-scrollbar-track {
+
+    background: #f1f1f1;
+
+}
+.dropbtn {
+    background-color: #3498DB;
+}
+
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: #2980B9;
+}
+
+.states_detail:nth-child(even) {
+    color: rgb(0, 26, 255);
+}
+
+.left-heading {
+    color: #2329ff;
+}
+
+.search_txt {
+    color: #2329ff;
+}
+.table-responsive {
+    max-height: 590px;   /* table height fix */
+    overflow-y: auto;    /* vertical scroll */
+    overflow-x: auto;    /* horizontal scroll */
+    border: 1px solid #ccc;
+}
+
+/* optional */
+table {
+    min-width: 1600px;   /* horizontal scroll ke liye */
+    border-collapse: collapse;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #8b3f16; /* header color */
+    color: #fff;
+}
+
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: #2980B9;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fffafa;
+    min-width: 160px;
+    overflow: auto;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 777;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown a:hover {
+    background-color: #ddd;
+}
+
+.show {
+    display: block;
+}
+.export_dropdown {
+    position: relative;
+}
+
+.export_dropdown .dropdown-menu {
+    position: absolute;
+    z-index: 9999;
+    min-width: 180px;
+}
+
+/* parent container */

@@ -1,0 +1,243 @@
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+      <div class="main-content-form-wrapper px-0 py-2">
+        <div class="row">
+  
+          <!-- <div class="col-md-12 col-sm-12 pl-4 pb-2">
+            <span class="heading_notofied filting1">List of Seed Testing Laboratory</span>
+          </div> -->
+  
+          <div class="col-12 d-flex justify-content-start mb-0 filting">
+            <button class="filter-btn" (click)="toggleFilter()">
+              <i class="fa fa-filter"></i> Filter Options
+            </button>
+          </div>
+  
+          <div *ngIf="showFilter" class="w-100">
+            <form [formGroup]="ngForm">
+              <div class="col-12 px-4 mt-2">
+                <div class="row">
+  
+                  <!-- State Filter -->
+                  <div class="col-md-4 col-sm-12 mt-2 pl-lg-2 pr-md-0">
+                    <div class="col-md-4 col-sm-12">
+                      <label class="left-heading">State</label>
+                    </div>
+                    <div class="col-md-12 col-sm-12 pr-md-0">
+                      <div ngbDropdown class="d-inline-block w-100">
+                        <button class="btn takeplacholder w-100 crop toggle-button"
+                                id="state"
+                                ngbDropdownToggle
+                                style="text-align: left;font-weight:400;">
+                          {{ selected_state && (selected_state.length > 30)
+                            ? (selected_state.substring(0,30) + '...')
+                            : selected_state ? selected_state : 'Select State' }}
+                        </button>
+  
+                        <div class="dropdown-menu w-100"
+                             ngbDropdownMenu="state"
+                             aria-labelledby="sortMenu">
+                          <input type="text" class="form-control px-4" formControlName="state_text">
+                          <button class="dropdown-item" (click)="clear()">All</button>
+                          <button class="dropdown-item"
+                                  *ngFor="let data of stateData"
+                                  (click)="state_select(data)"
+                                  #dropdownItem
+                                  [attr.data-parent-name]="'state'">
+                            {{ data?.state_name || '' }}
+                          </button>
+                        </div>
+                      </div>
+                      <div class="pl-0 toggle-button" ngbDropdown>
+                        <i class="fa-solid fa-angle-down downicon" (click)="cnClick()"></i>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <!-- District Filter -->
+                  <div class="col-md-4 col-sm-12 mt-2 pr-md-0 d-none">
+                    <div class="col-md-4 col-sm-12">
+                      <label class="left-heading">District</label>
+                    </div>
+                    <div class="col-md-12 col-sm-12 pl-md-0">
+                      <div ngbDropdown class="d-inline-block w-100">
+                        <button class="btn takeplacholder w-100 crop toggle-button"
+                                [ngClass]="disabledfield ? 'disabledfield' : ''"
+                                id="district"
+                                ngbDropdownToggle
+                                style="text-align: left;">
+                          {{ selected_district && (selected_district.length > 30)
+                            ? (selected_district.substring(0,30) + '...')
+                            : selected_district ? selected_district : 'Select District' }}
+                        </button>
+  
+                        <div class="dropdown-menu w-100"
+                             ngbDropdownMenu="district"
+                             aria-labelledby="sortMenu">
+                          <input type="text" class="form-control px-4" formControlName="district_text">
+                          <button class="dropdown-item" (click)="clear()">All</button>
+                          <button class="dropdown-item"
+                                  *ngFor="let data of DistrictData"
+                                  (click)="district_select(data)"
+                                  #dropdownItem
+                                  [attr.data-parent-name]="'district'">
+                            {{ data?.district_name || '' }}
+                          </button>
+                        </div>
+                      </div>
+                      <div class="pl-0 toggle-button" ngbDropdown [ngClass]="disabledfield ? 'disabledfield' : ''">
+                        <i class="fa-solid fa-angle-down downicon" (click)="cdClick()"></i>
+                      </div>
+                    </div>
+                  </div>
+  
+                  <!-- (Search & Clear buttons were commented) -->
+  
+                </div>
+              </div>
+            </form>
+          </div>
+  
+          <!-- Hidden Table for Excel Download -->
+          <table id="excel-table" style="display: none;">
+            <tr><td  [attr.colspan]="2">List of Seed Testing Laboratory</td></tr>
+            <tr><td [attr.colspan]="2">selected State Name</td>
+              <!-- <td>District</td> -->
+            </tr>
+            <tr><td [attr.colspan]="2">{{ selected_state || 'NA' }}</td>
+              <!-- <td>{{ selected_district || 'NA' }}</td> -->
+            </tr>
+            <tr></tr>
+            <thead>
+              <tr>
+                <th scope="col" class="col-md-1 sn-report">S/N</th>
+                <th scope="col" class="col-md-2">Name of Seed Testing Laboratory</th>
+                <th scope="col" class="col-md-2">Short Name</th>
+                <th scope="col" class="col-md-2">State</th>
+                <!-- <th scope="col" class="col-md-3">District</th> -->
+                <th scope="col" class="col-md-2">Address</th>
+                <th scope="col" class="col-md-2">Contact Person Name</th>
+                <th scope="col" class="col-md-2">Contact Person Designation</th>
+                <th scope="col" class="col-md-2">Mobile Number</th>
+                <th scope="col" class="col-md-2">Email Address</th>
+                <th scope="col" class="col-md-2">Status</th>
+              </tr>
+            </thead>
+            <tbody *ngFor="let data of completeData; let dataIndex=index">
+              <tr>
+                <td class="sn-td-report"><span>{{ dataIndex + 1 }}.</span></td>
+                <td><span>{{ data?.lab_name || 'NA' }}</span></td>
+                <td><span>{{ data?.short_name || 'NA' }}</span></td>
+                <td><span>{{ data?.m_district?.state_name || 'NA' }}</span></td>
+                <!-- <td><span>{{ data?.m_district?.district_name || 'NA' }}</span></td> -->
+                <td><span>{{ data?.address || 'NA' }}</span></td>
+                <td><span>{{ data?.contact_person_name || 'NA' }}</span></td>
+                <td><span>{{ data?.m_designation?.name || 'NA' }}</span></td>
+                <td><span>{{ data?.mobile_number || 'NA' }}</span></td>
+                <td><span>{{ data?.email || 'NA' }}</span></td>
+                <td>
+                  <span>{{ data?.is_active && data.is_active == 1 ? 'ACTIVE' : 'INACTIVE' }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- Hidden table end -->
+  
+          <!-- Visible Table -->
+          <div class="col-12 px-4" >
+            <div class="list-wrapper px-4 py-3">
+  
+              <div class="row d-md-flex data-row-header extra-header">
+                <div class="col-12 col-md-12 py-3 d-flex justify-content-between align-items-center text-white">
+                  <div class="mx-auto">List of Seed Testing Laboratory</div>
+                  <div>(Total: {{ totalIndenters }})</div>
+                </div>
+              </div>
+  
+              <div class="col-12 pt-3">
+                <div class="search-export-container mb-2">
+                  <input type="text"
+                         class="form-control search-input input1"
+                         placeholder="Search"
+                         [(ngModel)]="searchText"
+                         (input)="onSearch()" />
+  
+                  <div class="dropdown float-right export_dropdown drop1">
+                    <button type="button" (click)="myFunction()"
+                            class="form-button search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-0"
+                            style="font-size: 87%;">
+                      Export To &nbsp;<i class="fa fa-angle-down"></i>
+                    </button>
+                    <div id="myDropdown" class="dropdown-content">
+                      <a (click)="download()">
+                        <img src="assets/icons/pdf-icon.png" width="20" height="20"> PDF
+                      </a>
+                      <a (click)="exportexcel()">
+                        <img src="assets/icons/excel.jpg" width="20"> Excel
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+  
+              <br>
+  
+              <div class="row data-row">
+                <table class="table table-bordered table-responsive">
+                  <thead class="height">
+                    <tr class="data-row-header">
+                      <th class="col-md-1 sn-report"><span class="now">S/N </span></th>
+                      <th class="col-md-2"><span class="now">Name of Seed Testing Laboratory</span></th>
+                      <th class="col-md-2"><span class="now">Short Name </span></th>
+                      <th class="col-md-2"><span class="now">State</span></th>
+                      <!-- <th class="col-md-3"><span class="now">District </span></th> -->
+                      <th class="col-md-2"><span class="now">Address</span></th>
+                      <th class="col-md-2"><span class="now">Contact Person Name</span></th>
+                      <th class="col-md-2"><span class="now">Contact Person Designation</span></th>
+                      <th class="col-md-2"><span class="now">Mobile Number</span></th>
+                      <th class="col-md-2"><span class="now">Email ID</span></th>
+                      <th class="col-md-2"><span class="now">Status</span></th>
+                    </tr>
+                  </thead>
+                  <tbody *ngFor="let data of completeData; let dataIndex=index">
+                    <tr>
+                      <td class="sn-td-report">
+                        <span>{{ dataIndex + 1 }}.</span>
+                      </td>
+                      <td><span>{{ data?.lab_name || 'NA' }}</span></td>
+                      <td><span>{{ data?.short_name || 'NA' }}</span></td>
+                      <td><span>{{ data?.m_district?.state_name || 'NA' }}</span></td>
+                      <td><span>{{ data?.m_district?.district_name || 'NA' }}</span></td>
+                      <td><span>{{ data?.address || 'NA' }}</span></td>
+                      <td><span>{{ data?.contact_person_name || 'NA' }}</span></td>
+                      <td><span>{{ data?.m_designation?.name || 'NA' }}</span></td>
+                      <td><span>{{ data?.mobile_number || 'NA' }}</span></td>
+                      <td><span>{{ data?.email || 'NA' }}</span></td>
+                      <td>
+                        <span>{{ data?.is_active && data.is_active == 1 ? 'ACTIVE' : 'INACTIVE' }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+  
+            </div>
+          </div>
+  
+          <div class="col-12 px-3 py-3">
+            <!-- <app-pagination-ui></app-pagination-ui> -->
+          </div>
+  
+          <div *ngIf="completeData && completeData.length < 1"
+               class="px-2 py-3 w-100"
+               style="height: 50px;">
+            <div class="d-flex verticle-content-middle justify-content-center w-100">
+              No Data Found.
+            </div>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </div>
+  

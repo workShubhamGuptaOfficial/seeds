@@ -1,0 +1,190 @@
+<form [formGroup]="ngForm">
+    <div class="row my-4 w-100 mx-0">
+        <div class="col-12 d-flex justify-content-center verticle-content-middle">
+            <div class="main-content-form-wrapper px-0 py-2">
+                <div class="row">
+                    <div class="col-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-12 pl-4 pb-2 pb-md-3" style="font: normal Poppins 600 20px/30px; letter-spacing: 0px; font-weight: bold; font-size: 20px; color: #1C1C1C;">
+                                Bspc Production Report
+                            </div>
+                            <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Year of Indent</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <select class="form-select form-control for-downicon-remove" aria-label="Default select example" formControlName="year_of_indent">
+                                        <option value="" selected disabled>Select Year of Indent</option>
+                                        <option *ngFor="let data of yearsData" [value]="data.year">
+                                            {{ data  ? data.year_name : 'NA'}}</option>
+                                    </select>
+                                        <!-- <div class=" errorMessage"
+                                                *ngIf="submitted || ngForm.controls['year_of_indent'].invalid && (ngForm.controls['year_of_indent'].dirty || ngForm.controls['year_of_indent'].touched)">
+                                                <span *ngIf=" ngForm.controls['year_of_indent'].errors?.['required']">
+                                                    Please Select Year.
+                                                </span>
+                                        </div> -->
+                                    <div class="pl-0 toggle-button" ngbDropdown id="crop_group">
+                                        <i class="fa-solid fa-angle-down downicon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                           <div class="col-md-4 pl-2 pl-md-0 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Season</label>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select form-control for-downicon-remove" aria-label="Default select example" formControlName="season">
+                                        <option value="" selected disabled>Select Season</option>
+                                        <option *ngFor="let data of seasonData" [value]="data.season_code">
+                                           {{data.season_name}}</option>
+                                    </select>
+                                        <!-- <div class=" errorMessage" *ngIf="submitted || ngForm.controls['season'].invalid && (ngForm.controls['season'].dirty || ngForm.controls['season'].touched)">
+                                            <span *ngIf=" ngForm.controls['season'].errors?.['required']">
+                                                    Please Select Season.
+                                             </span>
+                                        </div> -->
+                                    <div class="pl-0 toggle-button" ngbDropdown id="crop_group">
+                                        <i class="fa-solid fa-angle-down downicon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Crop Name</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <div ngbDropdown class="d-inline-block w-100">
+                                        <button class="btn takeplacholder w-100 crop toggle-button input-inventory"
+                                            id="crop" 
+                                            ngbDropdownToggle style="text-align: left;">
+                                            {{ selectedCrop?.crop_name || 'Select Crop' }}
+                                        </button>
+
+                                        <div class="dropdown-menu w-100" ngbDropdownMenu="crop"
+                                            aria-labelledby="sortMenu">
+                                            <input type="text" class="form-control px-4" formControlName="search_crop"
+                                                placeholder="Search Crop">
+                                            <button class="dropdown-item" *ngFor="let item of cropData" (click)="selectCrop(item)"
+                                              [value]="item.crop_code">
+                                                {{item.crop_name}}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="pl-0 toggle-button" ngbDropdown>
+                                        <i class="fa-solid fa-angle-down downicon" (click)="cnclick()"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div _ngcontent-cvx-c131="" class="col-12 pt-0 pt-md-4 pl-0 ml-2 search-cancle-button buttons-phone pt-3">
+                              <button _ngcontent-cvx-c131=""  [disabled]="!ngForm.valid"  (click)="onSearch()" class="form-button   search ml-0 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-3" 
+                                    id="searchData"> Search 
+                              </button>
+                              <button _ngcontent-cvx-c131="" (click)="onClear()" class="clear-form-button d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    Clear 
+                              </button>
+                                <div class="dropdown float-right export_dropdown">
+                                    <button (click)="myFunction()" class="form-button  search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-3"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                                        </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt="">Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+                            <div class="col-12 px-3" *ngIf="originalData?.length>0">
+                                <div class="row">
+                                    <div class="col-11">
+                                        <div class="search-export-container mb-2 pt-3 pl-2">
+                                            <input type="text"
+                                                class="form-control search-input"
+                                                placeholder="Search Keyword"
+                                                formControlName="global_search"
+                                                (input)="onSearchChange()">
+                                        </div>
+                                    </div>
+                                    <div class="col-1 pt-3">
+                                        <span>
+                                            Unit:{{(selectedCrop?.crop_code)?(selectedCrop?.crop_code?.includes('A')?'Qt':'Kg'):'-' }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="list-wrapper px-4 py-3">
+                                    <div>
+                                    
+                                        <div class="row data-row">
+                                            <table id="excel-table-data" class="table table-bordered ble-responsive">
+                                                <thead>
+                                                    <tr class="data-row-header">
+                                                        <th scope="col" class="col-md-2">S.No</th>
+                                                        <!-- <th scope="col" class="col-md-2">Crop Name</th> -->
+                                                        <th scope="col" class="col-md-2" >Variety Name</th>
+                                                        <th scope="col" class="col-md-2">Parental Line</th>
+                                                        <th scope="col" class="col-md-3">National Target</th>
+                                                        <th scope="col" class="col-md-2">Direct Indent</th>
+                                                        <th scope="col" class="col-md-3">Total Indent</th>
+                                                        <th scope="col" class="col-md-4">Carry Over</th>
+                                                        <th scope="col" class="col-md-4">Fresh Production</th>
+                                                        <th scope="col" class="col-md-4">Total Production</th>
+                                                        <th scope="col" class="col-md-3">Surplus/Deficit</th>
+                                                        <th scope="col" class="col-md-3">Lifting</th>
+                                                        <th scope="col" class="col-md-3">Lifting Percentage</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody *ngIf="dataToDisplay?.length>0">
+                                                    <ng-container *ngFor="let varietieData of dataToDisplay; let dataIndex=index">
+                                                        <ng-container *ngFor="let varietieLineData of varietieData.lines; let varietyLineIndex=index" >
+                                                            <tr>
+                                                                <td *ngIf=" varietyLineIndex==0 " [rowSpan]="varietieData?.lines?.length" >{{dataIndex+1}}
+                                                                <td *ngIf=" varietyLineIndex==0" [rowSpan]="varietieData?.lines?.length" >{{varietieData?.variety_name}}</td>
+                                                                <td>{{varietieLineData?.parental_line || '-'}}</td>
+                                                                <td class="text-align-center">{{varietieLineData.national_target | number : '1.2-2' || '0' }}</td>
+                                                                <td class="text-align-center">{{varietieLineData.direct_indent | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{ varietieLineData.total_indent | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{varietieLineData.carry_over | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{varietieLineData.fresh_production | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{varietieLineData.total_production | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{ varietieLineData.surplus_difict | number : '1.2-2' || '0'}}</td>
+                                                                <td class="text-align-center">{{ varietieLineData.lifting  | number : '1.2-2' || '0'}}</td>  
+                                                                <td class="text-align-center">{{ varietieLineData.lifting_percentage+'%' }}</td>    
+                                                            </tr>
+                                                        </ng-container>   
+                                                    </ng-container>
+                                                    <tr class="total-record">
+                                                        <td [colSpan]="3" class="grandtotal-label">Grand Total</td>
+                                                        <!-- <td></td>
+                                                        <td></td>
+                                                        <td></td> -->
+                                                        <td class="text-align-center">{{grandTotals.national_target  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.direct_indent  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.total_indent  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.carry_over  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.fresh_production  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.total_production  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.surplus_difict  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.lifting  | number : '1.2-2' || '0'}}</td>
+                                                        <td class="text-align-center">{{grandTotals.lifting_percentage+'%' }}</td>
+
+                                                    </tr>
+                                                </tbody>
+                                                <tr *ngIf="dataToDisplay?.length == 0">
+                                                    <td style = "text-align: center" colspan="8">No Data Found.</td>
+                                                </tr>
+                                            </table>
+                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

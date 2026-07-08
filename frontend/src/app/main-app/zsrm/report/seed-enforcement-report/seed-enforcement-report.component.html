@@ -1,0 +1,212 @@
+<form [formGroup]="ngForm">
+    <div class="row my-4 w-100 mx-0">
+        <div class="col-12 d-flex justify-content-center verticle-content-middle">
+            <div class="main-content-form-wrapper px-0 py-2">
+                <div class="row">
+                    <div class="col-12 col-md-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                                <span class="heading_notofied">SEED ENFORCEMENT DETAILS</span>
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+
+
+                            <div class="col-md-3 pl-2 pt-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading">Year</label>
+                                </div>
+                                <div class="col-11 pr-md-0">
+                                    <ng-multiselect-dropdown [settings]="dropdownSettingsYear"
+                                        [data]="inventoryYearData" formControlName="year_of_indent"
+                                        [placeholder]="'Select Year'">
+                                    </ng-multiselect-dropdown>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-2 buttons-phone">
+                                <button type="button"
+                                    class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-1"
+                                    [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                                <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    Clear
+                                </button>
+
+
+                                <div class="dropdown float-right export_dropdown" *ngIf="row?.length > 0">
+                                    <button (click)="myFunction()"
+                                        class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down"
+                                            aria-hidden="true">
+                                        </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                              width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-12 px-4">
+                                <hr class="separator m-0">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- *ngIf="row?.length > 0"  -->
+                    <div class="col-12 px-4 data-row" *ngIf="row?.length > 0" id="fs-download-excel-tables">
+                        <div class="list-wrapper px-4 py-3">
+                            <div class="row d-md-flex data-row-header extra-header">
+                                <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                                    <div class="fs-title">
+                                        SEED ENFORCEMENT DETAILS
+                                    </div>
+                                    <!-- <div class="fs-unit">
+                                    Unit: Quintal
+                                </div> -->
+                                </div>
+                            </div>
+                            <div class="row data-row">
+                                <div class="table-responsive enforcement-table-wrapper">
+                                    <table class="table table-bordered text-center enforcement-table">
+                                        <thead class="enforcement-header">
+                                            <tr></tr>
+                                            <!-- Group Header Row -->
+                                            <tr class="data-row-header">
+                                                <th rowspan="2">Financial Year</th>
+                                                <th colspan="3">Inspectors</th>
+                                                <th colspan="5">Licensing</th>
+                                                <th colspan="6">Enforcement Action</th>
+                                                <th colspan="3">Conviction</th>
+                                                <th colspan="2">Pending / Forfeiture</th>
+                                            </tr>
+
+                                            <!-- Sub Header Row -->
+                                            <tr class="data-row-header">
+                                                <!-- Inspectors -->
+                                                <th>Seeds Act, 1966</th>
+                                                <th>Seeds Control Order, 1983</th>
+                                                <th>Total Inspectors</th>
+
+                                                <!-- Licensing -->
+                                                <th>New Issued</th>
+                                                <th>Cancelled</th>
+                                                <th>Suspended</th>
+                                                <th>Total at Year End</th>
+                                                <th>Total Licenses</th>
+
+                                                <!-- Enforcement -->
+                                                <th>Samples Drawn</th>
+                                                <th>Sub-Standard</th>
+                                                <th>Dealers (Sub-Std)</th>
+                                                <th>Warning Issued</th>
+                                                <th>Stop Sale Orders</th>
+                                                <th>Cases Filed</th>
+
+                                                <!-- Conviction -->
+                                                <th>Fine</th>
+                                                <th>Imprisonment</th>
+                                                <th>Total Conviction</th>
+
+                                                <!-- Pending -->
+                                                <th>Cases Sub-Judice</th>
+                                                <th>Forfeiture Cases</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr *ngFor="let row of row">
+                                                <td>{{ row.year_range }}</td>
+
+                                                <!-- Inspectors -->
+                                                <td>{{ row.inspectors_seeds_act_1966 }}</td>
+                                                <td>{{ row.inspectors_seeds_control_order_1983 }}</td>
+                                                <td>{{ row.inspectors_total }}</td>
+
+                                                <!-- Licensing -->
+                                                <td>{{ row.new_licenses_issued }}</td>
+                                                <td>{{ row.licenses_cancelled }}</td>
+                                                <td>{{ row.licenses_suspended }}</td>
+                                                <td>{{ row.total_licenses_at_year_end }}</td>
+                                                <td>{{ row.total_licenses }}</td>
+
+                                                <!-- Enforcement -->
+                                                <td>{{ row.samples_drawn }}</td>
+                                                <td>{{ row.samples_sub_standard }}</td>
+                                                <td>{{ row.dealers_sub_standard_seed }}</td>
+                                                <td>{{ row.warning_issued }}</td>
+                                                <td>{{ row.stop_sale_orders }}</td>
+                                                <td>{{ row.cases_filed_in_court }}</td>
+
+                                                <!-- Conviction -->
+                                                <td>{{ row.fine | number:'1.2-2' }}</td>
+                                                <td>{{ row.imprisonment | number:'1.2-2' }}</td>
+                                                <td>{{ row.conviction_total | number:'1.2-2' }}</td>
+
+                                                <!-- Pending -->
+                                                <td>{{ row.cases_sub_judice }}</td>
+                                                <td>{{ row.cases_forfeiture }}</td>
+
+                                            </tr>
+                                            <tr class="total-record" style="opacity:1">
+                                                <td class="total-label-grand" colspan="1"><b>Grand Total</b></td>
+
+                                                <!-- Inspectors -->
+                                                <td>{{ grandTotals?.inspectors_seeds_act_1966 | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.inspectors_seeds_control_order_1983 | number:'1.2-2'
+                                                    }}
+                                                </td>
+                                                <td>{{ grandTotals?.inspectors_total | number:'1.2-2' }}</td>
+
+                                                <!-- Licensing -->
+                                                <td>{{ grandTotals?.new_licenses_issued | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.licenses_cancelled | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.licenses_suspended | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.total_licenses_at_year_end | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.total_licenses | number:'1.2-2' }}</td>
+
+                                                <!-- Enforcement -->
+                                                <td>{{ grandTotals?.samples_drawn | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.samples_sub_standard | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.dealers_sub_standard_seed | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.warning_issued | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.stop_sale_orders | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.cases_filed_in_court | number:'1.2-2' }}</td>
+
+                                                <!-- Conviction -->
+                                                <td>{{ grandTotals?.fine | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.imprisonment | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.conviction_total | number:'1.2-2' }}</td>
+
+                                                <!-- Pending -->
+                                                <td>{{ grandTotals?.cases_sub_judice | number:'1.2-2' }}</td>
+                                                <td>{{ grandTotals?.cases_forfeiture | number:'1.2-2' }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <ng-template #noVarietyData>
+                                    <div class="text-center">
+                                        <p>No Data Found</p>
+
+                                    </div>
+                                </ng-template>
+                                <ng-template #noVarietyData>
+                                    <div class="text-center w-100">
+                                        <p>No Data Found</p>
+                                    </div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

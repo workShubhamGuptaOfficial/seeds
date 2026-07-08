@@ -1,0 +1,363 @@
+<section class="container-fluid py-3">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header text-center content-color">
+                    <h5>KPI'S (Key Performance Indicators)</h5>
+                </div>
+                <div class="card-body h-100">
+                    <div class="row mb-3">
+                        <div class="col-12 col-sm-4">
+                            <div class="border bg-light">
+                                <div class="row">
+                                    <div class="col-12 col-sm-4 col-lg-4">
+                                        <img class="icon-color" src="assets/images/Dea1er.png">
+                                    </div>
+                                    <div class="col-12 col-sm-8 col-lg-8">
+                                        <b  class="ng-binding card-subsection-color">Seed DBT [SMSP]  (FY - 2026-27) </b>
+                                        <div> 
+                                            <small>
+                                                <span>
+                                                    <b class="text-blue">Total Beneficiaries : </b>
+                                                    <b>
+                                                        <span  class="ng-binding">{{kpiPerFormanceCount?.total_beneficiaries}}</span>
+                                                    </b>
+                                                </span>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                             <div class="border bg-light" >
+                                <div class="row">
+                                    <div class="col-4 col-sm-4 col-lg-4">
+                                          <img class="icon-color" src="assets/images/variety_iconnew.png">
+                                    </div>
+                                    <div class="col-8 col-sm-8 col-lg-8">
+                                         <b  class="ng-binding card-subsection-color">Seed Crop </b>
+                                          <div> 
+                                            <small>
+                                                <span>
+                                                    <b class="text-blue"> No.of Crops : </b>
+                                                     <b>
+                                                        <span id="lbl_total_ben" class="ng-binding"> {{kpiPerFormanceCount?.total_crops}}</span>
+                                                    </b>
+                                                </span> 
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <div class="border bg-light" >
+                                <div class="row">
+                                    <div class="col-12 col-sm-4 col-lg-4" >
+                                          <img class="icon-color" src="assets/images/schemes.png">
+                                    </div>
+                                    <div class="col-12 col-sm-8 col-lg-8">
+                                        <b  class="ng-binding card-subsection-color">Seed Varieties </b>
+                                          <div> 
+                                            <small>
+                                                 <span>
+                                                    <b class="text-blue">No. of Notified Varieties : </b>
+                                                    <b>
+                                                        <span id="lbl_total_ben" class="ng-binding">  {{kpiPerFormanceCount?.total_varieties}}</span>
+                                                    </b>
+                                                </span> 
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header text-center content-color">
+                                    <h5 class="mb-0">I-Sub-Mission on Seed and Planting Material</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-12 col-lg-6">
+                                            <div class="card h-100">
+                                                <div class="card-header text-center content-color">
+                                                    <h5 class="mb-0">Year Wise Chart</h5>
+                                                </div>
+                                                <div class="card-body" id="yearwise-containerchart">
+                                                        <div class="dropdown-class">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-light dropdown-menu-relative"  
+                                                                   (click)="isDropdownOpenyearWise = !isDropdownOpenyearWise">
+                                                                    &#9776;
+                                                                </button>
+                                                                <div class="dropdown-menu dropdown-menu-right dropdown-list"  *ngIf="isDropdownOpenyearWise">
+                                                                    <a class="dropdown-item" (click)="downloadCropWisePng('year-wise','yearwise-containerchart')">Download PNG</a>
+                                                                    <a class="dropdown-item" (click)="downloadCropWiseExcle('year-wise')">Download EXCEL</a>
+                                                                </div> 
+                                                            </div>
+                                                            <button 
+                                                                (click)="toggleFullscreen('year-wise','yearwise-containerchart')" class="fullscreen-btn"
+                                                                title="Minimize">
+                                                                <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen">
+                                                            </button>
+                                                        </div>
+                                                    <div class="chart-container mt-2" [ngStyle]="{ height: yearWiseFullScreen ? '80vh' : '350px' }" >
+                                                        <canvas baseChart  
+                                                            [options]="yearWiseChartOption" 
+                                                            [data]="YearWisechartData"
+
+                                                        ></canvas>
+                                                    </div> 
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-lg-6">
+                                            <div class="card h-100">
+                                                <div class="card-header text-center content-color">
+                                                    <h5 class="mb-0">Quarterly Released</h5>
+                                                </div>
+                                                <div class="card-body  mt-2" id="quarterlywise-containerchart">
+                                                    <div class="dropdown-class">
+                                                        <div class="dropdown">
+                                                            <button class="btn btn-light dropdown-menu-relative"  
+                                                                (click)="isDropdownOpenQuarterlyWise = !isDropdownOpenQuarterlyWise">
+                                                                &#9776;
+                                                            </button>
+                                                            <div class="dropdown-menu dropdown-menu-right dropdown-list"  *ngIf="isDropdownOpenQuarterlyWise">
+                                                                <a class="dropdown-item" (click)="downloadCropWisePng('quarterly','quarterlywise-containerchart')">Download PNG</a>
+                                                                <a class="dropdown-item" (click)="downloadCropWiseExcle('quarterly')">Download EXCEL</a>
+                                                            </div> 
+                                                        </div>
+                                                        <button 
+                                                            (click)="toggleFullscreen('quarterly','quarterlywise-containerchart')" class="fullscreen-btn"
+                                                            title="Minimize">
+                                                            <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen">
+                                                        </button>
+                                                    </div>
+                                                    <div class="chart-container" [ngStyle]="{ height: quaterlyWiseFullScreen ? '80vh' : '350px' }">
+                                                        <canvas baseChart  
+                                                            [options]="quarterlyChartOption" 
+                                                            [data]="QuarterlyWisechartData">
+                                                        </canvas>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header text-center content-color">
+                                    <h5 class="mb-0">II-Seed Requirement & Availability</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="card-header text-center content-color">
+                                                    <h5 class="mb-0">1. Seed Requirement & Availability Year Wise</h5>
+                                                </div>
+                                                <div class="card-body" [formGroup]="yearWiseForm" id="availabilityYearWise-containerchart">
+                                                    <div class="row mb-2">
+                                                        <div class="col-12 col-md-5">
+                                                            <div class="row" *ngIf="!showAvailabilityYearWiseDownloadMenu">
+                                                                <div class="col-md-3">
+                                                                    <label class="left-heading mb-0">Season</label>
+                                                                </div>
+                                                                <div class="col-md-9">
+                                                                    <ng-multiselect-dropdown
+                                                                        [settings]="dropdownSettingsSeason"
+                                                                        [data]="stateSeasonData"
+                                                                        formControlName="season"
+                                                                        [placeholder]="'Select Season'">
+                                                                    </ng-multiselect-dropdown>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-7">
+                                                            <div class="dropdown-class">
+                                                                <div class="dropdown">
+                                                                    <button class="btn btn-light dropdown-menu-relative"  
+                                                                        (click)="isDropdownOpenAvailabilityYearWise = !isDropdownOpenAvailabilityYearWise">
+                                                                        &#9776;
+                                                                    </button>
+                                                                    <div class="dropdown-menu dropdown-menu-right dropdown-list"  *ngIf="isDropdownOpenAvailabilityYearWise">
+                                                                        <a class="dropdown-item" (click)="downloadCropWisePng('availabilityYearWise','availabilityYearWise-containerchart')">Download PNG</a>
+                                                                        <a class="dropdown-item" (click)="downloadCropWiseExcle('availabilityYearWise')">Download EXCEL</a>
+                                                                    </div> 
+                                                                </div>
+                                                                <button 
+                                                                    (click)="toggleFullscreen('availabilityYearWise','availabilityYearWise-containerchart')" class="fullscreen-btn"
+                                                                    title="Minimize">
+                                                                    <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen">
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="chart-container-large" [ngStyle]="{ height: availabilityYearWiseFullScreen ? '80vh' : '350px' }">
+                                                        <canvas baseChart 
+                                                            [options]="SeedRequirementAvailabilityYearWiseOption" 
+                                                            [data]="SeedRequirementAvailabilityYearWiseChartData">
+                                                        </canvas>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="card-header text-center content-color">
+                                                    <h5 class="mb-0">2. Seeds Requirement & Availability State/UT Wise</h5>
+                                                </div>
+                                                <div class="card-body" [formGroup]="stateWiseForm" id="availabilityStateWise-containerchart">
+                                                   <div class="row mb-2">
+                                                        <div class="col-12 col-md-5">
+                                                            <div class="row align-items-center" *ngIf="!showAvailabilityStateWiseDownloadMenu">
+                                                                <div class="col-md-3">
+                                                                    <label class="left-heading mb-0">Season</label>
+                                                                </div>
+                                                                <div class="col-md-9">
+                                                                    <ng-multiselect-dropdown
+                                                                        [settings]="dropdownSettingsSeason"
+                                                                        [data]="stateSeasonData"
+                                                                        formControlName="season"
+                                                                        [placeholder]="'Select Season'">
+                                                                    </ng-multiselect-dropdown>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-5">
+                                                            <div class="row " *ngIf="!showAvailabilityStateWiseDownloadMenu">
+                                                                <div class="col-md-3">
+                                                                    <label class="left-heading mb-0">Year</label>
+                                                                </div>
+                                                                <div class="col-md-9">
+                                                                    <ng-multiselect-dropdown
+                                                                        [settings]="dropdownSettingsYear"
+                                                                        [data]="inventoryYearStateData"
+                                                                        formControlName="year"
+                                                                        [placeholder]="'Select Year'">
+                                                                    </ng-multiselect-dropdown>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-2">
+                                                            <div class="dropdown-class">
+                                                                <div class="dropdown">
+                                                                    <button class="btn btn-light dropdown-menu-relative"  
+                                                                        (click)="isDropdownOpenAvailabilityStateWise = !isDropdownOpenAvailabilityStateWise">
+                                                                        &#9776;
+                                                                    </button>
+                                                                    <div class="dropdown-menu dropdown-menu-right dropdown-list"  *ngIf="isDropdownOpenAvailabilityStateWise">
+                                                                        <a class="dropdown-item" (click)="downloadCropWisePng('availabilityStateWise','availabilityStateWise-containerchart')">Download PNG</a>
+                                                                        <a class="dropdown-item" (click)="downloadCropWiseExcle('availabilityStateWise')">Download EXCEL</a>
+                                                                    </div> 
+                                                                </div>
+                                                                <button 
+                                                                    (click)="toggleFullscreen('availabilityStateWise','availabilityStateWise-containerchart')" class="fullscreen-btn"
+                                                                    title="Minimize">
+                                                                    <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen">
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="chart-container-large" [ngStyle]="{ height: availabilityStateWiseFullScreen ? '80vh' : '350px' }">
+                                                        <canvas 
+                                                            baseChart [options]="SeedRequirementAvailabilityStateWiseOption" 
+                                                            [data]="SeedRequirementAvailabilityStateWiseChartData">
+                                                        </canvas>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-12">
+                                            <div class="card">
+                                                <div class="card-header text-center content-color">
+                                                    <h5 class="mb-0">3. Seed Requirement & Availability Crop Wise</h5>
+                                                </div>
+                                                <div class="card-body"  [formGroup]="cropWiseForm" id="availabilityCropWise-containerchart">
+                                                     <div class="row mb-2">
+                                                        <div class="col-12 col-md-5">
+                                                            <div class="row align-items-center"  *ngIf="!showAvailabilityCropWiseDownloadMenu">
+                                                                <div class="col-md-3">
+                                                                    <label class="left-heading mb-0">Season</label>
+                                                                </div>
+
+                                                                <div class="col-md-9">
+                                                                    <ng-multiselect-dropdown
+                                                                        [settings]="dropdownSettingsSeason"
+                                                                        [data]="cropSeasonData"
+                                                                        formControlName="season"
+                                                                        [placeholder]="'Select Season'">
+                                                                    </ng-multiselect-dropdown>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-5">
+                                                            <div class="row " *ngIf="!showAvailabilityCropWiseDownloadMenu">
+                                                                <div class="col-md-3">
+                                                                    <label class="left-heading mb-0">Year</label>
+                                                                </div>
+                                                                <div class="col-md-9">
+                                                                    <ng-multiselect-dropdown
+                                                                        [settings]="dropdownSettingsYear"
+                                                                        [data]="inventoryYearCropData"
+                                                                        formControlName="year"
+                                                                        [placeholder]="'Select Year'">
+                                                                    </ng-multiselect-dropdown>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-12 col-md-2">
+                                                        <div class="dropdown-class">
+                                                            <div class="dropdown">
+                                                                <button class="btn btn-light dropdown-menu-relative"  
+                                                                    (click)="isDropdownOpenAvailabilityCropWise = !isDropdownOpenAvailabilityCropWise">
+                                                                    &#9776;
+                                                                </button>
+                                                                <div class="dropdown-menu dropdown-menu-right dropdown-list"  *ngIf="isDropdownOpenAvailabilityCropWise">
+                                                                    <a class="dropdown-item" (click)="downloadCropWisePng('availabilityCropWise','availabilityCropWise-containerchart')">Download PNG</a>
+                                                                    <a class="dropdown-item" (click)="downloadCropWiseExcle('availabilityCropWise')">Download EXCEL</a>
+                                                                </div> 
+                                                            </div>
+                                                            <button 
+                                                                (click)="toggleFullscreen('availabilityCropWise','availabilityCropWise-containerchart')" class="fullscreen-btn"
+                                                                title="Minimize">
+                                                                <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen">
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    </div>
+                                                    <div class="chart-scroll-container">
+                                                        <div class="inner-chart-container-large" [ngStyle]="{ height: availabilityCropWiseFullScreen ? '80vh' : '350px' }">
+                                                            <canvas baseChart
+                                                             [options]="SeedRequirementAvailabilityCropWiseOption"
+                                                             [data]="SeedRequirementAvailabilityCropWiseChartData">
+                                                             </canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

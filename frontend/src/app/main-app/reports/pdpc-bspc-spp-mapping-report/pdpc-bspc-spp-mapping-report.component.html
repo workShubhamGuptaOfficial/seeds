@@ -1,0 +1,499 @@
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+      <div class="main-content-form-wrapper px-0 py-2">
+        <div class="row">
+              <div class="col-12 pl-4 pb-1 px-4 mt-2 ml-2">
+                    <span class="heading_notofied">
+                         PD/PC-BSPC-SPP Mapping Report
+                    </span>
+                    <form [formGroup]="ngForm" >
+                        <div class="col-12 pt-0 ml-0">
+                            <div class="row ">
+                                <div class="col-12 col-md-4 mt-4 mt-md-3 px-0 pr-3">
+                                     <label class="label-inventory required">Year of Indent</label>
+                                     <div ngbDropdown class="d-inline-block w-100">
+                                        <button
+                                          class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                                          ngbDropdownToggle
+                                          [class.is-invalid]="shouldShowError('year')"
+                                          type="button">
+                                          <span>
+                                            {{ ngForm.get('year')?.value || 'Select Year' }}
+                                          </span>
+                                            <i class="fa-solid fa-angle-down"></i>
+                                        </button>
+
+                                        <!-- Dropdown -->
+                                        <div class="dropdown-menu w-100" ngbDropdownMenu>
+                                          <button
+                                            class="dropdown-item"
+                                            *ngFor="let y of years"
+                                            (click)="selectYear(y)">
+                                            {{ y }}
+                                          </button>
+                                          </div>
+                                      </div>
+                                </div>
+                                <div class="col-12 col-md-4 mt-4 mt-md-3 px-0 pr-3">
+                                  <label class="label-inventory required">Season</label>
+                                  <div ngbDropdown class="d-inline-block w-100">
+                                      <!-- Button -->
+                                      <button
+                                        class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                                        ngbDropdownToggle
+                                        [class.is-invalid]="shouldShowError('season')"
+                                        type="button">
+                                        <span>
+                                          {{ ngForm.get('season')?.value || 'Select Season' }}
+                                        </span>
+                                          <i class="fa-solid fa-angle-down"></i>
+                                      </button>
+
+                                      <!-- Dropdown -->
+                                      <div class="dropdown-menu w-100" ngbDropdownMenu>
+                                        <button
+                                          class="dropdown-item"
+                                          *ngFor="let y of seasons"
+                                          (click)="selectSeason(y)">
+                                          {{ y }}
+                                        </button>
+                                    </div>
+                                  </div>
+                                  <!-- Error -->
+                                    <div *ngIf="shouldShowError('season')" class="invalid-feedback d-block">
+                                      {{ validationErrors.season }}
+                                    </div>
+                                </div>
+                              <div class="col-12 col-md-4 mt-4 mt-md-3 px-0 pr-3">
+                                <label class="label-inventory required">Crop Type</label>
+                                    <div ngbDropdown class="d-inline-block w-100">
+                                      <!-- Button -->
+                                      <button
+                                        class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                                        ngbDropdownToggle
+                                        [class.is-invalid]="shouldShowError('cropType')"
+                                        type="button"><div *ngIf="shouldShowError('year')" class="invalid-feedback d-block">
+                                                            {{ validationErrors.year }}
+                                                          </div>
+                                        <span>
+                                          {{
+                                            ngForm.get('cropType')?.value 
+                                              ? ngForm.get('cropType')?.value 
+                                              : 'Select Crop Type'
+                                          }}
+                                        </span>
+                                          <i class="fa-solid fa-angle-down"></i>
+                                      </button>
+
+                                      <!-- Dropdown -->
+                                      <div class="dropdown-menu w-100" ngbDropdownMenu>
+                                        <button
+                                          class="dropdown-item"
+                                          *ngFor="let y of Crop"
+                                          (click)="selectcropType(y)">
+                                          {{ y }}
+                                        </button>
+                                      </div>
+                                    </div>
+                                <!-- Error -->
+                                <div *ngIf="shouldShowError('cropType')" class="invalid-feedback d-block">
+                                  {{ validationErrors.cropType }}
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                        <div class="col-12 pl-0 mt-3 pt-2 pt-md-0 buttons-phone">
+                            <button
+                                class="form-button search d-inline-flex justify-content-center verticle-content-middle mb-0"
+                                style="cursor: pointer; width: 158px;" (click)="onSearchClick()">Search</button>
+                            <button
+                                class="clear-form-button ml-3 d-inline-flex justify-content-center verticle-content-middle mb-0 mt-3 mt-md-2"
+                                (click)="clearForm()">Clear</button>
+                        </div>
+                        <div class="col-12 px-0 pr-3">
+                            <hr class="separator mb-0">
+                        </div>
+                    </form>
+               </div>
+
+          <!-- ================= LIST HEADER ================= -->
+          <div class="col-12 px-4">
+            <div class="list-wrapper px-4 py-3">
+              <!-- List Header -->
+              <div class="row d-md-flex data-row-header extra-header">
+                <div class="col-12 col-md-12 py-3 d-flex justify-content-between align-items-center text-white">
+                  <div class="mx-auto">PD/PC-BSPC-SPP Mapping Report</div>
+                  <!-- <div>(Total Indenters: {{ countData }})</div> -->
+                </div>
+              </div>
+              <!-- Search & Export -->
+              <div class="col-12 pt-3">
+                <div class="search-export-container mb-2">
+                  <!-- Search Box -->
+                  <input type="text"
+                         class="form-control search-input input1"
+                         placeholder="Search Keyboard"
+                         [(ngModel)]="searchText"
+                         (input)="onSearch()"/>
+                    <div class="d-flex dropdown float-right export_dropdown drop1">
+                      <button class="filter-btn" (click)="toggleFilter()" style="height: 45px;">
+                        <i class="fa fa-filter"></i> Filter Options
+                      </button>
+                      <button type="button"
+                              (click)="myFunction()"
+                              class="form-button search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-0"
+                              style="font-size: 87%;">
+                        Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i>
+                      </button>
+                      <div id="myDropdown" class="dropdown-content">
+                        <a (click)="download()">
+                          <img src="assets/icons/pdf-icon.png" width="20" height="20"> PDF
+                        </a>
+                        <a (click)="exportexcel()">
+                          <img src="assets/icons/excel.jpg" width="20"> Excel
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <form [formGroup]="ngForm" style="width: 100%;" *ngIf="showFilter">
+
+                     <div class="row">
+
+                        <!-- Crop Group -->
+                        <div class="col-md-4 pr-3 pr-md-0">
+                          <div class="row">
+
+                            <div class="col-md-12 px-2">
+                                <label class="left-heading">
+                                    Crop Group
+                                </label>
+                            </div>
+
+                            <div class="col-md-12 px-2">
+
+                                <div
+                                    ngbDropdown
+                                    class="d-inline-block w-100"
+                                    (openChange)="dropdownToggled($event, crop_text_check)"
+                                    (keydown)="keyPressesonDropdown($event, crop_text_check)"
+                                >
+
+                                    <button
+                                        class="btn takeplacholder w-100 crop toggle-button"
+                                        id="crop_group"
+                                        ngbDropdownToggle
+                                        style="text-align:left;"
+                                    >
+                                        {{
+                                            selectCrop &&
+                                            (selectCrop.length > 30)
+                                                ? (selectCrop.substring(0,30) + '...')
+                                                : selectCrop
+                                                    ? selectCrop
+                                                    : 'Select Crop Group'
+                                        }}
+                                    </button>
+
+                                    <div
+                                        class="dropdown-menu w-100"
+                                        ngbDropdownMenu="crop_group"
+                                        aria-labelledby="sortMenu"
+                                    >
+
+                                        <input
+                                            type="text"
+                                            class="form-control px-4"
+                                            formControlName="crop_text"
+                                            (click)="cropdatatext()"
+                                        >
+                                         <button
+                                                class="dropdown-item"
+                                                (click)="cropGroup({
+                                                    group_name:'All',
+                                                    group_code:''
+                                                })"
+                                            >
+                                                All
+                                            </button>
+
+                                        <button
+                                            class="dropdown-item"
+                                            *ngFor="let data of response_crop_group"
+                                            (click)="cropGroup(data)"
+                                            #dropdownItem
+                                            [attr.data-parent-name]="'crop_group'"
+                                        >
+                                          {{data && data.group_name}}
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="pl-0 toggle-button" ngbDropdown>
+                                    <i
+                                        class="fa-solid fa-angle-down downicon"
+                                        (click)="cgClick()"
+                                    ></i>
+                                </div>
+
+                                <div class="pl-0 toggle-button" ngbDropdown>
+                                    <img
+                                        src="assets/images/16.svg"
+                                        alt=""
+                                    >
+                                </div>
+
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Crop Name -->
+                        <div class="col-md-4 pl-3 pl-md-0 pr-3 pr-md-0">
+
+                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                <label class="left-heading">
+                                    Crop Name
+                                </label>
+                            </div>
+
+                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+
+                                <div
+                                    ngbDropdown
+                                    class="d-inline-block w-100"
+                                    (openChange)="dropdownToggled($event, crop_name_check)"
+                                    (keydown)="keyPressesonDropdown($event, crop_name_check)"
+                                >
+
+                                    <button
+                                        class="btn takeplacholder w-100 crop toggle-button"
+                                        id="crop_name"
+                                        ngbDropdownToggle
+                                        style="text-align:left;"
+                                    >
+                                        {{
+                                            selectCrop_group &&
+                                            (selectCrop_group.length > 30)
+                                                ? (selectCrop_group.substring(0,30) + '...')
+                                                : selectCrop_group
+                                                    ? selectCrop_group
+                                                    : 'Select Crop Name'
+                                        }}
+                                    </button>
+
+                                    <div
+                                        *ngIf="isCropName"
+                                        class="dropdown-menu w-100"
+                                        ngbDropdownMenu="crop_name"
+                                        aria-labelledby="sortMenu"
+                                    >
+
+                                        <input
+                                            type="text"
+                                            class="form-control px-4"
+                                            formControlName="name_text"
+                                            (click)="cropnametext()"
+                                        >
+                                         <button
+                                            class="dropdown-item"
+                                            (click)="crop_name({
+                                                crop_name:'All',
+                                                crop_code:''
+                                            })"
+                                        >
+                                            All
+                                        </button>
+
+                                        <button
+                                            class="dropdown-item"
+                                            *ngFor="let data of crop_name_list"
+                                            (click)="crop_name(data)"
+                                            #dropdownItem
+                                            [attr.data-parent-name]="'cropName'"
+                                        >
+                                            {{
+                                                data?.crop_name
+                                            }}
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="pl-0 toggle-button" ngbDropdown>
+                                    <i
+                                        class="fa-solid fa-angle-down downicon"
+                                        (click)="cnclick()"
+                                    ></i>
+                                </div>
+
+                                <div class="pl-0 toggle-button" ngbDropdown>
+                                    <img
+                                        src="assets/images/16.svg"
+                                        alt=""
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
+
+              <div class="row data-row">
+                <table class="table table-bordered table-responsive">
+                      <thead>
+                  <tr class="data-row-header">
+                      <th class="col-md-0 height sn-report">S/N</th>
+                      <th class="col-md-2 height">Crop Group</th>
+                      <th class="col-md-2 height">Crop Name</th>
+                      <th class="col-md-2 height">Variety Name</th>
+                      <th class="col-md-2 height">PD/PC Name</th>
+                      <th class="col-md-2 height">BSPC Name</th>
+                      <th class="col-md-2 height">SPP Name</th>
+                    </tr>
+                    </thead>
+
+                  <tbody>
+                  <ng-container
+                      *ngFor="
+                          let group of completePDPCData;
+                          let groupIdx = index
+                      ">
+
+                      <ng-container
+                          *ngFor="
+                              let crop of group.crop_Data;
+                              let isFirstCrop = first
+                          ">
+
+                          <ng-container
+                              *ngFor="
+                                  let variety of crop.variety_data;
+                                  let isFirstVariety = first
+                              ">
+
+                              <tr
+                                  *ngFor="
+                                      let leaf of variety.pdpc_data.bspc_spp_data;
+                                      let isFirstLeaf = first
+                                  ">
+
+                                  <!-- S.No -->
+                                  <td
+                                      *ngIf="
+                                          isFirstCrop &&
+                                          isFirstVariety &&
+                                          isFirstLeaf
+                                      "
+                                      [attr.rowspan]="group.row_span">
+
+                                      {{ groupIdx + 1 }}
+
+                                  </td>
+
+                                  <!-- Crop Group -->
+                                  <td
+                                      *ngIf="
+                                          isFirstCrop &&
+                                          isFirstVariety &&
+                                          isFirstLeaf
+                                      "
+                                      [attr.rowspan]="group.row_span">
+
+                                      {{ group['Crop Group'] || 'NA' }}
+
+                                  </td>
+
+                                  <!-- Crop -->
+                                  <td
+                                      *ngIf="
+                                          isFirstVariety &&
+                                          isFirstLeaf
+                                      "
+                                      [attr.rowspan]="crop.row_span">
+
+                                      {{ crop.crop_name || 'NA' }}
+
+                                  </td>
+
+                                  <!-- Variety -->
+                                  <td
+                                      *ngIf="
+                                          isFirstLeaf
+                                      "
+                                      [attr.rowspan]="variety.row_span">
+
+                                      {{ variety.variety_name || 'NA' }}
+
+                                  </td>
+
+                                  <!-- PDPC -->
+                                  <td
+                                      *ngIf="
+                                          isFirstLeaf
+                                      "
+                                      [attr.rowspan]="
+                                          variety.pdpc_data.row_span
+                                      ">
+
+                                      {{
+                                          variety.pdpc_data
+                                              ?.pdpc_name
+                                          || 'NA'
+                                      }}
+
+                                  </td>
+
+                                  <!-- BSPC -->
+                                  <td class="text-start px-2">
+
+                                      {{
+                                          leaf?.bspc_name
+                                          || 'NA'
+                                      }}
+
+                                  </td>
+
+                                  <!-- SPP -->
+                                  <td class="text-start px-2">
+
+                                      {{
+                                          leaf?.spp_name
+                                          || 'NA'
+                                      }}
+
+                                  </td>
+
+                              </tr>
+
+                          </ng-container>
+
+                      </ng-container>
+
+                  </ng-container>
+              </tbody>
+                </table>
+              </div>
+              <div class="col-12 px-3 py-3">
+                    <!-- <app-pagination-ui></app-pagination-ui> -->
+              </div>
+              <div *ngIf="completePDPCData && completePDPCData.length < 1 || this.allData && this.allData.length < 1"
+                  class="px-2 py-3 w-100" style="height: 50px;">
+                <div class="d-flex verticle-content-middle justify-content-center w-100">
+                  No Data Found.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,199 @@
+    <section class="main-section container-fluid px-4">
+    <div class="card shadow-sm p-3 mt-3">
+            <div class="mb-3">
+                <span class="heading_notofied"> Claiming maintenance cost of seed maintained in the National Seed Reserve</span>
+            </div>
+    
+           <form [formGroup]="ngForm" >
+               <div class="row gap_mark_fixed mt-3">
+                    <div class="col-12 col-md-4 ">
+                        <div class="form-row-custom">
+                            <label for="fy" class="form-label-fixed required">Financial Year</label>
+                            <select id="fy" class="form-control flex-grow-1" formControlName="year" (change)="selectYear()">                                                                                                                                                           ()">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of financialYear" [value]="item.year">{{item.fin_year}}</option>
+                            </select>
+                        </div>
+                    </div>
+                   
+
+                    <div class="col-12 col-md-4">
+                    <div class="form-row-custom"> 
+                        <label class="form-label-fixed required">Season</label>
+                        <div class="radio-group">
+                            <label *ngFor="let item of seasonList">
+                                <input type="radio"  [value]="item.season_code" formControlName="season" (change)="selectSeason()" >
+                                    {{item.season}}
+                            </label>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Seed Class</label>
+                             <div class="radio-group">
+                                <label><input type="radio"  value="Foundation" formControlName="seed_class" (change)="selectSeedClass()"> Foundation</label>
+                                <label><input type="radio"   value="Certified" formControlName="seed_class" (change)="selectSeedClass()"> Certified</label>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Crop Name</label>
+                            <select class="form-control flex-grow-1 " formControlName="crop_code" (change)="selectCrop($event)">
+                                <option [value]="null">--Select--</option>
+                                <option  *ngFor="let item of cropNameList" [value]="item.crop_code">{{item.crop_name}}</option>
+                                
+                            </select>
+                        </div>
+                    </div>
+                  
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Variety Name</label>
+                            <select class="form-control flex-grow-1 " formControlName="variety_code" (change)="selectVariety($event)">
+                                <option [value]="null">--Select--</option>
+                                <option  *ngFor="let item of varietyList" [value]="item.variety_code">{{item.variety_name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                      <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label required">Target Fixed by Centre</label> <span class="text-danger">{{(ObjtoShowData['qty_target'])?ObjtoShowData['qty_target']:'-'}}</span>
+                        </div>
+                    </div>
+                      <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Actual Qty. of seed kept in Seed Bank</label>  {{(ObjtoShowData['qty_seed_storage'])?ObjtoShowData['qty_seed_storage']:'-'}}
+                        </div>
+                    </div>
+                      <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Period of Storage</label>
+                            <input class="form-control flex-grow-1 "  formControlName="period_of_storage"/>
+                        </div>
+                    </div>
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Sale Price</label>
+                            <input class="form-control flex-grow-1 " type="number" formControlName="sale_price"/>
+                        </div>
+                    </div>
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Qty. for which maintenance cost claimed</label>
+                            <input class="form-control flex-grow-1 " type="number" formControlName="maintenance_cost_claim"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Transportation charges</label>  {{(ngForm.value?.transportation_processing_charges)?(ngForm.value?.transportation_processing_charges | number:'1.2-2'):'-'}}
+                           
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Packing charges</label>  {{(ngForm.value?.packing_charges)?(ngForm.value?.packing_charges | number:'1.2-2'):'-'}}
+                           
+                        </div>
+                    </div>
+                
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Storage Losses</label> {{(ngForm.value.storage_losses)?(ngForm.value.storage_losses | number:'1.2-2'):'-'}}
+                           
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required" >Insurance of Seed during Storage</label> {{(ngForm.value.insurance_of_seed_storage)?(ngForm.value.insurance_of_seed_storage | number:'1.2-2'):'-'}}
+                            
+                           
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                            <div class="form-row-custom">
+                                <label class="form-label-fixed required">Total</label>
+                                {{ totalAmount | number:'1.2-2' }}
+                            </div>
+                    </div>
+
+                    <div class="col-12 col-md-4 d-flex align-items-center">
+                         <button type="submit" class="btn success ms-auto px-4 mr-2" (click)="onSubmitForm()" [disabled]="ngForm.invalid">{{ isEdit ? 'Update' : 'Submit' }}</button>
+                        <button  class="btn success ms-auto px-4"  (click)="resetForm()">Reset</button>
+                    </div>
+               </div>
+           </form>
+
+    </div>
+
+     <div class="card shadow-sm mt-3  mb-3" *ngIf="rows.length>0">
+        <div class="table-responsive">
+        <table class="table table-bordered custom-table mb-0">
+            <thead>
+            <tr class="table-header">
+                <th>#</th>
+                <th>Year</th>
+                <th>Season</th>
+                <th>Seed Class</th>
+                <th>Crop Name</th>
+                <th>Variety Name</th>
+                <th>Period of Storage</th>
+                <th>Sale Price</th>
+                <th>Quantity claimed</th>
+                <th>Transportation charges</th>
+                <th>Packing charges</th>
+                <th>Storage Losses</th>
+                <th>Insurance of Seed during Storage</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody *ngIf="rows.length;else noVarietyData">
+            <tr *ngFor="let row of rows;let i=index;">
+                <td>{{i+1}}</td>
+                <td>{{row['m_fin_year.fin_year']}}</td>
+                <td>{{row['m_season.season']}}</td>
+                <td>{{row.seed_class}}</td>
+                <td>{{row['m_crop.crop_name']}}</td>
+                <td>{{row['m_crop_variety.variety_name']}}</td>
+                <td>{{row.period_of_storage}}</td>
+                <td>{{row.sale_price }}</td>
+                <td>{{row.maintenance_cost_claim | number:'1.2-2'}}</td>
+                <td>{{row.transportation_processing_charges | number:'1.2-2'}}</td>
+                <td>{{row.packing_charges | number:'1.2-2'}}</td>
+                <td>{{row.storage_losses | number:'1.2-2'}}</td>
+                <td>{{row.insurance_of_seed_storage | number:'1.2-2'}}</td>
+                <!-- <td >
+                    <button class="list-action-buttons" style="cursor: pointer;" (click)="onEditForm(row)">
+                        <img  src="assets/images/Vector.svg" style="opacity: 1; cursor: pointer;">
+                    </button>
+                    <button class="list-action-buttons" style="cursor: pointer;" (click)="onDeleteForm(row)">
+                        <img  src="assets/images/Vector_delete.svg" style="opacity: 1; cursor: pointer;">
+                    </button>
+                </td> -->
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <button class="list-action-buttons" (click)="onEditForm(row)">
+                            <img src="assets/images/Vector.svg" />
+                            </button>
+
+                            <button class="list-action-buttons" (click)="onDeleteForm(row)">
+                            <img src="assets/images/Vector_delete.svg" />
+                            </button>
+                        </div>
+                    </td>
+            </tr>
+            </tbody>
+            <ng-template #noVarietyData>
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No Data Found
+                        </td>
+                    </tr>
+            </ng-template>
+        </table>
+        </div>
+    </div>
+
+
+</section>

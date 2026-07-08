@@ -1,0 +1,194 @@
+<form [formGroup]="filterForm" (ngSubmit)="onSearch()" class="pt-2">
+  <div class="main-inventory my-4 w-90 pt-2">
+    <span class="title-inventory1 pt-3">Production Detail Report</span>
+
+    <div class="col-12 pb-2 pt-2 pr-0">
+      <div class="row card-inventory form-group formargin">
+        <div class="col-12 col-md-10 pt-1">
+          <div class="row mb-3">
+
+            <!-- Year Field -->
+            <div class="col-12 col-md-4 pr-4">
+              <label class="label-inventory required">Year of Indent</label>
+
+              <div ngbDropdown class="d-inline-block w-100">
+
+                <!-- Button -->
+                <button
+                  class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                  ngbDropdownToggle
+                  [class.is-invalid]="shouldShowError('year')"
+                  type="button">
+                  <span>
+                    {{ filterForm.get('year')?.value || 'Select Year' }}
+                  </span>
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+
+                <!-- Dropdown -->
+                <div class="dropdown-menu w-100" ngbDropdownMenu>
+                  <button
+                    class="dropdown-item"
+                    *ngFor="let y of years"
+                    (click)="selectYear(y)">
+                    {{ y }}
+                  </button>
+                </div>
+              </div>
+
+               <!-- Error -->
+                <div *ngIf="shouldShowError('year')" class="invalid-feedback d-block">
+                  {{ validationErrors.year }}
+                </div>
+            </div>
+            <!-- Season Field -->
+            <div class="col-12 col-md-4 pr-4">
+              <label class="label-inventory required">Season</label>
+                 <div ngbDropdown class="d-inline-block w-100">
+                <!-- Button -->
+                <button
+                  class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                  ngbDropdownToggle
+                  [class.is-invalid]="shouldShowError('season')"
+                  type="button">
+                  <span>
+                    {{ filterForm.get('season')?.value || 'Select Season' }}
+                  </span>
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+
+                <!-- Dropdown -->
+                <div class="dropdown-menu w-100" ngbDropdownMenu>
+                  <button
+                    class="dropdown-item"
+                    *ngFor="let y of seasons"
+                    (click)="selectSeason(y)">
+                    {{ y }}
+                  </button>
+                </div>
+              </div>
+
+               <!-- Error -->
+                <div *ngIf="shouldShowError('season')" class="invalid-feedback d-block">
+                  {{ validationErrors.season }}
+                </div>
+            </div>
+            <div class="col-12 col-md-4 pr-4">
+              <label class="label-inventory required">Crop Type</label>
+                <div ngbDropdown class="d-inline-block w-100">
+                <!-- Button -->
+                <button
+                  class="btn form-control input-inventory d-flex justify-content-between align-items-center"
+                  ngbDropdownToggle
+                  [class.is-invalid]="shouldShowError('cropType')"
+                  type="button">
+                  <span>
+                    {{
+                      filterForm.get('cropType')?.value 
+                        ? filterForm.get('cropType')?.value 
+                        : 'Select Crop Type'
+                    }}
+                  </span>
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+
+                <!-- Dropdown -->
+                <div class="dropdown-menu w-100" ngbDropdownMenu>
+                  <button
+                    class="dropdown-item"
+                    *ngFor="let y of Crop"
+                    (click)="selectcropType(y)">
+                    {{ y }}
+                  </button>
+                </div>
+              </div>
+
+               <!-- Error -->
+                <div *ngIf="shouldShowError('cropType')" class="invalid-feedback d-block">
+                  {{ validationErrors.cropType }}
+                </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <div class="col-lg-2 col-md-2 col-sm-12 pt-4 mt-2 pr-4">
+          <button
+            class="w-100 py-2 mt-2 text-white btn-inventory1 bspc_text d-inline-flex justify-content-center align-items-center"
+            type="submit"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="!isLoading">Search</span>
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm mr-2"></span>
+            <span *ngIf="isLoading">Loading...</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Legend -->
+      <div *ngIf="showCharts" class="legend-container">
+        <div class="legend-item">
+          <div class="color-box green"></div>
+          <span>Target</span>
+        </div><br>
+        <div class="legend-item">
+          <div class="color-box yellow"></div>
+          <span>Production</span>
+        </div><br><br>
+        <div class="legend-item">
+          <div class="color-box orange"></div>
+          <span>Lifted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div *ngIf="showCharts" class="mt-4">
+      <div class="row justify-content-center flex-wrap">
+        <div
+          class="col-12 col-md-12 col-lg-12 d-flex justify-content-center mb-4"
+          *ngFor="let chart of chartData"
+        >
+          <div
+            class="card p-3 text-center shadow-sm chart-card"
+            style="width: 100%;"
+            (click)="goToDetail(chart.title)"
+          >
+            <h5>{{ chart.title }}</h5>
+            <!-- <div class="chart-wrapper">
+              <canvas
+                baseChart
+                [datasets]="chart.datasets"
+                [labels]="chart.labels"
+                [options]="chart.options"
+                [type]="'bar'"
+                class="chart-canvas"
+              >
+              </canvas>
+            </div> -->
+
+
+
+            <div class="chart-wrapper">
+  <div class="chart-scroll" style="height: 300px;">
+    <canvas
+      baseChart
+      [datasets]="chart.datasets"
+      [labels]="chart.labels"
+      [options]="chart.options"
+      [type]="'bar'" height="250">
+    </canvas>
+  </div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  </div>
+</form>

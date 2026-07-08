@@ -1,0 +1,375 @@
+<form class="form-container" [formGroup]="ngForm">
+    <div class="main-inventory">
+        <div class="row">
+            <div class="col-12 px-3 mt-2">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 title-inventory pl-0 pt-1 pb-2">
+                    Variety Wise Details of Lifting Breeder Seed
+                </div>
+
+                <!-- first card -->
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row card-inventory-1 form-group pb-3 pl-2 pr-2">
+                        <!-- FIXED FIELDS -->
+                        <!-- <div class="row"> -->
+                        <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                            <label class="left-heading required">Financial Year</label>
+                            <select class="form-control" formControlName="year"
+                                [ngClass]="isEditMode?'disabled-field':''">
+                                <option value="">Please Select</option>
+                                <option *ngFor="let value of yearList" value="{{value.year}}">{{value.year_range}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                            <label class="left-heading required">Season</label>
+                            <select class="form-control" formControlName="season"
+                                [ngClass]="isEditMode?'disabled-field':''">
+                                <option value="">Please Select</option>
+                                <option *ngFor="let value of seasonList" value="{{value.season}}">
+                                    {{value.season_name}}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                            <label class="left-heading required">Crop</label>
+                            <select class="form-control" formControlName="crop" *ngIf="!isEditMode">
+                                <option value="">Please Select</option>
+                                <option *ngFor="let value of cropList" value="{{value.crop_code}}">
+                                    {{value.crop_name }}
+                                </option>
+                            </select>
+                            <input *ngIf="isEditMode" class="form-control" type="text" formControlName="crop_name"
+                                readonly>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+                            <label class="left-heading required">Variety</label>
+                            <select class="form-control" formControlName="variety" *ngIf="!isEditMode">
+                                <option value="">Please Select</option>
+                                <option *ngFor="let value of varietyList" value="{{value.variety_code}}">
+                                    {{value.variety_name || ngForm.controls['variety_name'].value }}
+                                </option>
+                            </select>
+                            <input *ngIf="isEditMode" class="form-control" type="text" formControlName="variety_name"
+                                readonly>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 col-lg-3 mt-2" *ngIf="parentalLineList.length > 0">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">Variety Line</label>
+                                <select class="form-control" formControlName="variety_line" *ngIf="!isEditMode">
+                                    <option value="">Please Select</option>
+                                    <option *ngFor="let value of parentalLineList" value="{{value.variety_code_line}}">
+                                        {{value.line_variety_name || ngForm.controls['parental_name'].value}}
+                                    </option>
+                                </select>
+                                <input *ngIf="isEditMode" class="form-control" type="text"
+                                    formControlName="parental_name" readonly>
+                            </div>
+                        </div>
+
+                        <div>
+
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-3 mt-2 col-lg-3" *ngIf="isFormVisible">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">Allotment</label>
+                                <input type="number" class="form-control" formControlName="allotment"
+                                    (input)="calculatePercent()" readonly>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 mt-2 col-lg-3" *ngIf="isFormVisible">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">Indent Quantity</label>
+                                <input type="number" class="form-control" formControlName="indent_qnt"
+                                    (input)="calculatePercent()" readonly>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 mt-2 col-lg-3">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">Total Lifting</label>
+                                <input type="number" class="form-control" formControlName="total_lifting"
+                                    (input)="calculatePercent()" readonly>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 mt-2 col-lg-3">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">% Lifting</label>
+                                <input class="form-control" formControlName="percent" readonly>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-3 mt-2 col-lg-3">
+                            <div *ngIf="isFormVisible">
+                                <label class="left-heading required">Reason</label>
+                                <select class="form-control" formControlName="reason">
+                                    <option value="">Please Select</option>
+                                    <option *ngFor="let value of reason" value="{{value.id}}">
+                                        {{value.name}}
+                                    </option>
+                                    <!-- <option value="2">Breeder did not supply</option>
+                                    <option value="3">State demand changed</option>
+                                    <option value="4">Late approach</option>
+                                    <option value="5">Other</option> -->
+                                </select>
+                            </div>
+                        </div>
+                        <!-- </div> -->
+                        <hr>
+                        <!--  DYNAMIC TABLE -->
+                        <table class="table table-bordered mt-3" formArrayName="rows" *ngIf="isFormVisible">
+                            <thead class="data-row-header1 text-center">
+                                <tr>
+                                    <!-- style="width: 120px;" -->
+                                    <th>Producing Agency</th>
+                                    <th>Breeder Seed Lifted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let row of rows.controls; let i = index" [formGroupName]="i">
+
+                                    <td>
+
+                                        <select class="form-control d-none" formControlName="bspc_id">
+                                            <input type="text" class="form-control mb-1" placeholder="Search agency..."
+                                                (input)="filterAgency($event, i)">
+                                            <option value="">Please Select</option>
+                                            <option *ngFor="let value of  getFilteredAgencyList(i)"
+                                                [ngValue]="value.id">
+                                                {{value.bspc_name}}
+                                            </option>
+                                        </select>
+                                         <ng-multiselect-dropdown [settings]="dropdownSettingsBspc"
+                                                class="custom-multiselect" [data]="getFilteredAgencyList(i)"
+                                                formControlName="bspc_id" [placeholder]="'Select Bspc'"
+                                                (onSelect)="getBspcData($event)" (onDeSelect)="getBspcData($event)"
+                                                (onSelectAll)="getBspcData($event)"
+                                                (onDeSelectAll)="getBspcData($event)">
+                                            </ng-multiselect-dropdown>
+
+
+                                        <div class="d-none">
+                                            <div ngbDropdown class="d-none d-inline-block w-100 ">
+                                                <button
+                                                    class="btn takeplacholder w-100 crop toggle-button input-inventory form-control"
+                                                    id="crop_group" ngbDropdownToggle style="text-align: left;">
+                                                    {{ selectBspc && (selectBspc.length > 30) ? (selectBspc.substring(0,
+                                                    30)
+                                                    +
+                                                    '...') : selectBspc ? selectBspc : 'Select BSPC ' }}
+                                                </button>
+                                                <div class="dropdown-menu w-100 d-none" ngbDropdownMenu="crop_group"
+                                                    aria-labelledby="sortMenu">
+                                                    <input type="text" class="form-control px-4"
+                                                        formControlName="bspc_text" (click)="cropdatatext()">
+                                                    <button class="dropdown-item"
+                                                        *ngFor="let data of getFilteredAgencyList(i)"
+                                                        (click)="bspcNameValue(i,data)" #dropdownItem
+                                                        [attr.data-parent-name]="'crop_group'">
+                                                        {{ data && data.bspc_name ? data.bspc_name : '' }}
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <input type="text" class="form-control" formControlName="lifted"
+                                            (input)="calculateTotals();onDecimalInput($event)"
+                                            (blur)="formatDecimal($event)">
+                                    </td>
+
+                                    <td>
+                                        <button type="button" class="btn btn-sm" *ngIf="i === rows.length - 1"
+                                            (click)="addRow()"><img src="assets/images/Add.png"></button>
+
+                                        <button type="button" class="btn btn-sm" (click)="removeRow(i)"
+                                            [disabled]="rows.length === 1"><img src="assets/images/delete.svg"></button>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- SUBMIT -->
+                        <button *ngIf="isFormVisible"
+                            class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                            (click)="submit()">{{isEditMode ? 'Update':'Submit'}}</button>
+                        <button *ngIf="isFormVisible"
+                            class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                            (click)="resetForm()">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- second card -->
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" *ngIf="gridData?.length">
+                    <div class="row card-inventory-1 form-group pb-3 pl-2 pr-2">
+                        <!--  GRID TABLE -->
+
+                        <table class="table table-bordered">
+                            <thead class="data-row-header1 text-center  custom-table">
+                                <tr>
+                                    <th class="col-crop">Crop</th>
+                                    <th class="col-variety">Variety</th>
+                                    <th class="col-line">Parental Line</th>
+                                    <th class="col-indent">Indent</th>
+                                    <th class="col-agency">Producing Agency</th>
+                                    <th class="col-lifted">Quantity Lifted</th>
+                                    <th class="col-percent">% Lifting</th>
+                                    <th class="col-reason">Reason</th>
+                                    <th class="col-action">Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <ng-container *ngFor="let crop of gridData">
+
+                                    <ng-container *ngFor="let variety of crop.varieties; let vIndex = index">
+
+                                        <!-- ================= CASE 1: WITH PARENT ================= -->
+                                        <ng-container *ngIf="variety.parental_lines?.length; else noParent">
+
+                                            <ng-container
+                                                *ngFor="let parent of variety.parental_lines; let pIndex = index">
+
+                                                <ng-container *ngFor="let bspc of parent.bspcs; let bIndex = index">
+
+                                                    <tr>
+
+                                                        <!--  CROP -->
+                                                        <td *ngIf="vIndex === 0 && pIndex === 0 && bIndex === 0"
+                                                            [attr.rowspan]="getCropRowspan(crop)">
+                                                            {{ crop.crop }}
+                                                        </td>
+
+                                                        <!-- VARIETY -->
+                                                        <td *ngIf="pIndex === 0 && bIndex === 0"
+                                                            [attr.rowspan]="getVarietyRowspan(variety)">
+                                                            {{ variety.variety }}
+                                                        </td>
+
+                                                        <!-- PARENT -->
+                                                        <td *ngIf="bIndex === 0"
+                                                            [attr.rowspan]="getParentRowspan(parent)">
+                                                            {{ parent.line }}
+                                                        </td>
+
+                                                        <!--  INDENT (PARENT LEVEL) -->
+                                                        <td *ngIf="bIndex === 0"
+                                                            [attr.rowspan]="getParentRowspan(parent)">
+                                                            {{ parent.indent || variety.indent }}
+                                                        </td>
+
+                                                        <!-- BSPC -->
+                                                        <td>{{ bspc.bspc_name }}</td>
+                                                        <td>{{ bspc.lifted }}</td>
+
+                                                        <!--  % LIFTING (PARENT LEVEL) -->
+                                                        <td *ngIf="bIndex === 0"
+                                                            [attr.rowspan]="getParentRowspan(parent)">
+                                                            <!-- {{ parent.percent || variety.percent }} -->
+                                                            {{ parent.percent }}
+                                                        </td>
+
+                                                        <!--  REASON (PARENT LEVEL) -->
+                                                        <td *ngIf="bIndex === 0"
+                                                            [attr.rowspan]="getParentRowspan(parent)">
+                                                            <!-- {{ parent.reason || variety.reason }} -->
+                                                            {{ parent.reason ? getReasonName(parent.reason):'NA'}}
+                                                        </td>
+
+                                                        <!-- ACTION -->
+                                                        <td *ngIf="bIndex === 0"
+                                                            [attr.rowspan]="getParentRowspan(parent)">
+                                                            <button class="btn  btn-sm mr-1"
+                                                                (click)="onEdit(parent, crop.crop,crop.crop_code, variety.variety,variety.variety_code)"><img
+                                                                    src="assets/images/edit.svg"></button>
+                                                            <button class="btn btn-sm" *ngIf="!isEditMode"
+                                                                (click)="deleteData(parent.id)"><img
+                                                                    src="assets/images/delete.svg"></button>
+                                                        </td>
+                                                    </tr>
+
+                                                </ng-container>
+
+                                            </ng-container>
+
+                                        </ng-container>
+
+                                        <!-- ================= CASE 2: NO PARENT ================= -->
+                                        <ng-template #noParent>
+
+                                            <ng-container *ngFor="let bspc of variety.bspcs; let i = index">
+
+                                                <tr>
+
+                                                    <!-- CROP -->
+                                                    <td *ngIf="vIndex === 0 && i === 0"
+                                                        [attr.rowspan]="getCropRowspan(crop)">
+                                                        {{ crop.crop }}
+                                                    </td>
+
+                                                    <!-- VARIETY -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        {{ variety.variety }}
+                                                    </td>
+
+                                                    <!-- PARENT (EMPTY) -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        -
+                                                    </td>
+
+                                                    <!-- INDENT -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        {{ variety.indent }}
+                                                    </td>
+
+                                                    <!-- BSPC -->
+                                                    <td>{{ bspc.bspc_name }}</td>
+                                                    <td>{{ bspc.lifted }}</td>
+
+                                                    <!-- % -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        {{ variety.percent }}
+                                                    </td>
+
+                                                    <!-- REASON -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        {{ variety.reason?getReasonName(variety.reason):'NA' }}
+                                                    </td>
+
+                                                    <!-- ACTION -->
+                                                    <td *ngIf="i === 0" [attr.rowspan]="getVarietyRowspan(variety)">
+                                                        <button class="btn btn-sm mr-1"
+                                                            (click)="onEdit(variety,  crop.crop,crop.crop_code, variety.variety,variety.variety_code)"><img
+                                                                src="assets/images/edit.svg"></button>
+                                                        <button class="btn btn-sm" (click)="deleteData(variety.id)"
+                                                            *ngIf="!isEditMode"><img
+                                                                src="assets/images/delete.svg"></button>
+                                                    </td>
+                                                </tr>
+                                            </ng-container>
+
+                                        </ng-template>
+
+                                    </ng-container>
+
+                                </ng-container>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,701 @@
+<div class="main-inventory">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 title-inventory pl-2 pb-3 pt-0">
+            <span class="ml-3">
+                <!-- Seed Rolling Planing Variety Wise -->
+            </span>
+            <form [formGroup]="ngForm">
+
+                <!-- first card ui  -->
+                <div class="col-12">
+
+                    <!-- 🔹 Back Button on Top Left -->
+                    <div class="d-flex justify-content-start mb-2 " style="margin-left: -8px;">
+                        <button id="isSubmitBtn" (click)="goBack()"
+                            class="form-button btn-inventory search d-inline-flex align-items-center justify-content-center px-2 py-1"
+                            style="width: auto; min-width: unset; gap: 6px; font-size: 13px;">
+                            <i class="fa fa-arrow-left" style="font-size: 12px;"></i>
+                            Go Back
+                        </button>
+                    </div>
+
+                    <div class="d-flex justify-content-center mb-2 " style="margin-left: -8px;">
+                        <label>Add Crop DBT Details
+                        </label>
+                    </div>
+                    <!-- 🔹 Card: Crop Details -->
+                    <!-- iterate through crop_wise_json -->
+                    <div class="mb-3">
+                        <div class="card card-inventory form-group"
+                            style="width: 102%; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; padding: 8px; margin-bottom:2px; margin-left: -12px; height:50px">
+
+                            <!-- <div class="card-body p-3"> -->
+                            <!-- <h5 class="d-flex justify-content-center pb-2" style="font-size: 25px;">Benficiary
+                                    Details</h5> -->
+
+                            <!-- 🔹 Year | Season | Crop -->
+                            <div class="row text-start mb-3 justify-content-center" style="font-size: 18px;">
+                                <div class=" d-flex align-items-center pr-3">
+                                    <label class="label-inventory mb-0 me-2"><strong>Farmer Name:
+                                            &nbsp;</strong></label>
+                                    <span>{{benficaryData.name}}</span>
+                                </div>
+
+                                <div class="d-flex align-items-center pr-3">
+                                    <label class="label-inventory mb-0 me-2"><strong>Father/Hushand Name:
+                                            &nbsp;</strong></label>
+                                    <span>{{benficaryData.father_name
+                                        }},</span>
+                                </div>
+
+
+                                <div class=" d-flex align-items-center pr-3">
+                                    <label class="label-inventory mb-0 me-2"><strong>Mobile Number:&nbsp;
+                                        </strong></label>
+                                    <span>{{benficaryData.contact_person_mobile}}</span>
+                                </div>
+                            </div>
+
+                            <!-- </div> -->
+                        </div>
+
+                    </div>
+
+                    <ng-template #noData>
+                        <p class="text-muted">No crop data available.</p>
+                    </ng-template>
+
+                </div>
+
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row card-inventory form-group">
+
+                        <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+
+                            <div class="row form-group pl-2">
+                                <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+
+                                    <div class="row">
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <!-- Label -->
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label class="left-heading required">Select Programme</label>
+                                                </div>
+                                                <!-- Radio Buttons -->
+                                                <div class="col-12 col-md-4 col-lg-4">
+
+                                                    <div class="row">
+                                                        <div class="col-12 col-md-1">
+                                                            <input class="radio-button" id="specifyColor" type="radio"
+                                                                formControlName="programme" value="0"
+                                                                style="cursor: pointer;" [ngClass]="{
+                                                                    'disabled-radio': is_update
+                                                                }" />
+                                                        </div>
+                                                        <div class="col-12 col-md-11">
+
+                                                            <label class="form-check-label font-size-18">
+                                                                Assistance For Fostering Seeds of New Varieties
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-lg-4">
+                                                    <div class="form-check">
+                                                        <div class="row">
+                                                            <div class="col-12 col-md-1">
+                                                                <input class="radio-button mr-1" id="specifyColor"
+                                                                    type="radio" formControlName="programme" value="1"
+                                                                    style="cursor: pointer;" [ngClass]="{
+                                                                    'disabled-radio': is_update
+                                                                }" />
+                                                            </div>
+                                                            <div class="col-12 col-md-11">
+                                                                <label class="form-check-label font-size-18">
+                                                                    Certified for Production through Seed Village
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label class="left-heading required">Season</label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <!-- <div class="d-flex align-items-center gap-3 flex-wrap"> -->
+                                                        <div class="row ">
+                                                            <div class="col-12 col-md-4">
+                                                                <div class="row">
+                                                                    <div class="col-12 col-md-2">
+                                                                        <input class="radio-button" type="radio"
+                                                                            formControlName="season" value="K"
+                                                                            [disabled]="is_update" />
+
+                                                                    </div>
+                                                                    <div class="col-12 col-md-8">
+                                                                        <label
+                                                                            class="form-check-label font-size-18 ms-2">Kharif</label>
+
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-12 col-md-4">
+                                                                <div class="row">
+                                                                    <div class="col-12 col-md-2">
+                                                                        <input class="radio-button" type="radio"
+                                                                        formControlName="season" value="R"
+                                                                        style="cursor: pointer;"
+                                                                        [ngClass]="{'disabled-radio': is_update}" />
+                                                                    </div>
+                                                                
+                                                                    <div class="col-12 col-md-8">
+                                                                        <label class="form-check-label font-size-18">Rabi</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="col-12 col-md-4">
+                                                                <div class="row">
+                                                                      <div class="col-12 col-md-2">
+                                                                         <input class="radio-button" type="radio"
+                                                                            formControlName="season" value="S"
+                                                                            style="cursor: pointer;"
+                                                                            [ngClass]="{'disabled-radio': is_update}" />
+                                                                      </div>
+                                                                      <div class="col-12 col-md-8">
+                                                                          <label class="form-check-label font-size-18">Summer</label>
+
+                                                                      </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    <!-- </div> -->
+                                                </div>
+                                                <div class="col-auto">
+                                                    <img src="assets/images/16.svg" alt="" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-2 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Year
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory" formControlName="year"
+                                                        [ngClass]="{ 'disableFiel': is_update }">
+                                                        <option value="">Please Select year</option>
+                                                        <option *ngFor="let year of yearData" value="{{year.year}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{year.fin_year}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Month
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="month"
+                                                        [ngClass]="{ 'disableFiel': is_update }">
+                                                        <option value="">Please Select Month</option>
+                                                        <option *ngFor="let year of monthData" value="{{year.month}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{year.month}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Group
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="group_code" (change)="selectGroup($event)"
+                                                        [ngClass]="{ 'disableFiel': is_update }">
+                                                        <option value="">Please Select Group</option>
+                                                        <option *ngFor="let year of cropGroupData"
+                                                            value="{{year.group_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{year.group_name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Crop
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="crop_code" (change)="selectCropData($event)"
+                                                        [ngClass]="{ 'disableFiel': is_update }">
+                                                        <option value="">Please Select Crop</option>
+                                                        <option *ngFor="let year of cropData"
+                                                            value="{{year.crop_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{year.crop_name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Variety
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="variety_code"
+                                                        [ngClass]="{ 'disableFiel': is_update }">
+                                                        <option value="">Please Select Variety</option>
+                                                        <option *ngFor="let year of varietyData"
+                                                            value="{{year.variety_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{year.variety_name}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                                <div class=" col-sm-12 col-md-2 pl-3">
+
+
+                                                    <label for="" class="left-heading required">Type of Seed
+                                                        Distributed</label>
+                                                </div>
+                                                <div class=" col-sm-12 col-md-4">
+                                                    <div
+                                                        class="col-md-12 col-sm-11 pl-sm-3 pl-lg-0 pl-4 col-lg-9 ml-xs-3 px-sm-4 pr-sm-4 col-11 col-xs-3 pl-sm-4 pr-sm-4 pl-md-4 pr-mr-4 pl-0">
+
+                                                        <div class="form-check form-check-inline   ">
+                                                            <div class="row">
+                                                                <div class="col-md-12 col-sm-12 col-lg-2 ml-3 ">
+
+                                                                    <input class="radio-button " id="specifyColor"
+                                                                        type="radio"
+                                                                        formControlName="type_of_seed_distributed"
+                                                                        value="F" [ngClass]="{
+    'disabled-radio': is_update
+  }" style="cursor: pointer; font-weight: 20px;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4   col-lg-6   col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class="form-check-label  font-size-18 radio-btn-class"
+                                                                        for="inlineRadio">Foundation</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-check form-check-inline pl-4   ">
+                                                            <div class="row">
+                                                                <div class="col-md-12 col-sm-12  col-lg-2 ">
+
+                                                                    <input class="radio-button" id="specifyColor"
+                                                                        type="radio" [ngClass]="{
+    'disabled-radio': is_update
+  }" formControlName="type_of_seed_distributed" value="C" style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4   col-lg-6   col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class="form-check-label  font-size-18 radio-btn-class"
+                                                                        for="inlineRadio">Certified</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Quantity of Seeds Distributed (in Kgs)
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                        placeholder="Enter the Quantity of Seeds"
+                                                        formControlName="quantity_of_seed">
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Assitance on Seed(in Rs/Kgs)
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                        placeholder="Enter the Assitance on Seed"
+                                                        formControlName="assistance_seed" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Total Assistance Seed Cost in Rs.
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                        formControlName="total_assistance_seed" readonly>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Additional State Contribution(State Top Up)(Per Kg)
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                        placeholder="Enter the Additional State Contribution"
+                                                        formControlName="additional_state_top_up">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Total State Top Up Cost in Kg.
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                        placeholder="Enter the Total State"
+                                                        formControlName="total_state_top_up" readonly>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Mode of Subsidy
+                                                    </label>
+                                                </div>
+                                                <div class=" col-sm-12 col-md-4">
+                                                    <div
+                                                        class="col-md-12 col-sm-11 pl-sm-3 pl-lg-0 pl-4 col-lg-9 ml-xs-3 px-sm-4 pr-sm-4 col-11 col-xs-3 pl-sm-4 pr-sm-4 pl-md-4 pr-mr-4 pl-0">
+
+                                                        <div class="form-check form-check-inline    ">
+                                                            <div class="row ">
+
+                                                                <div class="col-md-12 col-sm-12  col-lg-2  ">
+
+                                                                    <input class="radio-button" type="radio" value="C"
+                                                                        formControlName="mode"
+                                                                        style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4   col-lg-6   col-11 col-xs-3  ">
+
+                                                                    <label
+                                                                        class=" form-check-label font-size-18 radio-btn-class"
+                                                                        for="inlineRadio2">Cash &nbsp;&nbsp;
+                                                                        &nbsp;&nbsp;</label>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-check form-check-inline   ">
+                                                            <div class="row">
+                                                                <div class="col-md-12 col-sm-12 col-lg-2  ">
+
+                                                                    <input class="radio-button " id="specifyColor"
+                                                                        type="radio" formControlName="mode" value="K"
+                                                                        style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4 col-lg-6 col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class="form-check-label  font-size-18 radio-btn-class"
+                                                                        for="inlineRadio">Kind</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="pl-0 toggle-button" ngbDropdown>
+                                                    <img src="assets/images/16.svg" alt="" srcset="">
+                                                    <!-- <i class="fa-solid fa-angle-down downicon"></i> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-1 px-4">
+                                            <div class="row" *ngIf="ngForm.get('mode').value==='C'">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Mode of Transaction/Payment
+                                                    </label>
+                                                </div>
+                                                <div class=" col">
+                                                    <div
+                                                        class="col-md-12 col-sm-11 pl-sm-3 pl-lg-0 pl-4 col-lg-9 ml-xs-3 px-sm-4 pr-sm-4 col-11 col-xs-3 pl-sm-4 pr-sm-4 pl-md-4 pr-mr-4 pl-0">
+
+                                                        <div class="form-check form-check-inline    ">
+                                                            <div class="row ">
+
+                                                                <div class="col-md-12 col-sm-12  col-lg-2  ">
+
+                                                                    <input class="radio-button" type="radio"
+                                                                        value="Electronic" formControlName="transaction"
+                                                                        style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4 col-lg-6 col-11 col-xs-3  ">
+
+                                                                    <label
+                                                                        class=" form-check-label font-size-18 radio-btn-class"
+                                                                        for="inlineRadio2">Electronic &nbsp;&nbsp;
+                                                                        &nbsp;&nbsp;</label>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-check form-check-inline   ">
+                                                            <div class="row">
+                                                                <div class="col-md-12 col-sm-12 col-lg-2  ">
+
+                                                                    <input class="radio-button " id="specifyColor"
+                                                                        type="radio" formControlName="transaction"
+                                                                        value="Others" style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4   col-lg-6   col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class="form-check-label  font-size-18 radio-btn-class"
+                                                                        for="inlineRadio">Others</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+
+
+
+                                                </div>
+                                                <div class="pl-0 toggle-button" ngbDropdown>
+                                                    <img src="assets/images/16.svg" alt="" srcset="">
+                                                    <!-- <i class="fa-solid fa-angle-down downicon"></i> -->
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        {{ngForm.get("transaction").value==="Others"?"Mode of Other Fund
+                                                        Transfer":"Mode of Electronic Fund Transfer"}}
+
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class="form-control input-inventory"
+                                                        formControlName="electronic_others_transfer">
+
+                                                        <!-- Dynamic placeholder -->
+                                                        <option value="">
+                                                            {{ ngForm.get('transaction')?.value === 'Others'
+                                                            ? 'Please Select Others'
+                                                            : 'Please Select Electronic' }}
+                                                        </option>
+
+                                                        <!-- Dynamic data -->
+                                                        <option *ngFor="let item of selectedData" [value]="item.name">
+                                                            {{ item.name }}
+                                                        </option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                                <!-- button section -->
+                                <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10">
+                                    <button
+                                        class="btn-inventory-cancel search d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                        style="border: 2px solid #B64B1D;"
+                                        (click)="revertDataCancelation()">Cancel</button>
+                                    <button
+                                        class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mr-2"
+                                        style="border: 2px solid #B64B1D;"
+                                        (click)="is_update ? updateForm() : saveForm()">
+                                        {{ is_update? "Update":"Submit"}}
+                                    </button>
+
+                                </div>
+
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-12 pt-3">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- Search and Filter Container -->
+                                <div
+                                    class="col-12 d-flex align-items-center justify-content-between flex-wrap mb-2 gap-3 pt-3">
+                                    <!-- Search Input -->
+                                    <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Search" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 px-4 data-row">
+                    <div class="row card-inventory form-group ">
+                        <!-- <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12"> -->
+
+
+                        <div class="row data-row">
+                            <div class="table-responsive table-container">
+                                <table class="table table-bordered text-center">
+                                    <thead>
+
+                                        <tr class="data-row-header">
+                                            <th colspan="1">SNo.</th>
+                                            <th class="year-col" colspan="2">Year</th>
+                                            <th rowspan="2">Season</th>
+                                            <th colspan="1">Crop Group</th>
+                                            <th colspan="2">Crop</th>
+
+                                            <th colspan="2">Variety</th>
+
+                                            <th colspan="1">Type of Seed Distributed</th>
+                                            <th colspan="1">Quantity of Seeds Distributed (in Kgs)</th>
+                                            <th colspan="1">Assitance on Seed</th>
+                                            <th colspan="1">Total Assistance Seed Cost in Rs.</th>
+                                            <th colspan="1">Total State Top Up Cost in Kg</th>
+                                            <th colspan="1">Mode of Subsidy</th>
+                                            <th colspan="1">Mode of Transaction</th>
+                                            <th colspan="1">Mode of Transfer</th>
+                                            <th colspan="1">Action</th>
+                                        </tr>
+
+
+
+
+                                    </thead>
+
+                                    <tbody style="overflow-y:scroll;max-height:50px">
+
+                                        <tr *ngFor="let data of filteredData; let dataIndex=index">
+                                            <td colspan="1">{{dataIndex+1}}</td>
+                                            <td colspan="2">{{ data?.year
+                                                }}</td>
+                                            <td rowspan="1">{{ data?.season_name
+                                                }}</td>
+                                            <td colspan="1">{{ data?.crop_group_name
+                                                }}</td>
+                                            <td colspan="2">{{ data?.crop_name
+                                                }}</td>
+                                            <td colspan="2">{{ data?.variety_name
+                                                }}</td>
+                                            <td colspan="1">{{ data?.seed_distribution === 'F' ? 'Foundation' :
+                                                'Certified'
+                                                }}</td>
+                                            <td colspan="1">{{ data?.quantity_seed_distributed
+                                                }}</td>
+                                            <td colspan="1">{{ data?.asst_quantity
+                                                }}</td>
+                                            <td colspan="1">{{ data?.total_asst_quantity || 0
+                                                }}</td>
+
+                                            <td colspan="1">{{ data?.total_state_contribution
+                                                }}</td>
+
+                                            <td colspan="1">{{ data?.mode_subsidy === 'C' ? 'Cash' : 'Kind'
+                                                }}</td>
+                                            <td colspan="1">{{ data?.transaction_mode || '-'
+                                                }}</td>
+                                            <td colspan="1">{{ data?.
+                                                mode
+                                                || '-'
+                                                }}</td>
+
+                                            <td colspan="1"> <button class="list-action-buttons"
+                                                    style="cursor: pointer;" (click)="patchDataForUpdate(data)">
+                                                    <img src="assets/images/Vector.svg"
+                                                        [ngStyle]="{'opacity': freezeData ? '0.5' : '1', 'cursor': freezeData ? 'not-allowed' : 'pointer'}">
+                                                </button>
+                                            </td>
+
+
+
+
+                                        </tr>
+
+
+
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                        <!-- </div> -->
+                        <!-- <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10 ">
+                            <button
+                                class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                (click)="finalizeData()" [disabled]="freezeData"
+                                [ngClass]="{'activeBtn': !freezeData, 'disableBtn': freezeData}"
+                                *ngIf="(dummyData&&dummyData.length>=1)"
+                                [ngStyle]="{'border': freezeData ? '2px solid #DCDCDC' : '2px solid #B64B1D'}">
+                                Submit
+                            </button>
+                        </div> -->
+                        <div class="col-12 col-md-12 col-lg-12 px-4 px-md-3 py-1 pb-4 pl-4">
+                            <app-pagination-ui></app-pagination-ui>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

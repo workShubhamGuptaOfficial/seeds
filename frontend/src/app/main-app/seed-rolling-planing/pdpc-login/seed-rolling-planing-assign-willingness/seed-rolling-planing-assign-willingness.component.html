@@ -1,0 +1,305 @@
+<div class="main-inventory">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 title-inventory pl-2 pb-3 pt-0">
+            <span class="pb-1">
+                Assign Varieties to BSPC
+            </span>
+            <form [formGroup]="ngForm">
+
+                <!-- first card ui  -->
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div class="row card-inventory form-group align-items-end">
+                        <!-- Year of Indent -->
+                        <div class="col-12 col-xl-10 col-md-12 col-lg-12 pt-4">
+                            <div class="row">
+                                <!-- year of indent -->
+                                <div class="col-12 col-md-12 col-lg-12 col-xl-4 col-sm-12 mb-3 ">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label for="year" class="label-inventory required">Year</label>
+                                        </div>
+                                        <div class="col-12">
+                                            <select class="form-control input-inventory" formControlName="year">
+                                                <option value="">Please Select Year</option>
+
+                                                <option *ngFor="let year of inventoryYearData" [value]="year.year">
+                                                    {{ year.year_range }}
+                                                </option>
+                                                <!-- <option value="2029-30">2029-30</option>
+                                                <option value="2028-29">2028-29</option> -->
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- season  -->
+                                <div class="col-12 col-md-12 col-lg-12 col-xl-4 col-sm-12 mb-3">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label for="year" class="label-inventory required">Season</label>
+                                        </div>
+                                        <div class="col-12">
+                                            <select class="form-control input-inventory" formControlName="season">
+                                                <option value="">Please Select Season</option>
+                                                <option *ngFor="let s of inventorySeasonData" [value]="s.season">
+                                                    {{ s.season }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- crop -->
+                                <div class="col-12 col-md-4 col-lg-4 col-sm-12 mb-3">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <label for="year" class="label-inventory required">Crop</label>
+                                        </div>
+                                        <div class="col-12">
+                                            <select class="form-control input-inventory" formControlName="crop_code">
+                                                <option value="">Please Select Crop</option>
+                                                <option *ngFor="let c of inventoryCropData" [value]="c.crop_code">
+                                                    {{ c.crop_name }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 col-lg-2 col-sm-12 col-xl-2 px-2 mb-3">
+                            <div class="row">
+                                <div class="col-12 col-md-12 col-lg-12">
+                                    <p><span style="color:transparent;">.</span></p>
+                                </div>
+                                <div class="col-12 col-md-12 col-lg-12 col-xl-12 pl-2  pr-md-3">
+                                    <!-- form-button btn-inventory search d-inline-flex justify-content-center verticle-content-middle mb-3 -->
+                                    <button id="isSubmitBtn"
+                                        class="form-button btn-inventory search d-inline-flex justify-content-center verticle-content-middle"
+                                        (click)="getPageData()">Search</button>
+                                    <!-- (click)="search()" -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- second ui  -->
+                <div class="col-12 col-md-12 col-lg-12 pt-3" *ngIf="isCrop">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- Search and Filter Container -->
+                                <div
+                                    class="col-12 d-flex align-items-center justify-content-end flex-wrap mb-2 gap-3 pt-3">
+                                    <!-- Search Input -->
+                                    <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Search Keyword" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--third ui -->
+                <!-- <div class="col-12 col-md-12 col-lg-12 pt-0" > -->
+                <div class="row card-inventory form-group" *ngIf="isCrop">
+                    <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                        <div class="list-wrapper">
+                            <!-- Header Row -->
+                            <div class="row d-none d-md-flex data-row-header">
+
+                                <div class="col-6 col-md-1 py-2 d-flex verticle-content-middle  justify-content-center">
+                                    S/No
+                                </div>
+
+                                <div
+                                    class="col-md-3 d-flex align-items-center justify-content-center border-end justify-content-center">
+                                    Variety Name
+                                </div>
+
+                                <div class="col-md-2 d-flex align-items-center justify-content-center border-end">
+                                    Target Breeder Seed Quantity (qtl)
+                                </div>
+
+                                <div class="col-6 col-md-1 py-2 d-flex verticle-content-middle">
+                                    Willingness (Yes/No)
+                                </div>
+
+                                <div class="col-md-3 d-flex align-items-center justify-content-center border-end">
+                                    Select Bspcs Name(Yes) / Reason(No)
+                                </div>
+
+                                <div class="col-6 col-md-2 py-2 d-flex verticle-content-middle">
+                                    Bspc Name / Reason
+                                </div>
+
+                            </div>
+                            <!-- style="max-height: 350px; overflow-x: hidden;
+                                             overflow-y: auto; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;" -->
+
+                            <!-- Dynamic Rows -->
+                            <!-- style="overflow: visible;" class="table-responsive"  -->
+                            <div formArrayName="bspc" *ngIf="bspc && bspc.controls" style="overflow: visible;"
+                                class="table-responsive">
+                                <div class="row data-row" *ngFor="let data of originalCropList; let i = index"  [ngClass]="{'unassigned-row': !data.value?.bspc_ids || data.value?.bspc_ids.length === 0}"
+                                    [formGroupName]="i">
+                                    <!-- S.No -->
+                                    <div class="col-6 col-md-1 py-2 d-flex verticle-content-middle  justify-content-center"
+                                        [ngClass]="{'disabled-row':!isFinalSubmitButtonHide &&!ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value}">
+                                        <label class="d-md-none"><b>S.No:</b>&nbsp;</label>
+                                        <span>{{ i + 1 }}</span>
+                                    </div>
+
+                                    <!-- Variety Name -->
+                                    <div class="col-md-3 d-flex align-items-center justify-content-center border-end justify-content-center"
+                                        [ngClass]="{'disabled-row': !isFinalSubmitButtonHide &&!ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value}">
+                                        <label class="d-md-none"><b>Variety Name:</b>&nbsp;</label>
+                                        <span>
+                                            {{
+                                            ngForm.controls['bspc']['controls'][i].controls['variety_name'].value
+                                            }}
+                                        </span>
+                                    </div>
+
+                                    <!-- Target Breeder Seed Quantity -->
+                                    <div class="col-md-2 d-flex align-items-center justify-content-center border-end text-center"
+                                        style="position: relative;">
+                                        <div class="form-group w-100 px-2">
+                                            <label class="d-md-none">
+                                                <b>Target Breeder Seed Quantity:</b>
+                                            </label>
+                                            <!-- CLICK Event Only -->
+                                            <span (click)="onQuantityClick(i, $event)" class="quantity-link">
+                                                {{
+                                                ngForm.controls['bspc']['controls'][i].controls['total_seed_required'].value
+                                                }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="col-6 col-md-1 py-2 d-flex align-items-center justify-content-center crop-item">
+                                        <input type="checkbox" formControlName="willing_to_produced"
+                                            class="form-control" />
+                                        <label class="switch small-switch mb-0"></label>
+                                    </div>
+                                    <!-- Tentative Breeder Seed Quantity -->
+                                    <div class="col-md-3 d-flex align-items-center justify-content-center border-end justify-content-center "
+                                        *ngIf="ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value"
+                                        [ngClass]="{'disabled-row':!isFinalSubmitButtonHide && !ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value}">
+                                        <div class="form-group w-100 px-2"
+                                            [ngClass]="{'disabled-multi': isFinalSubmitButtonHide}">
+                                            <label class="d-md-none"><b>Production Center
+                                                    Name:</b>&nbsp;</label>
+
+                                            <ng-multiselect-dropdown [settings]="dropdownSettingsBspc"
+                                                class="custom-multiselect" [data]="bspcDataArray"
+                                                formControlName="bspc_ids" [placeholder]="'Select Bspc'"
+                                                (onSelect)="getBspcData($event)" (onDeSelect)="getBspcData($event)"
+                                                (onSelectAll)="getBspcData($event)"
+                                                (onDeSelectAll)="getBspcData($event)">
+                                            </ng-multiselect-dropdown>
+                                            <div
+                                                *ngIf="ngForm.get('bspc')?.get(i.toString())?.get('comment_id')?.hasError('required') && ngForm.get('bspc')?.get(i.toString())?.get('comment_id')?.touched">
+                                                <small class="text-danger">Please select at least one BSPC</small>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- select reason -->
+                                    <div class="col-md-3 d-flex align-items-center justify-content-center border-end justify-content-center "
+                                        *ngIf="!ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value">
+                                        <div class="form-group w-100 px-2">
+                                            <label class="d-md-none"><b>Reason:</b>&nbsp;</label>
+                                            <select class="form-control" formControlName="comment_id">
+                                                <option [ngValue]="null" disabled selected>Please Select
+                                                </option>
+
+                                                <option *ngFor="let data of reasonData" [ngValue]="data.id">
+                                                    {{ data.comment }}
+                                                </option>
+                                            </select>
+                                            <div
+                                                *ngIf="ngForm.get('bspc')?.get(i.toString())?.get('comment_id')?.hasError('required') && ngForm.get('bspc')?.get(i.toString())?.get('comment_id')?.touched">
+                                                <small class="text-danger">Please select reason</small>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Button Add Replacement Variety -->
+
+                                    <div class="col-6 col-md-2 py-2 d-flex flex-column reason-text"
+                                        *ngIf="ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value"
+                                        style="padding-right: 2rem!important;">
+
+                                        <div *ngFor="let bspc of data.get('bspc_ids')?.value || []; let i = index">
+                                            {{ i+1 }}. {{ bspc?.bspc_name }}
+                                        </div>
+
+                                    </div>
+                                    <div class="col-6 col-md-2 py-2 d-flex flex-column reason-text"
+                                        *ngIf="!ngForm.controls['bspc']['controls'][i].controls['willing_to_produced'].value"
+                                        style="padding-right: 2rem!important;">
+                                        <div>
+                                            {{
+                                            getReason(ngForm.controls['bspc']['controls'][i].controls['comment_id'].value)
+                                            || 'NA'}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- </div> -->
+                        </div>
+
+                        <!-- No Data Message -->
+
+                    </div>
+                </div>
+                <!-- </div> -->
+                <!-- fourth ui -->
+
+
+                <!-- Buttons -->
+
+                <!-- -->
+                <div class="col-12 pt-2" *ngIf="isCrop">
+                    <div class="row justify-content-end">
+                        <div class="col-auto">
+                            <!-- <button *ngIf="!isFinalSubmitButtonHide" class="clear-form-button btn-inventory mb-3"
+                                (click)="revertDataCancelation()">
+                                Cancel
+                            </button> -->
+                        </div>
+                        <div class="col-auto">
+                            <button *ngIf="!isFinalSubmitButtonHide" class="clear-form-button btn-inventory mb-3"
+                                (click)="saveAsDraft('draft')">
+                                Save as Draft
+                            </button>
+                        </div>
+                        <div class="col-auto">
+                            <button *ngIf="!isFinalSubmitButtonHide" (click)="finalizeDataSubmit()"
+                                [ngClass]="(!isDraftButtonHide || ngForm.invalid )?'disabled-btn':''"
+                                class="clear-form-button btn-inventory mb-3" [disabled]="!isDraftButtonHide">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>

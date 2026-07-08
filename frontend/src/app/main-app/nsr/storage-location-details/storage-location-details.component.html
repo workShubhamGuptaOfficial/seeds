@@ -1,0 +1,210 @@
+<section class="main-section container-fluid px-4">
+   
+    <div class="card shadow-sm p-3 mt-3">
+        <div class="mb-3">
+                <span class="heading_notofied">Storage Location Details</span>
+        </div>
+        <form [formGroup]="ngForm" >
+            <div class="row gap_mark_fixed mt-3">
+                    <div class="col-12 col-md-6">
+                        <div class="form-row-custom">
+                            <label for="fy" class="form-label-fixed required">Financial Year</label>
+                            <select id="fy" class="form-control  flex-row-1" formControlName="year" (change)="selectYear()">                                                                                                                                                           ()">
+                                <option [value]="null">--Select--</option>
+                                <option  *ngFor="let item of financialYear" [value]="item.year">{{item.fin_year}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 ">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed  required">State Name</label>
+                            <select class="form-control flex-grow-1 " formControlName="state_code" (change)="selectState($event)">
+                                <option [value]="null">--Select--</option>
+                                <option  *ngFor="let item of stateList" [value]="item.state_code">{{item.state_name}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                 <div class="col-12 col-md-6 ">
+                     <div class="form-row-custom"> 
+                         <label class="form-label-fixed required">District Name</label>
+                         <select class="form-control flex-grow-1 " formControlName="district_code" (change)="selectDistrict($event)">
+                             <option [value]="null">--Select--</option>
+                             <option  *ngFor="let item of districtList" [value]="item.district_code">{{item.district_name}}</option>
+                         </select>
+                     </div>
+                 </div>
+                 <div class="col-12 col-md-6 ">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">City/Town Name</label>
+                         <select class="form-control flex-grow-1 " formControlName="city_code" (change)="selectCity()">
+                             <option [value]="null">--Select--</option>
+                             <option  *ngFor="let item of cityList" [value]="item.city_code">{{item.city_name}}</option>
+                         </select>
+                     </div>
+                 </div>
+                 <div class="col-12 col-md-6  ">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">Maintenence Status</label>
+                         <div class="radio-group">
+                             <label><input type="radio"  value="Fumigated" formControlName="maintenance_status"> Fumigated</label>
+                             <label><input type="radio"  value="Sprayed" formControlName="maintenance_status"> Sprayed</label>
+                         </div>
+                     </div>
+                 </div>
+                  <div class="col-12 col-md-6  ">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">Cutt Off Date Adherence</label>
+                         <div class="radio-group">
+                             <label><input type="radio"  value="Y" formControlName="cut_off_date_adherence"> Yes</label>
+                             <label><input type="radio"  value="N" formControlName="cut_off_date_adherence"> No</label>
+                         </div>
+                     </div>
+                 </div>
+
+
+          
+              
+                 <div class="col-12 col-md-6 ">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">Address</label>
+                         <input class="form-control flex-grow-1 " formControlName="address"/>
+                     </div>
+                 </div>
+                   <div class="col-12 col-md-6">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">Owner</label>
+                         <input class="form-control flex-grow-1 "  formControlName="owner"/>
+                     </div>
+                 </div>
+                  <div class="col-12 col-md-6">
+                     <div class="form-row-custom">
+                         <label class="form-label-fixed required">Storage Capacity( in Qts)</label>
+                         <input class="form-control flex-grow-1 " type="number" formControlName="storage_capacity"/>
+                     </div>
+                 </div>
+                         <div class="col-12 col-md-12">
+                     <label class="form-label-fixed required">Incharge Official</label>
+                         <div class="form-row-custom">
+                             
+                             <div class="col-md-3">
+                             <label class="form-label-fixed required">Name</label>
+                             <input 
+                                 type="text"
+                                 class="form-control"
+                                 formControlName="incharge_office_name"
+                             />
+                             </div>
+
+                             <div class="col-md-3">
+                             <label class="form-label-fixed required">Designation</label>
+                             <select 
+                                 class="form-control"
+                                 formControlName="incharge_office_designation">
+                                 <option [value]="null">--Select--</option>
+                                 <option *ngFor="let item of deginationList" [value]="item.id">
+                                 {{item.name}}
+                                 </option>
+                             </select>
+                             </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label-fixed required">Contact</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                formControlName="incharge_office_contact"
+                                (input)="limitInput($event,'incharge_office_contact')"
+                            />
+                            <div
+                                class="text-danger mt-1"
+                                *ngIf="
+                                    ngForm.get('incharge_office_contact')?.touched &&
+                                    ngForm.get('incharge_office_contact')?.errors
+                                "
+                            >
+                                <small
+                                    *ngIf="ngForm.get('incharge_office_contact')?.errors?.['pattern']"
+                                >
+                                    Contact number must be exactly 10 digits.
+                                </small>
+                            </div>
+                        </div>
+                         </div>
+                     </div>
+
+                 <div class="col-12 col-md-6 d-flex align-items-center">
+                      <button type="submit" class="btn success ms-auto px-4 mr-3" (click)="onSubmitForm()" [disabled]="ngForm.invalid">{{ isEdit ? 'Update' : 'Submit' }}</button>
+                       <button  class="btn success ms-auto px-4"  (click)="resetForm()">Reset</button>
+                 </div>
+            </div>
+        </form>
+
+    </div>
+
+     <div class="card shadow-sm mt-3  mb-3" *ngIf="rows.length>0">
+        <div class="table-responsive">
+        <table class="table table-bordered custom-table mb-0">
+            <thead>
+            <tr class="table-header">
+                <th>#</th>
+                <th>Year</th>
+                <th>State Name</th>
+                <th>District Name</th>
+                <th>City Name</th>
+
+                <th>Maintenence Status</th>
+                <th>Cutt Off Date Adherence</th>
+
+                <th>Address</th>
+                <th>Owner</th>
+                <th>Capacity( in Qts)</th>
+
+                <th>Incharge Official Name</th>
+                <th>Incharge Official Designation</th>
+                <th>Incharge Official Contact</th>
+
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody *ngIf="rows.length;else noVarietyData">
+            <tr *ngFor="let row of rows;let i=index;">
+                <td>{{i+1}}</td>
+                <td>{{row['m_fin_year.fin_year']}}</td>
+                <td>{{row['m_state.state_name']}}</td>
+                <td>{{row['m_district.district_name']}}</td>
+                <td>{{row['m_city.city_name']}}</td>
+
+                <td>{{row.maintenance_status}}</td>
+                <td>{{row.cut_off_date_adherence=='Y'?"Yes":"No"}} </td>
+
+                <td>{{row.address}}</td>
+                <td>{{row.owner}}</td>
+                <td>{{row.storage_capacity}}</td>
+
+                <td>{{row.incharge_office_name}}</td>
+                <td>{{row['m_designation.name']}}</td>
+                <td>{{row.incharge_office_contact}}</td>
+                <td >
+                <button class="list-action-buttons" style="cursor: pointer;" (click)="onEditForm(row)">
+                    <img  src="assets/images/Vector.svg" style="opacity: 1; cursor: pointer;">
+                </button>
+                <button class="list-action-buttons" style="cursor: pointer;" (click)="onDeleteForm(row)">
+                    <img  src="assets/images/Vector_delete.svg" style="opacity: 1; cursor: pointer;">
+                </button>
+                </td>
+            </tr>
+            </tbody>
+            <ng-template #noVarietyData>
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No Data Found
+                        </td>
+                    </tr>
+            </ng-template>
+        </table>
+        </div>
+    </div>
+
+
+</section>

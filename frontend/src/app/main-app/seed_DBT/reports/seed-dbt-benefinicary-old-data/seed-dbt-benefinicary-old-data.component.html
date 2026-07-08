@@ -1,0 +1,201 @@
+<div class="row my-4 w-100 mx-0">
+  <div class="col-12 d-flex justify-content-center verticle-content-middle">
+    <div class="main-content-form-wrapper px-0 py-2">
+      <div class="row">
+        <form [formGroup]="ngForm">
+          <div class="col-12 px-4 mt-2">
+            <div class="row">
+              <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                <span class="heading_notofied">Seed DBT Benefinicary Old Data Report</span>
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+
+
+              <div class="col-md-4 pl-2 pt-0">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">State Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <select class=" form-control input-inventory" formControlName="state_name">
+                    <option value="">Select State name</option>
+                    <option *ngFor="let year of stateList" value="{{year.state_code}}">
+                      <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                      {{year.state_name}}
+                    </option>
+                  </select>
+
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">District</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsDistrictList"
+                    [data]="districtList" formControlName="district_name" [placeholder]="'Select District'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading ">Block Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsBlockList"
+                    [data]="blockDropdownList" formControlName="block_name" [placeholder]="'Select Block Name'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-1 
+                ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading">Sub District Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsSubDistrictList"
+                    [data]="subDistrictDropdownList" formControlName="sub_district_name"
+                    [placeholder]="'Select Sub District Name'">
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+
+              <div class="col-md-4 pl-2 pt-1 
+                ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading">Village Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsVillageList"
+                    [data]="villageDropdownList" formControlName="village_name" [placeholder]="'Select Village Name'">
+                  </ng-multiselect-dropdown>
+                </div>
+              </div>
+
+              <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                <button type="button"
+                  class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                  (click)="onSearch()"
+                  [disabled]="!ngForm.get('state_name')?.value || !ngForm.get('district_name')?.value"> Search </button>
+
+                <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                  class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                  Clear
+                </button>
+
+                <div class="dropdown float-right export_dropdown" *ngIf="row?.length > 0">
+                  <button (click)="myFunction()"
+                    class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-1 mx-2"
+                    style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                    </i></button>
+                  <div id="myDropdown" class="dropdown-content">
+                    <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a> -->
+                    <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                  </div>
+                </div>
+              </div>
+
+              <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                <hr _ngcontent-cvx-c131="" class="separator m-0">
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="col-12 px-4 data-row " *ngIf="showGrid" id="seed-dbt-beneficiary-old-data-download-excel-tables">
+          <div class="list-wrapper px-4 py-3">
+
+            <div class="row d-md-flex data-row-header extra-header">
+              <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                <div class="fs-title">
+                  Seed DBT Benefinicary Old Data Report
+                </div>
+                <div class="fs-unit">
+                  Unit: Quintal
+                </div>
+              </div>
+            </div>
+
+            <div class="row data-row">
+              <div class="table-responsive table-container">
+
+                <table class="table table-bordered text-center">
+                  <thead>
+                    <tr></tr>
+                    <tr class="data-row-header">
+                      <th colspan="2">SNo.</th>
+                      <th class="year-col" colspan="2">State Name</th>
+                      <th colspan="2">District Name</th>
+                      <th colspan="2">Block Name</th>
+                      <th colspan="2">Sub District Name</th>
+                      <th colspan="2">Village</th>
+                      <th colspan="2">Name</th>
+                      <th colspan="3">Father/Hushands Name</th>
+                      <th colspan="2">gender</th>
+                      <th colspan="2">Phone Number</th>
+                      <th colspan="2">Farmer Type</th>
+                      <th colspan="2">Category</th>
+
+                    </tr>
+                  </thead>
+
+                  <tbody *ngIf="row && row.length > 0; else noData">
+
+                    <tr *ngFor="let data of row; let dataIndex=index">
+                      <td colspan="2">{{dataIndex+1}}</td>
+                      <td colspan="2">{{ data?.state_name
+                        }}</td>
+                      <td colspan="2">{{ data?.district_name
+                        }}</td>
+                      <td colspan="2">{{ data?.block_name
+                        }}</td>
+                      <td colspan="2">{{ data?.sub_district_name
+                        }}</td>
+                      <td colspan="2">{{ data?.village_name
+                        }}</td>
+                      <td colspan="2">{{ data?.name
+                        }}</td>
+                      <td colspan="3">{{ data?.father_name
+                        }}</td>
+
+                      <td colspan="2">{{ data?.gender==='M'?'Male':'Female'
+                        }}</td>
+                      <td colspan="2">{{ data?.contact_person_mobile
+                        }}</td>
+                      <td colspan="2">{{ data?.farmer_type??'NA'}}</td>
+                      <td colspan="2">{{ data?.cast}}</td>
+
+                    </tr>
+
+                  </tbody>
+
+                  <ng-template #noData>
+                    <tbody>
+                      <tr>
+                        <td colspan="26" class="text-center py-5 text-muted" style="font-size: 16px;">
+                          No data found
+                        </td>
+                      </tr>
+                    </tbody>
+                  </ng-template>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-12 col-lg-12 px-4 px-md-3 py-1 pb-4 pl-4">
+              <app-pagination-ui></app-pagination-ui>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

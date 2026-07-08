@@ -1,0 +1,208 @@
+<section class="main-section container-fluid px-4">
+
+    <div class="card shadow-sm p-3 mt-3">
+        <div class="mb-3 mt-2">
+             <span class="heading_notofied">NSR Achievement By State Seed Corporation </span>
+        </div>
+           <form [formGroup]="ngForm" >
+               <div class="row gap_mark_fixed  mt-3">
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label for="fy" class="form-label-fixed required">Financial Year</label>
+                            <select id="fy" class="form-control flex-grow-1" formControlName="year" (change)="selectYear()">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of financialYear" [value]="item.year">{{item.fin_year}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Seed Class</label>
+                            <div class="radio-group">
+                                <label><input type="radio"  value="Foundation" formControlName="seed_class" (change)="selectSeedClass()"> Foundation</label>
+                                <label><input type="radio"   value="Certified" formControlName="seed_class" (change)="selectSeedClass()"> Certified</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                    <div class="form-row-custom">
+                        <label class="form-label-fixed required">Season</label>
+                        <div class="radio-group">
+                            <label *ngFor="let item of seasonList">
+                                <input type="radio"  [value]="item.season_code" formControlName="season" (change)="selectSeason()">
+                                    {{item.season}}
+                            </label>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Crop Name</label>
+                            <select class="form-control flex-grow-1 " formControlName="crop_code" (change)="selectCrop($event)">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of cropNameList" [value]="item.crop_code">{{item.crop_name}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                                 <label class="form-label-fixed required">
+                                    * Variety Name 
+                                    </label>
+                                 <div class="form-input-group">
+                                    <label class="top-label">
+                                        Target Fixed by Centre  <span class="text-danger">{{(centertargetData?.qty_target)? (centertargetData.qty_target | number:'1.2-2'):0}}</span>
+                                    </label>
+
+                                    <select class="form-control" formControlName="variety_code" (change)="selectVariety()">
+                                        <option [value]="null">--Select--</option>
+                                        <option *ngFor="let item of varietyList" [value]="item.variety_code">
+                                        {{item.variety_name}}
+                                        </option>
+                                    </select>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Storage Location (District)</label>
+                            <select class="form-control flex-grow-1 " formControlName="storage_location" (change)="selectDistrict($event)">
+                                <option [value]="null">--Select--</option>
+                                <option  *ngFor="let item of districtList" [value]="item.district_code">{{item.district_name}}</option>
+                             <!-- <option value="Patna">Patna</option>
+                             <option value="Amravati">Amravati</option> -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required"> City / Name</label>
+                            <select class="form-control flex-grow-1 " formControlName="city_code" (change)="selectCity($event)"  >
+                            <option [value]="null">--Select--</option>
+                             <option  *ngFor="let item of cityList" [value]="item.city_code">{{item.city_name}}</option>
+                            <!-- <option   value="Delhi">Delhi</option>
+                            <option   value="Kolkata">Kolkata</option> -->
+
+                            </select>
+                        </div>
+                    </div>
+                      <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed">Owner</label>
+                            <input class="form-control flex-grow-1 " [readOnly]="true" [value]="cityDetails.owner" />
+                            <!-- <select class="form-control flex-grow-1 " formControlName="crop_code">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of cropNameList" [value]="item.crop_code">{{item.crop_name}}</option>
+                            </select> -->
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed">Address</label>
+                            <input class="form-control flex-grow-1 " [readOnly]="true" [value]="cityDetails.address"/>
+                            <!-- <select class="form-control flex-grow-1 " formControlName="crop_code">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of cropNameList" [value]="item.crop_code">{{item.crop_name}}</option>
+                            </select> -->
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Achievement</label>
+                            <input class="form-control flex-grow-1 " type="number" formControlName="qty_seed_storage"/>
+                            <!-- <select class="form-control flex-grow-1 " formControlName="crop_code">
+                            <option [value]="null">--Select--</option>
+                            <option  *ngFor="let item of cropNameList" [value]="item.crop_code">{{item.crop_name}}</option>
+                            </select> -->
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">   
+                        <div class="form-group-custom1">
+                             <div class="form-row-custom1">
+                                <label class="form-label-fixed">Duration</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="duration"  value="Short" formControlName="duration"> Short</label>
+                                    <label><input type="radio" name="duration"  value="Medium" formControlName="duration"> Medium</label>
+                                </div>
+                             </div>
+                             <div class="form-row-custom1">
+                                <label class="form-label-fixed mr-3">Reasons for shortfall in Qty. if any</label>
+                                <input type="text" formControlName="reason" class="input-text-box" />
+                             </div>
+                        </div>
+                    </div>
+                     <div class="col-12 col-md-4">
+                        <div class="form-row-custom">
+                            <label class="form-label-fixed required">Qty. reserved for SAAR</label>
+                           <input class="form-control flex-grow-1 " type="number" formControlName="qty_reversed_saar"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex align-items-center">
+                         <button type="submit" class="btn success ms-auto px-4 mr-3" (click)="onSubmitForm()" [disabled]="!ngForm.valid">{{ isEdit ? 'Update' : 'Submit' }}</button>
+                        <!-- <button  type="submit" class="btn success ms-auto px-4" [disabled]="!ngForm.valid"  (click)="onSubmitForm()">Submit</button> -->
+                          <button  class="btn success ms-auto px-4"  (click)="resetForm()">Reset</button>
+                    </div>
+               </div>
+           </form>
+
+    </div>
+
+     <div class="card shadow-sm mt-3  mb-3" *ngIf="rows.length>0">
+        <div class="table-responsive">
+        <table class="table table-bordered custom-table mb-0">
+            <thead>
+            <tr class="table-header">
+                <th>#</th>
+                <th>Financial Year</th>
+                <th>Crop Name</th>
+                <th>Season</th>
+                <th>Seed Class</th>
+                <th>Variety Name</th>
+                <th>Location of Storage</th>
+                <th>City Name</th>
+                <th>Achievement </th>
+                <th>Duration</th>
+                <th>Reasons for shortfall in Qty. if any</th>
+                <th>Saarc</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody *ngIf="rows.length;else noVarietyData">
+            <tr *ngFor="let row of rows;let i=index;">
+                <td>{{i+1}}</td>
+                <td>{{row['m_fin_year.fin_year']}}</td>
+                <td>{{row['m_crop.crop_name']}}</td>
+                <td>{{row['m_season.season']}}</td>
+                <td>{{row.seed_class}}</td>
+                <td>{{row['m_crop_variety.variety_name']}}</td>
+                <td>{{row['m_district.district_name']}}</td>
+                <td>{{row['m_city.city_name']}}</td>
+                <td>{{row.qty_seed_storage}}</td>
+                <td>{{row.duration}}</td>
+                <td>{{row.reason}}</td>
+                <td>{{row.qty_reversed_saar}}</td>
+                <td >
+                <button class="list-action-buttons" style="cursor: pointer;" (click)="onEditForm(row)">
+                    <img  src="assets/images/Vector.svg" style="opacity: 1; cursor: pointer;">
+                </button>
+                <button class="list-action-buttons" style="cursor: pointer;" (click)="onDeleteForm(row)">
+                    <img  src="assets/images/Vector_delete.svg" style="opacity: 1; cursor: pointer;">
+                </button>
+                </td>
+            </tr>
+            </tbody>
+            <ng-template #noVarietyData>
+                <tr>
+                    <td colspan="12" class="text-center">
+                        No Data Found
+                        </td>
+                    </tr>
+            </ng-template>
+        </table>
+        </div>
+    </div>
+
+
+</section>

@@ -1,0 +1,141 @@
+<section class="main-section container-fluid px-4">
+  <div class="card shadow-sm p-3">
+    <div class="mb-3">
+      <span class="heading_notofied">Seed Availability State-wise</span>
+    </div>
+    <form [formGroup]="ngForm">
+      <div class="row gap_mark_fixed">
+        <div class="col-12 col-md-6">
+          <!-- <div class="form-row-custom"> -->
+          <div class="row">
+            <div class="col-12 col-md-5">
+              <label for="fy" class="left-heading required">Year</label>
+            </div>
+            <div class="col-12 col-md-7">
+              <select id="fy" class="form-control" formControlName="year" (change)="selectYear()">
+                <option [value]="null">--Select--</option>
+                <option *ngFor="let item of financialYear" [value]="item.year">{{item.fin_year}}</option>
+              </select>
+            </div>
+          </div>
+        
+        <!-- </div> -->
+      </div>
+
+      <div class="col-12 col-md-6">
+        <!-- <div class="form-row-custom"> -->
+        <div class="row">
+          <div class="col-12 col-md-5">
+            <label for="agency" class="left-heading required">Season</label>
+          </div>
+          <div class="col-12 col-md-7 radio-group">
+            <label *ngFor="let item of seasonList"><input type="radio" name="season" [value]="item.season_code"
+                formControlName="season" (change)="selectSeason()"> {{item.season}}</label>
+          </div>
+
+        </div>
+        <!-- </div> -->
+      </div>
+
+
+
+      <div class="col-12 col-md-6">
+        <!-- <div class="form-row-custom"> -->
+        <div class="row">
+          <div class="col-12 col-md-5">
+            <label class="left-heading required">Crop </label>
+          </div>
+          <div class="col-12 col-md-7">
+            <select class="form-control" formControlName="crop_code">
+              <option [value]="null">--Select--</option>
+              <option *ngFor="let item of cropList" [value]="item.crop_code">{{item.crop_name}}</option>
+            </select>
+
+          </div>
+        </div>
+        <!-- </div> -->
+      </div>
+      <div class="col-12 col-md-6">
+        <!-- <div class="form-row-custom"> -->
+        <div class="row">
+          <div class="col-12 col-md-5">
+            <label class="left-heading required">Requirement <span style="color:red; font-size:70%">(Qty. in Lakh
+                Qtls.)</span></label>
+          </div>
+          <div class="col-12 col-md-7">
+            <input type="number" class="form-control flex-grow-1 mt-2"  (keypress)="validateDecimal($event)" formControlName="req">
+
+          </div>
+        </div>
+        <!-- </div> -->
+      </div>
+      <div class="col-12 col-md-6">
+        <!-- <div class="form-row-custom"> -->
+        <div class="row">
+          <div class="col-12 col-md-5">
+            <label class="left-heading required">
+              Availability <span style="color:red; font-size:70%">(Qty. in Lakh Qtls.)</span></label>
+          </div>
+          <div class="col-12 col-md-7">
+            <input type="number" class="form-control flex-grow-1 mt-2" formControlName="aval" (keypress)="validateDecimal($event)">
+
+          </div>
+        </div>
+        <!-- </div> -->
+      </div>
+      <div class="col-md-4 d-flex start-flex align-items-center">
+        <button class="btn success ms-auto px-4 mr-3" (click)="onSubmitForm()">{{ isEdit ? 'Update' : 'Submit'
+          }}</button>
+        <button class="btn success ms-auto px-4" (click)="resetForm()">Reset</button>
+      </div>
+
+
+      </div>
+
+    </form>
+  </div>
+
+  <div class="card shadow-sm mt-3" *ngIf="rows.length">
+    <div class="table-responsive">
+      <table class="table table-bordered custom-table mb-0">
+        <thead>
+          <tr class="table-header">
+            <th>S.No</th>
+            <th>Financial Year</th>
+            <th>Season</th>
+            <th>State</th>
+            <th>Requirement</th>
+            <th>Availability</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="rows.length;else noVarietyData">
+          <tr *ngFor="let row of rows;let i=index;">
+            <td>{{i+1}}</td>
+            <td>{{row.year}}</td>
+            <td>{{row.season}}</td>
+            <td>{{row.crop}}</td>
+            <td>{{row.req | number:'1.2-2'}}</td>
+            <td>{{row.aval | number:'1.2-2'}}</td>
+            <td>
+              <button class="list-action-buttons" style="cursor: pointer;" (click)="onEditForm(row)">
+                <img src="assets/images/Vector.svg" style="opacity: 1; cursor: pointer;">
+              </button>
+              <button class="list-action-buttons" style="cursor: pointer;" (click)="onDeleteForm(row)">
+                <img src="assets/images/Vector_delete.svg" style="opacity: 1; cursor: pointer;">
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <ng-template #noVarietyData>
+          <tr>
+            <td colspan="9" class="text-center">
+              No Data Found
+            </td>
+          </tr>
+        </ng-template>
+      </table>
+    </div>
+  </div>
+
+</section>

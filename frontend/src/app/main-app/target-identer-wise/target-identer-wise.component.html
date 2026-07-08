@@ -1,0 +1,457 @@
+
+<div class="p-3 border rounded">
+  <h4 class="mb-3">Target BSPC Wise Report</h4>
+  <div class="mb-3">
+  <div class="applied-filters-section mb-3 p-2 applied-filter-bar">
+  <div class="row text-white fw-bold d-flex flex-nowrap align-items-center">
+    <!-- Year of Indent -->
+    <div class="text-start flex-grow-1 indent">
+      Year of Indent : {{ appliedFilters.year }}
+    </div>    
+    <!-- Season -->
+    <div class="text-center flex-grow-1 ">
+      Season : {{ getSeasonDisplay(appliedFilters.season) }}
+    </div>
+    <!-- Crop Type -->
+    <div class="text-end flex-grow-1 Type">
+      Crop Type : {{ appliedFilters.crop_type }}
+    </div>    
+  </div>
+  </div>
+  </div>
+
+  <!-- STATE LEVEL TABLE -->
+  <div *ngIf="currentLevel === 'state' && !isLoading">
+    <!-- TABLE TITLE -->
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">
+      BSPC Wise Group
+    </div>
+
+    <div class="row mb-2" *ngIf="hasFilterValue(appliedFilters.search_filter) || hasFilterValue(appliedFilters.year_from) || hasFilterValue(appliedFilters.year_to)">
+      <div class="col-md-12 text-center">
+        <small class="text-muted">
+          <span *ngIf="hasFilterValue(appliedFilters.search_filter)">
+             Search: "{{ appliedFilters.search_filter }}" 
+          </span>
+          <span *ngIf="hasFilterValue(appliedFilters.year_from)" class="ms-2">
+             From: {{ appliedFilters.year_from }}
+          </span>
+          <span *ngIf="hasFilterValue(appliedFilters.year_to)" class="ms-2">
+            To: {{ appliedFilters.year_to }}
+          </span>
+        </small>
+      </div>
+    </div>
+    
+    <div class="middle_line"></div>
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" 
+             class="form-control search-input res-input" 
+             placeholder="Search BSPC Name, Crops, etc..."
+             [(ngModel)]="searchKeyword" 
+             (input)="applySearch()" 
+             style="width: 300px;" />
+      <div class="d-flex gap-2">
+        <div class="filterbtn">
+          <button class="filter-btn" (click)="toggleFilter()">
+            <i class="fa fa-filter"></i> More Filters
+          </button>
+        </div>
+         
+        <div class="position-relative">
+          <button class="form-button search d-inline-flex align-items-center red-export-btn"
+                  (click)="showExportOptions = !showExportOptions">
+            Export To <i class="bi bi-caret-down-fill ms-1"></i>
+          </button>
+          <ul class="dropdown-menu" [class.show]="showExportOptions" 
+              style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+            <li><a class="dropdown-item" href="javascript:void(0)" 
+                   (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" 
+                   (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showFilterSection" class="row mb-2 p-3 border rounded bg-light">
+      <div class="col-md-3">
+        <label class="search_text">BSPC Name</label>
+        <select class="form-control" [(ngModel)]="filter.cropGroup">
+          <option value="">All</option>
+          <option *ngFor="let group of cropGroups" [value]="group">
+            {{ group }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="search_text">Lifted Percentage</label>
+        <select class="form-control" [(ngModel)]="filter.liftedPercent">
+          <option value="">All</option>
+          <option value="50">Above 50%</option>
+          <option value="75">Above 75%</option>
+          <option value="90">Above 90%</option>
+          <option value="100">100% Lifted</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="search_text">Surplus/Deficit</label>
+        <select class="form-control" [(ngModel)]="filter.surplusDeficit">
+          <option value="">All</option>
+          <option value="surplus">Surplus Only (+)</option>
+          <option value="deficit">Deficit Only (-)</option>
+          <option value="balanced">Balanced (0)</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex align-items-end gap-2">
+        <button class="btn btn-outline-secondary w-50" (click)="resetFilter()">
+          Reset
+        </button>
+        &nbsp;
+        <button class="btn btn-outline-secondary w-50" (click)="applyFilter()">
+          Apply Filter
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MAIN TABLE -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>BSPC<br>Name</th>
+            <th>No. of Crops</th>
+            <th>No. of Varieties</th>
+            <th>Target Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Produced Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Surplus/Deficit ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredData; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.cropGroup }}</td>
+            <td class="text-primary cursor-pointer" (click)="showCropDetailsTable(item)">
+                {{item.noOfCrops}}
+            </td>
+              <td class="text-primary cursor-pointer" 
+                (click)="showVarietyDetailsTable(item)"
+                style="text-decoration: underline;">
+                  {{ item.noOfVarieties }}
+              </td>
+              <td class="fw-bold">
+              {{
+                item.targetQty != null
+                  ? (item.targetQty % 1 === 0
+                      ? item.targetQty
+                      : (item.targetQty | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td class="fw-bold">
+              {{
+                item.producedQty != null
+                  ? (item.producedQty % 1 === 0
+                      ? item.producedQty
+                      : (item.producedQty | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td [ngClass]="item.surplusDeficitColor">
+                {{ item.surplusDeficitStatus }}             
+            </td>
+            <td class="fw-bold">
+              {{
+                item.total_allocated_quantity != null
+                  ? (item.total_allocated_quantity % 1 === 0
+                      ? item.total_allocated_quantity
+                      : (item.total_allocated_quantity | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td class="fw-bold">
+              {{
+                item.liftedQty != null
+                  ? (item.liftedQty % 1 === 0
+                      ? item.liftedQty
+                      : (item.liftedQty | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <!-- <td [ngClass]="{
+                  'text-success': (item.liftedQty/item.total_allocated_quantity)*100 >= 80,
+                  'text-warning': (item.liftedQty/item.total_allocated_quantity)*100 >= 50 && 
+                                 (item.liftedQty/item.total_allocated_quantity)*100 < 80,
+                  'text-danger': (item.liftedQty/item.total_allocated_quantity)*100 < 50
+                }">
+              {{ formatPercentage((item.liftedQty/item.total_allocated_quantity)*100) }}%
+            </td> -->
+            <td
+              [ngClass]="getLiftedPercentageInfo(item.liftedQty, item.total_allocated_quantity).class"
+            >
+              {{ getLiftedPercentageInfo(item.liftedQty, item.total_allocated_quantity).value }}%
+            </td>
+          </tr>
+          
+          <tr *ngIf="filteredData.length === 0 && !isLoading">
+            <td colspan="9" class="text-center text-muted py-3">
+              No indenter data found. 
+              <span *ngIf="!appliedFilters.year || !appliedFilters.season || !appliedFilters.crop_type">
+                Please select Year, Season and Crop Type filters.
+              </span>
+            </td>
+          </tr>
+        </tbody>
+
+        <tfoot class="total-row" style="background-color: #f8f9fa;">
+          <tr>
+          <td colspan="2" class="fw-bold">Total</td>
+          <td>{{ calculateColumnSum(filteredData, 'noOfCrops') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'noOfVarieties') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'targetQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'producedQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateSurplusColumnSum(filteredData, 'surplusDeficitStatus') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_allocated_quantity') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'liftedQty') | number:'1.2-2' }}</td>
+          <td>
+            <!-- {{ formatPercentage(calculateLiftedPercentage(
+              calculateColumnSum(filteredData, 'liftedQty'),
+              calculateColumnSum(filteredData, 'total_allocated_quantity')
+            )) }}% -->
+          </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+
+  <div *ngIf="currentLevel === 'group' && !isLoading">
+    <div class="d-flex justify-content-between align-items-center header-wrapper-button ">
+      <h5 class="fw-bold mb-0 text-primary">
+        <i class="bi bi-arrow-left me-2 cursor-pointer" (click)="goBack()"></i>
+        {{ filteredData[0]?.cropGroup || 'Selected Indenter' }}
+      </h5>
+      <button class="form-button search mb-3 res-btn" (click)="goBack()">
+        <i class="bi bi-arrow-left me-1"></i> Back
+      </button>
+    </div>
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">
+      BSPC Wise Crop Details
+    </div>
+    <div class="middle_line"></div> 
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" 
+             class="form-control search-input res-input" 
+             placeholder="Search Crop Name..."
+             [(ngModel)]="searchKeyword" 
+             (input)="applySearch()" 
+             style="width: 300px;" />
+      
+      <div class="position-relative">
+        <button class="form-button search d-inline-flex align-items-center red-export-btn"
+                (click)="showExportOptions = !showExportOptions">
+          Export To <i class="bi bi-caret-down-fill ms-1"></i>
+        </button>
+        <ul class="dropdown-menu" [class.show]="showExportOptions" 
+            style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+          <li><a class="dropdown-item" href="javascript:void(0)" 
+                 (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+          <li><a class="dropdown-item" href="javascript:void(0)" 
+                 (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="table-responsive" *ngIf="showCropDetails">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>Crop Name</th>
+            <th>No. of Varieties</th>
+            <th>Target Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Produced Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Surplus/Deficit  ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let crop of filteredData; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ crop.cropName }}</td>
+            <td class="text-primary cursor-pointer" 
+                (click)="showVarietyDetailsTable(crop)"
+                style="text-decoration: underline;">
+              {{ crop.noOfVarieties }}
+            </td>
+            <td class="fw-bold">
+              {{
+                crop.targetQty != null
+                  ? (crop.targetQty % 1 === 0
+                      ? crop.targetQty
+                      : (crop.targetQty | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td class="fw-bold">
+              {{
+                crop.producedQty != null
+                  ? (crop.producedQty % 1 === 0
+                      ? crop.producedQty
+                      : (crop.producedQty | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td [ngClass]="crop.surplusDeficitColor">
+                {{ crop.surplusDeficitStatus }} 
+            </td>
+            <td class="fw-bold">
+              {{
+                crop.total_allocated_quantity != null
+                  ? (crop.total_allocated_quantity % 1 === 0
+                      ? crop.total_allocated_quantity
+                      : (crop.total_allocated_quantity | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+            <td>{{ crop.liftedQty | number:'1.3-3' }}</td>
+             <td
+              [ngClass]="getLiftedPercentageInfo(crop.liftedQty, crop.total_allocated_quantity).class"
+            >
+              {{ getLiftedPercentageInfo(crop.liftedQty, crop.total_allocated_quantity).value }}%
+            </td>
+          </tr>
+          <tr *ngIf="filteredData.length === 0">
+            <td colspan="8" class="text-center text-muted py-3">
+              No crop details found for this indenter.
+            </td>
+          </tr>
+        </tbody>
+        <tfoot class="total-row" style="background-color: #f8f9fa;">
+          <tr>
+          <td colspan="2" class="fw-bold">Total</td>
+          <td>{{ calculateColumnSum(filteredData, 'noOfVarieties') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'targetQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'producedQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateSurplusColumnSum(filteredData, 'surplusDeficitStatus') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_allocated_quantity') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'liftedQty') | number:'1.2-2' }}</td>
+          <td>
+          </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+
+<div *ngIf="currentLevel === 'variety' && !isLoading">
+  <div class="d-flex justify-content-between align-items-center header-wrapper-button">
+    <h5 class="fw-bold mb-0 text-primary">
+      <i class="bi bi-arrow-left me-2 cursor-pointer" (click)="goBack()"></i>
+      {{ filteredData[0]?.cropGroup || 'Selected BSPC' }}
+    </h5>
+    <button class="form-button search mb-3 res-btn" (click)="goBack()">
+      <i class="bi bi-arrow-left me-1"></i> Back
+    </button>
+  </div>
+
+  <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">
+    BSPC Wise Variety Details
+  </div>  
+  <div class="middle_line"></div>
+  <div class="search-export-container d-flex justify-content-between align-items-center">
+    <input type="text" 
+           class="form-control search-input res-input" 
+           placeholder="Search Variety Name..."
+           [(ngModel)]="searchKeyword" 
+           (input)="applySearch()" 
+           style="width: 300px;" />
+    
+    <div class="position-relative">
+      <button class="form-button search d-inline-flex align-items-center red-export-btn"
+              (click)="showExportOptions = !showExportOptions">
+        Export To <i class="bi bi-caret-down-fill ms-1"></i>
+      </button>
+      <ul class="dropdown-menu" [class.show]="showExportOptions" 
+          style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+        <li><a class="dropdown-item" href="javascript:void(0)" 
+               (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+        <li><a class="dropdown-item" href="javascript:void(0)" 
+               (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Variety Details Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>S.No</th>
+          <th>Crop Name</th>
+          <th>Variety Name</th>
+          <!-- <th>Indent Qty ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th> -->
+          <th>Target Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+          <th>Produced Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+          <th>Surplus/Deficit ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+          <th>Allocated Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+          <th>Lifted Quantity ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+          <th>Lifted Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let variety of filteredData; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ variety.cropName }}</td>
+          <td>{{ variety.varietyName }}</td>
+          <td>{{ variety.targetQty | number:'1.2-2' }}</td>
+          <td>{{ variety.producedQty | number:'1.2-2' }}</td>
+          <td [ngClass]="variety.surplusDeficitColor">
+            {{ variety.surplusDeficitStatus }}
+          </td>
+           <td class="fw-bold">
+              {{
+                variety.total_allocated_quantity != null
+                  ? (variety.total_allocated_quantity % 1 === 0
+                      ? variety.total_allocated_quantity
+                      : (variety.total_allocated_quantity | number:'1.3-3'))
+                  : 'NA'
+              }}
+            </td>
+          <td>{{ variety.liftedQty | number:'1.3-3' }}</td>
+           <td
+              [ngClass]="getLiftedPercentageInfo(variety.liftedQty, variety.total_allocated_quantity).class"
+            >
+              {{ getLiftedPercentageInfo(variety.liftedQty, variety.total_allocated_quantity).value }}%
+            </td>
+        </tr>        
+        <tr *ngIf="filteredData.length === 0">
+          <td colspan="9" class="text-center text-muted py-3">
+            No variety details found for this BSPC.
+          </td>
+        </tr>
+      </tbody>
+      <tfoot class="total-row" style="background-color: #f8f9fa;">
+        <tr>
+          <td colspan="3" class="fw-bold">Total</td>
+          <td>{{ calculateColumnSum(filteredData, 'targetQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'producedQty') | number:'1.2-2' }}</td>
+          <td>{{ calculateSurplusColumnSum(filteredData, 'surplusDeficitStatus') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_allocated_quantity') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'liftedQty') | number:'1.2-2' }}</td>
+          <td>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+</div>

@@ -1,0 +1,300 @@
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+      <div class="main-content-form-wrapper px-0 py-2">
+        <div class="row">
+  
+          <!-- ================= FILTER SECTION ================= -->
+          <div class="col-12 pl-4 pb-3 px-4 mt-2 ml-2">
+
+            <!-- Filter Button -->
+            <div class="col-12 d-flex justify-content-start mb-0 filting">
+              <button class="filter-btn" (click)="toggleFilter()">
+                <i class="fa fa-filter"></i> Filter Options
+              </button>
+            </div>
+  
+            <!-- Filter Dropdown -->
+            <div *ngIf="showFilter" class="col-12 pl-3">
+              <form [formGroup]="ngForm">
+                <div class="row">
+  
+                  <!-- State Dropdown -->
+                  <div class="col-12 col-md-4 mt-3 px-0 pr-3 pl-0">
+                    <div class="col-12 px-0">
+                      <label for="Crop Group" class="search_txt">State Name</label>
+                    </div>
+                    <div class="col-12 mt-0 px-0">
+                      <div ngbDropdown class="d-inline-block w-100">
+                        <button class="btn takeplacholder w-100 crop toggle-button"
+                                id="state"
+                                ngbDropdownToggle
+                                style="text-align: left;font-weight:400;">
+                          {{selected_state && (selected_state.length>30)
+                            ? (selected_state.substring(0,30)+'...')
+                            : selected_state ? selected_state :'Select State'}}
+                        </button>
+  
+                        <div class="dropdown-menu w-100"
+                             ngbDropdownMenu="state"
+                             aria-labelledby="sortMenu">
+                          <input type="text"
+                                 class="form-control px-4"
+                                 formControlName="state_text">
+  
+                          <!-- Loop State List -->
+                          <button class="dropdown-item"
+                                  *ngFor="let data of stateList"
+                                  (click)="state_select(data)"
+                                  #dropdownItem
+                                  [attr.data-parent-name]="'state'">
+                            {{data && data.state_name ? data.state_name : ''}}
+                          </button>
+                        </div>
+                      </div>
+  
+                      <!-- Dropdown Icon -->
+                      <div class="pl-0 toggle-button" ngbDropdown>
+                        <i class="fa-solid fa-angle-down downicon" (click)="cnClick()"></i>
+                      </div>
+                    </div>
+                  </div>  
+                  
+                   <!-- Central Dropdown -->
+                  <!-- <div class="col-12 col-md-4 mt-3 px-0 pr-3 pl-0">
+                    <div class="col-12 px-0">
+                      <label for="Crop Group" class="search_txt">Type Of Agency</label>
+                    </div>
+                    <div class="col-12 mt-0 px-0">
+                      <div ngbDropdown class="d-inline-block w-100">
+                        <button class="btn takeplacholder w-100 crop toggle-button"
+                                id="state"
+                                ngbDropdownToggle
+                                style="text-align: left;font-weight:400;">
+                          {{selected_central && (selected_central.length>30)
+                            ? (selected_central.substring(0,30)+'...')
+                            : selected_central ? selected_central :'Select Central'}}
+                        </button>
+  
+                        <div class="dropdown-menu w-100"
+                             ngbDropdownMenu="state"
+                             aria-labelledby="sortMenu">
+                          <input type="text"
+                                 class="form-control px-4"
+                                 formControlName="central_text">
+  
+                           
+                          <button class="dropdown-item"
+                                  *ngFor="let data of centralList"
+                                  (click)="central_select(data)"
+                                  #dropdownItem
+                                  [attr.data-parent-name]="'central'">
+                            {{data && data.state_name ? data.state_name : ''}}
+                          </button>
+                        </div>
+                      </div>
+  
+                       
+                      <div class="pl-0 toggle-button" ngbDropdown>
+                        <i class="fa-solid fa-angle-down downicon" (click)="cnClick1()"></i>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="col-12 col-md-4 mt-3 px-0 pr-3 pl-0">
+                    <div class="col-12 px-0">
+                        <label class="search_txt">Type Of Agency</label>
+                    </div>
+
+                    <div class="col-12 mt-0 px-0">
+                      <select class="form-control input-inventory"
+                        formControlName="type_of_agency" (change)="onAgencyTypeChange()">
+                        <option value="" disabled >Select Agency</option>
+                        <option value="2" >All</option>
+                        <option value="0">Central Agency</option>
+                        <option value="1">State Agency</option>
+                      </select>
+                    </div>
+                  </div>
+
+
+                   <!-- Placeholder for additional filters -->
+                  <div class="col-12 col-md-4 pl-1 mt-2 px-4 pr-2"></div>
+  
+                  <!-- Separator -->
+                  <!-- <div class="col-12 px-0">
+                    <hr class="separator m-0 mr-3">
+                  </div> -->
+                </div>
+              </form>
+            </div>
+          </div> 
+          <!-- ================= EXCEL EXPORT TABLE ================= -->
+          <table id="excel-table" style="display:none"> 
+            <thead>
+              <tr>
+                <td [attr.colspan]="2">List of Indenters</td>
+              </tr>
+              <!-- *ngIf="isSearchData" -->
+              <tr  >
+                <th scope="col" class="col-md-0 sn-report" [attr.colspan]="2">Selected State Name</th> 
+                <th scope="col" class="col-md-0 sn-report" [attr.colspan]="2">Selected Type Of Agency</th> 
+              </tr>
+            </thead>
+            <tbody>
+             <tr >
+                <td [attr.colspan]="2">
+                  {{ngForm.controls['state_id'].value
+                    ? getStateListData(ngForm.controls['state_id'].value)
+                    : 'NA'}}
+                </td> 
+                <td [attr.colspan]="2">
+                   {{ ngForm.controls['type_of_agency'].value == '1' ? 'State Agency'
+                      : ngForm.controls['type_of_agency'].value == '0' ? 'Central Agency' 
+                      :  ngForm.controls['type_of_agency'].value == '2' ? 'All' :'NA'
+                   }}
+                </td> 
+              </tr>
+            </tbody>
+            <tr></tr>
+            <!-- Column Headers -->
+            <thead>
+              <tr>
+                <th scope="col" class="col-md-0 py-3">S/N</th>
+                <th scope="col" class="col-md-2 py-3">Agency Name</th>
+                <th scope="col" class="col-md-2 py-3">Status</th>
+                <!-- <th scope="col" class="col-md-1 py-3">Short Name</th> -->
+                <th scope="col" class="col-md-2 py-3">State</th> 
+                <th scope="col" class="col-md-1 py-3">Contact Person Name</th>
+                <th scope="col" class="col-md-1 py-3">Contact Person Designation</th>
+                <th scope="col" class="col-md-1 py-3">Mobile</th>
+                <th scope="col" class="col-md-2 py-3">Email ID</th> 
+              </tr>
+            </thead>
+  
+            <!-- Data Rows (completeData used for Excel Export) -->
+            <tbody *ngFor="let data of completeData; let dataIndex=index">
+              <tr>
+                <td class="sn-td-report">{{ dataIndex + 1 }}.</td>
+                <td title="{{data?.agency_name || 'NA'}}">{{data?.agency_name || 'NA'}}</td>
+                <td title="{{data?.is_active == 1 ? 'Active' : 'ISACTIVE'}}">
+                  {{data?.is_active == 1 ? 'ACTIVE' : 'ACTIVE'}}
+                </td>
+                <!-- <td title="{{data?.short_name || 'NA'}}">{{data?.short_name || 'NA'}}</td> -->
+                <td title="{{data?.m_state?.state_name || 'NA'}}">
+                  {{data?.m_state?.state_name?.length > 0 ? data.m_state.state_name : 'NA'}}
+                </td>
+                <td title="{{data?.contact_person_name || 'NA'}}">{{data?.contact_person_name || 'NA'}}</td>
+        <td title="{{data?.m_designation?.name || 'NA'}}">{{data?.m_designation?.name || 'NA'}}</td>
+        <td title="{{data?.user?.mobile_number || 'NA'}}">{{data?.user?.mobile_number || 'NA'}}</td>
+                <td title="{{data?.email || 'NA'}}">{{data?.email || 'NA'}}</td> 
+              </tr>
+            </tbody>
+          </table>
+          <!-- ================= END EXCEL EXPORT HIDDEN TABLE ================= -->
+  
+  
+          <!-- ================= LIST HEADER ================= -->
+          <div class="col-12 px-4">
+            <div class="list-wrapper px-4 py-3">
+  
+              <!-- List Header -->
+              <div class="row d-md-flex data-row-header extra-header">
+                <div class="col-12 col-md-12 py-3 d-flex justify-content-between align-items-center text-white">
+                  <div class="mx-auto">List of Indenters</div>
+                  <div>(Total Indenters: {{ countData }})</div>
+                </div>
+              </div>
+  
+              <!-- Search & Export -->
+              <div class="col-12 pt-3">
+                <div class="search-export-container mb-2">
+                  <!-- Search Box -->
+                  <input type="text"
+                         class="form-control search-input input1"
+                         placeholder="Search Keyboard"
+                         [(ngModel)]="searchText"
+                         (input)="onSearch()"/>
+  
+                  <!-- Export Dropdown -->
+                  <div class="dropdown float-right export_dropdown drop1">
+                    <button type="button"
+                            (click)="myFunction()"
+                            class="form-button search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-0"
+                            style="font-size: 87%;">
+                      Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                    <div id="myDropdown" class="dropdown-content">
+                      <a (click)="download()">
+                        <img src="assets/icons/pdf-icon.png" width="20" height="20"> PDF
+                      </a>
+                      <a (click)="exportexcel()">
+                        <img src="assets/icons/excel.jpg" width="20"> Excel
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                    
+                 
+                  <div class="row data-row">
+  <table class="table table-bordered table-responsive">
+    <thead>
+      <tr class="data-row-header">
+        <th class="col-md-0 height sn-report">S/N</th>
+        <th class="col-md-1 height">Agency Name</th>
+        <th class="col-md-1 height">Status</th>
+        <!-- <th class="col-md-2 height">Short Name</th> -->
+        <th class="col-md-2 height">State</th>
+        <!-- <th class="col-md-1 height">Agency Type</th> -->
+        <!--<th class="col-md-1 height">Address</th> -->
+        <th class="col-md-1 height">Contact Person Name</th>
+        <th class="col-md-1 height">Contact Person Designation</th>
+        <th class="col-md-1 height">Mobile</th>
+        <th class="col-md-1 height">Email ID</th>
+        <!-- <th class="col-md-1 height">Status</th> -->
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Data Rows -->
+      <tr  *ngFor="let data of completeData; let dataIndex=index">
+        <td class="sn-td-report">
+          {{ (filterPaginateSearch.itemListCurrentPage - 1) *
+             filterPaginateSearch.itemListPageSize + dataIndex + 1 }}.
+        </td>
+        <td title="{{data?.agency_name || 'NA'}}">{{data?.agency_name || 'NA'}}</td>
+                <td title="{{data?.is_active == 1 ? 'Active' : 'ACTIVE'}}">
+          <!-- {{data?.is_active == 1 ? 'ACTIVE' : 'ISACTIVE'}} -->
+           {{data?.is_active == 1 ? 'ACTIVE' : 'ACTIVE'}}
+        </td> 
+        <td title="{{data?.m_state?.state_name || 'NA'}}">
+          {{data?.m_state?.state_name?.length > 0 ? data.m_state.state_name : 'NA'}}
+        </td> 
+        <td title="{{data?.contact_person_name || 'NA'}}">{{data?.contact_person_name || 'NA'}}</td>
+        <td title="{{data?.m_designation?.name || 'NA'}}">{{data?.m_designation?.name || 'NA'}}</td>
+        <td title="{{data?.user?.mobile_number || 'NA'}}">{{data?.user?.mobile_number || 'NA'}}</td>
+        <td title="{{data?.email || 'NA'}}">{{data?.email || 'NA'}}</td> 
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+
+    <div class="col-12 px-3 py-3">
+          <!-- <app-pagination-ui></app-pagination-ui> -->
+        </div>
+  
+        <div *ngIf="completeData && completeData.length < 1"
+             class="px-2 py-3 w-100" style="height: 50px;">
+          <div class="d-flex verticle-content-middle justify-content-center w-100">
+            No Data Found.
+          </div>
+        </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

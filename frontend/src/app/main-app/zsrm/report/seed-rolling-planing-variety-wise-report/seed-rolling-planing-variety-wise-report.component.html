@@ -1,0 +1,253 @@
+<form [formGroup]="ngForm">
+<div class="row my-4 w-100 mx-0">
+  <div class="col-12 d-flex justify-content-center verticle-content-middle">
+    <div class="main-content-form-wrapper px-0 py-2">
+      <div class="row">
+        
+          <div class="col-12 px-4 mt-2">
+            <div class="row">
+              <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                <span class="heading_notofied">Seed Rolling Planing Variety Wise</span>
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+
+
+              <div class="col-md-4">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Year</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsYear" [data]="inventoryYearData"
+                    formControlName="year_of_indent" [placeholder]="'Select Year'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Season</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsSeason" [data]="seasonList"
+                    formControlName="season" [placeholder]="'Select Season'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Crop Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsCropList" [data]="cropDropdownList"
+                    formControlName="crop_name" [placeholder]="'Select Crop Name'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+
+              <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                <button type="button"
+                  class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                  [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                  class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                  Clear
+                </button>
+
+
+                <div class="dropdown float-right export_dropdown" *ngIf="row.years?.length > 0">
+                  <button (click)="myFunction()"
+                    class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                    style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                    </i></button>
+                  <div id="myDropdown" class="dropdown-content">
+                      <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                <hr _ngcontent-cvx-c131="" class="separator m-0">
+              </div>
+            </div>
+          </div>
+        <div class="col-12 px-4 data-row" *ngIf="row.years?.length > 0" id="srp-download-excel-varitey-tables">
+          <div class="list-wrapper px-4 py-3">
+            <div class="row d-md-flex data-row-header extra-header">
+              <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                <div class="fs-title" >
+                  Seed Rolling Planing  variety Wise
+                </div>
+              </div>
+            </div>
+            <div class="row data-row">
+              <div class="table-responsive">
+                <table class="table table-bordered text-center">
+
+                  <thead>
+                    <tr></tr>
+                    <tr class="data-row-header">
+                      <th>Year</th>
+                      <th>Season</th>
+                      <th>Crop</th>
+                      <th>Total Area (in Ha)</th>
+                      <th>Seed Rate (Qt./Ha)</th>
+                      <th>SRR</th>
+                      <th>Variety Name</th>
+                      <th>Breeder Seed (Qt.)</th>
+                      <th>Foundation Seed (Qt.)</th>
+                      <th>Certified Seed (Qt.)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <ng-container *ngFor="let year of row.years; let yIndex=index">
+                    <ng-container *ngFor="let season of year.seasons; let sIndex=index">
+                      <ng-container *ngFor="let crop of season.crops; let cIndex=index">
+                        <ng-container *ngIf="crop.varieties?.length > 0; else noVariety">
+                          <ng-container *ngFor="let variety of crop.varieties; let vIndex=index">
+
+                            <tr>
+                              <td *ngIf="sIndex==0 && cIndex==0 && vIndex==0"
+                              [attr.rowspan]="year.totalRecords">
+                              {{year.year}}
+                              </td>
+                              <td *ngIf="cIndex==0 && vIndex==0"
+                              [attr.rowspan]="season.totalRecords">
+                              {{season.season}}
+                              </td>
+                              <td *ngIf="vIndex==0"
+                              [attr.rowspan]="crop.varieties.length">
+                                {{crop.crop_name}}
+                              </td>
+                              <td *ngIf="vIndex==0" [attr.rowspan]="crop.varieties.length">
+                              {{crop.total_area | number:'1.2-2'}}
+                              </td>
+                              <td *ngIf="vIndex==0" [attr.rowspan]="crop.varieties.length">
+                              {{crop.seed_rate | number:'1.2-2'}}
+                              </td>
+                              <td *ngIf="vIndex==0" [attr.rowspan]="crop.varieties.length">
+                              {{crop.srr | number:'1.2-2'}}
+                              </td>
+                              <td>{{variety.variety_name}}</td>
+                              <td>{{variety.breeder_seed | number:'1.2-2'}}</td>
+                              <td>{{variety.foundation_seed | number:'1.2-2'}}</td>
+                              <td>{{variety.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+
+                            </tr>
+                            <tr  *ngIf="vIndex ===crop.varieties.length-1"  class="total-record" style="opacity:0.5">
+                              <td class="total-label-crop" colspan="1"><b>Crop Total</b></td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                              <td>{{crop.totals.breeder_seed | number:'1.2-2'}}</td>
+                              <td>{{crop.totals.foundation_seed | number:'1.2-2'}}</td>
+                              <td>{{crop.totals.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+                            </tr>
+
+                          </ng-container>
+                        </ng-container>
+                        <ng-template #noVariety>
+
+                          <tr>
+                              <td *ngIf="sIndex==0 && cIndex==0"
+                              [attr.rowspan]="year.totalRecords">
+                              {{year.year}}
+                              </td>
+
+                              <td *ngIf="cIndex==0"
+                              [attr.rowspan]="season.totalRecords">
+                              {{season.season}}
+                              </td>
+
+                              <td>{{crop.crop_name}}</td>
+
+                              <td>{{crop.total_area | number:'1.2-2'}}</td>
+                              <td>{{crop.seed_rate | number:'1.2-2'}}</td>
+                              <td>{{crop.srr | number:'1.2-2'}}</td>
+
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+                              <td>-</td>
+
+                          </tr>
+                            <tr  class="total-record" style="opacity:0.5">
+                              <td class="total-label-crop" colspan="1"><b>Crop Total</b></td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                                <td>{{'-'}}</td>
+                              <td>{{crop.totals.breeder_seed | number:'1.2-2'}}</td>
+                              <td>{{crop.totals.foundation_seed | number:'1.2-2'}}</td>
+                              <td>{{crop.totals.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+                          </tr>
+
+                        </ng-template>
+                      </ng-container>
+                    <tr class="total-record" style="opacity:0.6">
+                      <td class="total-label-season" colspan="2"><b>Season Total</b></td>
+                      <td>{{season.totals.total_area | number:'1.2-2'}}</td>
+                        <td>{{'-'}}</td>
+                        <td>{{'-'}}</td>
+                        <td>{{'-'}}</td>
+                      <td>{{season.totals.breeder_seed | number:'1.2-2'}}</td>
+                      <td>{{season.totals.foundation_seed | number:'1.2-2'}}</td>
+                      <td>{{season.totals.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+                    </tr>
+
+                    </ng-container>
+                  <tr class="total-record" style="opacity:0.8">
+                    <td class="total-label-year" colspan="3"><b>Year Total</b></td>
+                    <td>{{year.totals.total_area | number:'1.2-2'}}</td>
+                     <td>{{'-'}}</td>
+                      <td>{{'-'}}</td>
+                      <td>{{'-'}}</td>
+                    <td>{{year.totals.breeder_seed | number:'1.2-2'}}</td>
+                    <td>{{year.totals.foundation_seed | number:'1.2-2'}}</td>
+                    <td>{{year.totals.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+
+                  </tr>
+                  </ng-container>
+                    <tr class="total-record" style="opacity:1">
+                      <td class="total-label-grand"  colspan="3"><b>Grand Total</b></td>
+                      <td>{{row.grandTotals.total_area | number:'1.2-2'}}</td>
+                      <td>{{'-'}}</td>
+                      <td>{{'-'}}</td>
+                      <td>{{'-'}}</td>
+                      <td>{{row.grandTotals.breeder_seed | number:'1.2-2'}}</td>
+                      <td>{{row.grandTotals.foundation_seed | number:'1.2-2'}}</td>
+                      <td>{{row.grandTotals.required_qty_of_certified_seeds | number:'1.2-2'}}</td>
+                    </tr>
+                  </tbody>
+
+                </table>
+                <ng-template #noVarietyData>
+                  <p class="text-center">No Data Found</p>
+                </ng-template>
+              </div>
+              <ng-template #noVarietyData>
+                <div class="text-center">
+                  <p>No Data Found</p>
+                </div>
+              </ng-template>
+              <ng-template #noVarietyData>
+                <div class="text-center w-100">
+                  <p>No Data Found</p>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
+</form>

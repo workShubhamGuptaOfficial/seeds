@@ -1,0 +1,109 @@
+body {
+  background: #f4f6f9;
+}
+
+.main-section {
+  margin-top: 10px;
+}
+
+.card {
+  border-radius: 10px;
+  border: none;
+}
+
+.form-row-custom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-label-fixed {
+  min-width: 180px;
+  max-width: 180px;
+  font-weight: 500;
+  white-space: normal;
+  color: #2329ff;
+
+}
+
+.form-control {
+  border-radius: 6px;
+  padding: 6px 10px;
+  width: 100%;
+}
+
+/* .form-control:focus {
+  border-color: #198754;
+  box-shadow: 0 0 4px rgba(25, 135, 84, 0.3);
+} */
+
+.radio-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.radio-group label{
+    font-weight: bold;
+}
+
+
+.success {
+  border-radius: 5px;
+  color: #fff;
+  background-color: #E97E15;
+  padding: 8px 12px;        /* better UI */
+  display: inline-block;    /* useful for labels/buttons */
+}
+
+.custom-table {
+  font-size: 14px;
+}
+
+.table-top-header th {
+  background: #E97E15 0% 0% no-repeat padding-box;
+  color: white;
+  font-weight: 600;
+  padding: 10px;
+}
+
+.table-header th {
+   background: #E97E15 0% 0% no-repeat padding-box;
+  color: white;
+  text-align: center;
+}
+
+.custom-table td {
+  vertical-align: middle;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  border: none;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.gap_mark_fixed{
+ column-gap: 200px;
+ row-gap: 15px;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: #E97E15;
+    z-index: 20;
+}
+.table-container {
+    max-height: 500px;
+    /* control height */
+    overflow-y: auto;
+}
+

@@ -1,0 +1,648 @@
+<form [formGroup]="ngForm">
+    <div class="main-inventory 1">
+        <div class="row">
+            <div class="col-12 px-3 mt-2">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 title-inventory pl-0 pt-1 pb-2">
+                    Beneficiary Registration Details
+                </div>
+
+                <!-- first card ui  -->
+                <!-- <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row card-inventory form-group pb-3"> -->
+                <!-- start sectio 1  -->
+                <!-- <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12 pt-1">
+                            <div class="row"> -->
+                <!-- year of indent -->
+                <!-- <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                            <label for="year" class="left-heading">Search Beneficiary</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-sm-6">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                            <label for="year" class="left-heading"> Aadhar Number</label>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                            <input
+                                             type="number"
+       maxlength="12"
+       pattern="[0-9]*"
+       class="form-control input-inventory"
+       formControlName="aadhar_number"
+       placeholder="Enter Aadhaar Number"
+                                                
+                                                >
+                                            <div class=" errorMessage"
+                                                *ngIf="submitted || ngForm.controls['aadhar_number'].invalid && (ngForm.controls['aadhar_number'].dirty || ngForm.controls['aadhar_number'].touched)">
+                                                <span *ngIf=" ngForm.controls['aadhar_number'].errors?.['required']">
+                                                    Please enter Aadhar Number.
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+                <!-- season  -->
+                <!-- <div class="col-12 col-md-4 col-lg-4 col-sm-6 col-xl-4 pr-1 pl-1">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                            <label for="season" class="left-heading required">Name (as mentioned in
+                                                Aadhar) </label>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                            <input type="text" class=" form-control input-inventory"
+                                                formControlName="aadhar_name" placeholder="Enter Name"
+                                              >
+                                            <div class="errorMessage"
+                                                *ngIf="submitted || ngForm.controls['aadhar_name'].invalid && (ngForm.controls['aadhar_name'].dirty || ngForm.controls['aadhar_name'].touched)">
+                                                <span *ngIf="ngForm.controls['aadhar_name'].errors?.['required']">
+                                                    Please enter Name.
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4 col-lg-4 col-sm-6 col-xl-2 pr-1 pl-1">
+                                    <div class="d-flex align-items-end justify-content-center h-100 " style="padding-top: 30px;">
+                                        <button
+                                            class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                            style="border: 2px solid #B64B1D;">Reset</button>
+                                    </div>
+                                </div> -->
+
+                <!-- </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row card-inventory form-group">
+
+                        <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+
+                            <div class="row form-group pl-2">
+                                <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+
+                                    <div class="row">
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="nsc" class="left-heading required">
+                                                        Farmer Name
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="text" class=" form-control input-inventory"
+                                                        formControlName="aadhar_name"  (keypress)="onlyAlphabets($event)"
+                                                        placeholder="Enter Farmer Name">
+
+                                                </div>
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="nsc" class="left-heading required">
+                                                        State
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-lg-4 col-md-12 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="state_code" (change)="selectState($event)">
+                                                        <option value="">Please Select State</option>
+                                                        <option *ngFor="let state of stateData"
+                                                            value="{{state.state_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{state.state_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['state_code'].invalid && ngForm.controls['state_code'].dirty || ngForm.controls['state_code'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['state_code'].errors?.['required']">
+                                                            Please Select State.
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="ssc" class="left-heading required">
+                                                        District
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="district_code" (change)="selectDistrict($event)">
+                                                        <option value="">Please Select District</option>
+                                                        <option *ngFor="let district of districtData"
+                                                            value="{{district.district_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{district.district_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['district_code'].invalid && ngForm.controls['district_code'].dirty || ngForm.controls['district_code'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['district_code'].errors?.['required']">
+                                                            please Select District.
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="ssc" class="left-heading required">
+                                                        Sub District
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-lg-4 col-md-12 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="sub_district_code" (change)="selectSubDistrict($event)">
+                                                        <option value="">Please Select Sub District</option>
+                                                        <option *ngFor="let subDistrict of subDistrictData"
+                                                            [value]="subDistrict.sub_district_code" >
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{subDistrict.sub_district_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['sub_district_code'].invalid && ngForm.controls['sub_district_code'].dirty || ngForm.controls['sub_district_code'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['sub_district_code'].errors?.['required']">
+                                                            Please Select Sub District.
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="pvt" class="left-heading required">
+                                                        Block
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-lg-4 col-md-12 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="block_code">
+                                                        <option value="">Please Select Block</option>
+                                                        <option *ngFor="let block of blockData"
+                                                            value="{{block.block_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{block.block_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['block_code'].invalid && ngForm.controls['block_code'].dirty || ngForm.controls['block_code'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['block_code'].errors?.['required']">
+                                                            Enter the value of Others
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="others" class="left-heading required">
+                                                        Village
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="village_code">
+                                                        <option value="">Please Select Village</option>
+                                                        <option *ngFor="let village of villageData"
+                                                            value="{{village.village_code}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{village.village_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['village_code'].invalid && ngForm.controls['village_code'].dirty || ngForm.controls['village_code'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['village_code'].errors?.['required']">
+                                                            Enter the value of Others
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="shtorsur" class="left-heading required">
+                                                        Father/Husband Name
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="text" class=" form-control input-inventory"
+                                                        placeholder="Enter the Father/Hushand Name" (keypress)="onlyAlphabets($event)"
+                                                        formControlName="father_name">
+                                                </div>
+                                                <div class=" col-sm-12 col-md-2 pl-3">
+
+
+                                                    <label for="" class="left-heading required">Gender</label>
+                                                </div>
+                                                <div class=" col-sm-12 col-md-4">
+                                                    <div
+                                                        class="col-md-12 col-sm-11 pl-sm-3 pl-lg-0 pl-4 col-lg-9 ml-xs-3 px-sm-4 pr-sm-4 col-11 col-xs-3 pl-sm-4 pr-sm-4 pl-md-4 pr-mr-4 pl-0">
+
+                                                        <div class="form-check form-check-inline    ">
+                                                            <div class="row ">
+
+                                                                <div class="col-md-12 col-sm-12  col-lg-2 ml-3  ">
+
+                                                                    <input class="radio-button" type="radio"
+                                                                        formControlName="gender" value="M"
+                                                                        style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class=" col-md-12 col-sm-4 col-lg-6 col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class=" form-check-label font-size-18 radio-btn-class"
+                                                                        for="inlineRadio2">Male &nbsp;&nbsp;
+                                                                        &nbsp;&nbsp;</label>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-check form-check-inline   ">
+                                                            <div class="row">
+                                                                <div class="col-md-12 col-sm-12  col-lg-2 ">
+
+                                                                    <input class="radio-button " id="specifyColor"
+                                                                        type="radio" formControlName="gender" value="F"
+                                                                        style="cursor: pointer;" />
+                                                                </div>
+                                                                <div
+                                                                    class="col-md-12 col-sm-4   col-lg-6   col-11 col-xs-3 ">
+
+                                                                    <label
+                                                                        class="form-check-label  font-size-18 radio-btn-class"
+                                                                        for="inlineRadio">Female</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+  <div class="col-12 pt-4 px-4">
+                                            <div class="row">
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="nsc" class="left-heading required">
+                                                        Farmer Mobile Number
+                                                    </label>
+                                                </div>
+                                                <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <input type="number" class=" form-control input-inventory"
+                                                    
+  type="text"
+  formControlName="mobile_number"
+  maxlength="10"
+  (keypress)="onlyNumbers($event)"
+
+                                                        placeholder="Enter Mobile Number"/>
+
+                                                </div>
+
+                                                <div class="col-sm-12 col-md-12 col-lg-2 pl-3">
+                                                    <label for="nsc" class="left-heading required">
+                                                        Category
+                                                    </label>
+                                                </div>
+                                                 <div class="col-sm-12 col-md-12 col-lg-4 pr-4">
+                                                    <select class=" form-control input-inventory"
+                                                        formControlName="cast">
+                                                        <option value="">Please Select Category</option>
+                                                        <option *ngFor="let category of categoryData"
+                                                            value="{{category.id}}">
+                                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                                            {{category.category_name}}
+                                                        </option>
+                                                    </select>
+                                                    <div class="username errorMessage"
+                                                        *ngIf="submitted ||ngForm.controls['cast'].invalid && ngForm.controls['cast'].dirty || ngForm.controls['cast'].touched">
+                                                        <span
+                                                            *ngIf=" ngForm.controls['cast'].errors?.['required']">
+                                                            please Select District.
+                                                        </span>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <!-- button section -->
+                                <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10">
+                                     <button
+  class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mr-2"
+  style="border: 2px solid #B64B1D;"
+  (click)="is_update ? updateForm() : saveForm()">
+{{ is_update? "Update":"Submit"}}
+</button>
+                                    <button
+                                        class="btn-inventory-cancel search d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                        style="border: 2px solid #B64B1D;" (click)="revertDataCancelation()">Cancel</button>
+                                    
+
+                                   
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+<!-- <div class="col-12 col-md-12 col-lg-12 pt-3">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row"> -->
+                                <!-- Search and Filter Container -->
+                                <!-- <div
+                                    class="col-12 d-flex align-items-center justify-content-between flex-wrap mb-2 gap-3 pt-3"> -->
+                                    <!-- Search Input -->
+                                    <!-- <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Search" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                  <div class="col-12 col-md-12 col-lg-12 pt-3">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- Search and Filter Container -->
+                                <div
+                                    class="col-12 d-flex align-items-center justify-content-between flex-wrap mb-2 gap-3 pt-3">
+                                    <!-- Search Input -->
+                                    <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Search" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+
+                    <div class="row card-inventory form-group">
+                        <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                            <div class="list-wrapper">
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12"
+                                    style="text-align: right; font-weight: bold;">
+                                    <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="30px"
+                                            height="30px"></a>&nbsp; -->
+                                    <!-- <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="30px"
+                                            height="30px"></a> -->
+                                </div>
+
+                                <div class="row d-none d-md-flex data-row-header">
+                                    <div
+                                        class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        S/N</div>
+                                    <!-- <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Year
+                                    </div>
+                                    <div
+                                        class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Season</div> -->
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Name</div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Father/Husband Name</div>
+                                    <div
+                                        class="col-12 col-md-1 py-2 d-flex align-items-center justify-content-center text-center">
+                                        State</div>
+                                    <div
+                                        class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        District</div>
+                                    <!-- <div
+                                        class="col-12 col-sm-2 col-md-2 col-lg-2 col-xl-2 py-2 d-flex align-items-center justify-content-center text-center">
+                                        Availability</div> -->
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Sub District
+                                    </div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Block
+                                    </div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Village</div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Gender</div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Cast</div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Mobile Number</div>
+                                    <div
+                                        class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                        Action</div>
+                                </div>
+                                <div style="max-height: 500px; overflow-y: auto;">
+                                    <div *ngFor=" let data of filteredData  ; let dataIndex=index" class="row data-row">
+                                        <div
+                                            class="col-6 col-md-1 py-1 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <label class="d-md-none" class="d-md-none"><b>S/N:</b>&nbsp;</label>
+                                                <span title="{{ dataIndex + 1 }}">{{ dataIndex + 1 }}.</span>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    {{data && data.name ? data.name : ""}}
+
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    {{data && data.father_name ? data.father_name : ""}}
+
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-12 col-md-1 py-2 d-flex align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    {{data && data.state_name ? data.state_name : ""}}
+                                                </span>
+                                            </div>
+                                        </div>
+
+
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.district_name? data.district_name : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.sub_district_name? data.sub_district_name : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.block_name? data.block_name : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.village_name? data.village_name : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.gender==='M' ? "Male":"Female" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.cast? data.cast : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div class="w-fit-content">
+                                                <span>
+                                                    <span>
+                                                        {{data && data.contact_person_mobile? data.contact_person_mobile
+                                                        : "" }}
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-1 py-3 d-flex verticle-content-middle align-items-center justify-content-center text-center">
+                                            <div
+                                                class="list-action-buttons-wrapper w-fit-content phone_view_action_btn col-12 col-sm-2 col-md-2 col-lg-2 col-xl-2 py-2 d-flex align-items-center justify-content-center text-center">
+
+                                                <button class="list-action-buttons" style="cursor: pointer;"
+                                                    (click)="patchDataForUpdate(data)">
+                                                    <img src="assets/images/Vector.svg"
+                                                        [ngStyle]="{'opacity': freezeData ? '0.5' : '1', 'cursor': freezeData ? 'not-allowed' : 'pointer'}">
+                                                </button>
+         <button
+  class="list-action-buttons"
+  style="cursor: pointer;"
+  title="Add DBT Details"
+  (click)="addCrop(data.id)"
+>
+  <img
+    src="assets/images/Add.png"
+    width="25"
+    height="25"
+    [ngStyle]="{
+      'opacity': freezeData ? '0.5' : '1',
+      'cursor': freezeData ? 'not-allowed' : 'pointer'
+    }"
+  >
+</button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="(allData&&allData.length< 1)" class="px-2 py-3 w-100" style="height: 50px;">
+                                <div class="d-flex verticle-content-middle justify-content-center w-100">
+                                    No Data Found.
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10 ">
+                            <button
+                                class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                (click)="finalizeData()" [disabled]="freezeData"
+                                [ngClass]="{'activeBtn': !freezeData, 'disableBtn': freezeData}"
+                                *ngIf="(dummyData&&dummyData.length>=1)"
+                                [ngStyle]="{'border': freezeData ? '2px solid #DCDCDC' : '2px solid #B64B1D'}">
+                                Submit
+                            </button>
+                        </div> -->
+                        <div class="col-12 col-md-12 col-lg-12 px-4 px-md-3 py-1 pb-4 pl-4">
+                            <app-pagination-ui></app-pagination-ui>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- //pdf -->
+
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,255 @@
+  <div class="row  my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+      <div class="main-content-form-wrapper px-0 py-2">
+        <div class="row">
+          <form [formGroup]="ngForm">
+            <div class="col-12 px-4">
+                <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                  <span class="heading_notofied">NSR Centre Target Report </span>
+                </div>
+                <div class="col-md-1 pl-4 pb-2"
+                  style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                </div>
+                <div class="col-md-1 pl-4 pb-2"
+                  style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                </div>
+              <div class="row gap_mark_fixed">
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Financial Year</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                    <ng-multiselect-dropdown [settings]="dropdownSettingsYear" [data]="inventoryYearData"
+                        formControlName="year_of_indent" [placeholder]="'Select Year'">
+                    </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+                   <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Implementing Agency/SSC</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                    <ng-multiselect-dropdown [settings]="dropdownSettingsImplementingList" [data]="implementingAgencyListData"
+                        formControlName="implementing_agency" [placeholder]="'Select Implementing Agency'">
+                    </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Seed Class</label>
+                    </div>
+                    <div class="col-12 pr-md-0">
+                        <ng-multiselect-dropdown [settings]="dropdownSettingsSeedClass" [data]="seedClassList"
+                            formControlName="seed_class" [placeholder]="'Select Seed Class'">
+                        </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Season</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsSeason" [data]="seasonList"
+                        formControlName="season" [placeholder]="'Select Season'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+                <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Crop Group</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsCropGroupList" [data]="cropGroupList"
+                        formControlName="crop_group" [placeholder]="'Select Crop Group'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Crop Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsCropList" [data]="cropDropdownList"
+                        formControlName="crop_code" [placeholder]="'Select Crop Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Variety Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsVarietyList" [data]="varietyList"
+                        formControlName="variety_code" [placeholder]="'Select Variety Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-12 mt-3 mt-md-6 buttons-phone">
+                  <button type="button"
+                    class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                    [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                  <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                    Clear
+                  </button>
+
+
+                  <div class="dropdown float-right export_dropdown" *ngIf="row.years?.length > 0">
+                    <button (click)="myFunction()"
+                      class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                      style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                      </i></button>
+                    <div id="myDropdown" class="dropdown-content">
+                      <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="20px" height="20px"> PDF</a>
+                      <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                   
+                    </div>
+                  </div>
+
+                </div>
+
+                <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                  <hr _ngcontent-cvx-c131="" class="separator m-0">
+                </div>
+              </div>
+            </div>  
+          </form>
+          <div class="col-12 px-4 data-row"  id="nsr-centre-target-table" *ngIf="row?.years?.length">
+            <div class="list-wrapper px-4 py-3">
+
+              <div class="row d-md-flex data-row-header extra-header">
+                <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                  <div class="fs-title">
+                    NSR Centre Target Report
+                  </div>
+                  <!-- <div class="fs-unit">
+                    Unit: Quintal
+                  </div> -->
+                </div>
+              </div>
+              <div class="row data-row">
+                <div class="table-responsive table-resposible-height">
+                  <table class="table table-bordered text-center">
+                    <thead>
+                      <tr class="data-row-header">
+                        <th class="year-col">Financial Year</th>
+                        <th>Implementing Agency/SSC</th>
+                        <th>Seed Class</th>
+                        <th>Season</th>
+                        <th>Crop Group</th>
+                        <th>Crop Name</th>
+                        <th>Variety Name</th>
+                        <th>Target(in qtls)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      <ng-container *ngFor="let year of row.years; let aIndex = index">
+                        <ng-container *ngFor="let implementing_agency of year.implementing_agencies; let bIndex = index">
+                          <ng-container *ngFor="let seed_class of implementing_agency.seed_classes; let cIndex = index">
+                            <ng-container *ngFor="let season of seed_class.seasons; let dIndex = index">
+                              <ng-container *ngFor="let crop_group of season.crop_groups; let eIndex = index">
+                                <ng-container *ngFor="let crop of crop_group.crops; let fIndex = index">
+                                  <ng-container *ngFor="let variety of crop.varieties; let gIndex = index">
+                                    <ng-container *ngFor="let record of variety.records; let hIndex = index">
+                                      <tr>
+                                        <td *ngIf="bIndex===0 && cIndex===0 && dIndex===0 && eIndex===0 &&  fIndex===0 && gIndex===0 && hIndex===0"
+                                            [attr.rowspan]="year.totalRecords">
+                                          {{ year.year_name }}
+
+                                        </td>
+  
+
+                                        <td *ngIf="cIndex===0 && dIndex===0 && eIndex===0 && fIndex===0 && gIndex===0 && hIndex===0"
+                                            [attr.rowspan]="implementing_agency.totalRecords">
+                                          {{ implementing_agency.implementing_agency_name }}
+                                        </td>
+                                        <td *ngIf="dIndex===0 && eIndex===0 && fIndex===0 && gIndex===0 && hIndex===0"
+                                            [attr.rowspan]="seed_class.totalRecords">
+
+                                          {{ seed_class.seed_class_name }}
+
+                                        </td>
+                                        <td *ngIf="eIndex===0 && fIndex===0 && gIndex===0 && hIndex===0"
+                                            [attr.rowspan]="season.totalRecords">
+                                          {{ season.season_name }}
+                                        </td>
+                                        <td *ngIf="fIndex===0 &&gIndex===0 && hIndex===0 "
+                                            [attr.rowspan]="crop_group.totalRecords">
+                                          {{ crop_group.crop_group_name }}
+                                        </td>
+                                        <td *ngIf="gIndex===0 && hIndex===0"
+                                            [attr.rowspan]="crop.totalRecords">
+                                          {{ crop.crop_name }}
+                                        </td>
+                                        <td *ngIf="hIndex===0"
+                                            [attr.rowspan]="variety.totalRecords">
+                                          {{ variety.variety_name }}
+                                        </td>
+                                        <td>{{ record.qty_target | number:'1.2-2'  }}</td>
+                                      </tr>
+                                    </ng-container>
+                                  </ng-container>
+                                </ng-container>
+                              </ng-container>
+                            </ng-container>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                     
+
+                    </tbody>
+                    <tfoot>
+                       <tr class="total-record">
+                          <td colspan="7" style="text-align:left;">
+                            <b>Grand Total</b>
+                          </td>
+                          <td> {{ row.grandTotals?.qty_target | number:'1.2-2' }}</td>
+                          <!-- <td>
+                            {{ row.grandTotals?.qty_seed_indented | number:'1.2-2' }}
+                          </td>
+                          <td>
+                            {{ row.grandTotals?.qty_aprroved_dac_supply | number:'1.2-2' }}
+                          </td>
+                          <td>{{row.grandTotals.disposal_mode_sold | number:'1.2-2'}}</td>
+                          <td>{{row.grandTotals.disposal_mode_condemned | number:'1.2-2' }}</td>
+                          <td>-</td>
+                          <td>{{row.grandTotals?.balance_qty_seed | number:'1.2-2'}}</td>
+                          <td>-</td> -->
+  
+                        </tr>
+                    </tfoot>
+                  </table>
+                  <ng-template #noVarietyData>
+                    <p class="text-center">No Data Found</p>
+                  </ng-template>
+                </div>
+                <ng-template #noVarietyData>
+                  <div class="text-center">
+                    <p>No Data Found</p>
+                  </div>
+                </ng-template>
+                <ng-template #noVarietyData>
+                  <div class="text-center w-100">
+                    <p>No Data Found</p>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

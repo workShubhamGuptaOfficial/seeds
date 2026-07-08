@@ -1,0 +1,226 @@
+<div class="container-fluid responsive-wrapper mt-3" style="overflow-y: hidden; overflow-x: hidden;">
+  <div class="mt-0">
+    <div class="row mr-1 justify-content-center align-items-center mt-1" style="background-color: #81818108;">
+      <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start align-items-center">
+        <div class="col-md-12 col-sm-12 col-lg-5">
+          <label class="left-heading">Select Crop Group</label>
+        </div>
+        <div class="position-relative crop-group-dropdown-container" style="width: 160px; z-index: 1100;">
+          <div
+            class="form-control form-control-sm custom-black-border d-flex justify-content-between align-items-center"
+            (click)="toggleCropGroupDropdown()" [ngClass]="{'disabled-div': UserType || UserType1} "
+            [title]="selectedCropGroupName || 'Select Crop Group'"
+            style="height: 31px; padding: 4px 8px; font-size: 13px; cursor: pointer;">
+            {{ selectedCropGroupName?.length > 15 ? (selectedCropGroupName.substring(0,15) + '...') :
+            (selectedCropGroupName
+            || (UserType ? 'OILSEEDS' : (UserType1 ? 'PULSESSEEDS' : 'Select Crop Group')) ) }}
+            <i class="fa-solid fa-angle-down downicon" (click)="toggleCropGroupDropdown()"></i>
+          </div>
+
+          <div class="dropdown-menu show w-100 mt-1 shadow-sm" *ngIf="showCropGroupDropdown"
+            style="max-height: 250px; overflow-x: hidden; overflow-y: auto; position: absolute; z-index: 1200;">
+            <input type="text" class="form-control form-control-sm mb-1 custom-input" placeholder="Search Crop..."
+              style="height: 31px; font-size: 13px;" [formControl]="cropGroupSearchInput"
+              (click)="$event.stopPropagation()" autofocus>
+            <button type="button" class="dropdown-item py-1 px-2"
+              style="font-size: 13px; height: 31px; font-weight: bold; background-color: #eaeaea;;"
+              (click)="selectAllCropGroupOption()">
+              All
+            </button>
+            <button type="button" class="dropdown-item py-1 px-2" style="font-size: 13px; height: 31px;"
+              *ngFor="let group_name of filteredCropGroupOptions" (click)="group_select(group_name)">
+              {{ group_name.group_name }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Season Buttons -->
+      <div
+        class="col-12 col-md-8 d-flex justify-content-center justify-content-md-end align-items-center overflow-auto">
+        <div class="d-flex flex-wrap flex-md-nowrap gap-5px justify-content-center">
+          <button class="btn season-btn mb-1" *ngFor="let season of seasonButtons"
+            [ngClass]="{ 'active-btn': activeSeasonData === season }" (click)="setActiveSeason(season)">
+            {{ season }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- cart -->
+    <div class="row">
+      <div class="col-md-5 p-1 mb-1 chart-res">
+        <div class="card p-3 h-100 chart">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Crop wise Target vs Producation {{'('+selectedYearRange+')'}}</h6>
+            <div class="d-flex align-items-center gap-2">
+
+              <div class="position-relative crop-dropdown-container" style="width: 160px;">
+
+                <div
+                  class="form-control form-control-sm custom-black-border d-flex justify-content-between align-items-center"
+                  (click)="toggleCropDropdown()" [title]="selectedCropName || 'Select Crop'"
+                  style="height: 31px; padding: 4px 8px; font-size: 13px; cursor: pointer;">
+                  {{ selectedCropName?.length > 15 ? (selectedCropName.substring(0,15) + '...') : (selectedCropName ||
+                  'Select Crop') }}
+                  <i class="fa-solid fa-angle-down downicon" (click)="toggleCropDropdown()"></i>
+                </div>
+
+                <div class="dropdown-menu show w-100 mt-1 shadow-sm" *ngIf="showCropDropdown"
+                  style="max-height: 250px; overflow-x: hidden; overflow-y: auto; position: absolute; z-index: 1000;">
+                  <input type="text" class="form-control form-control-sm mb-1 custom-input" placeholder="Search Crop..."
+                    style="height: 31px; font-size: 13px;" [formControl]="cropSearchInput"
+                    (click)="$event.stopPropagation()" autofocus>
+                  <button type="button" class="dropdown-item py-1 px-2"
+                    style="font-size: 13px; height: 31px; font-weight: bold; background-color: #eaeaea;;"
+                    (click)="selectAllCropOption()">
+                    All
+                  </button>
+                  <button type="button" class="dropdown-item py-1 px-2" style="font-size: 13px; height: 31px;"
+                    *ngFor="let crop of cropDataList" (click)="selectCropOption(crop)">
+                    {{ crop.crop_name }}
+                  </button>
+                </div>
+              </div>
+              <button (click)="toggleFullscreen()" class="fullscreen-btn" title="Maximize">
+                <!-- ⛶ -->
+                <img [src]="'../../../assets/icons/maximize.svg'" alt="Fullscreen" class="img-fluid">
+              </button>
+            </div>
+          </div>
+          <div [ngClass]="isCropFullScreen === false ? 'chart-scroll-container' : 'chart-scroll-container-crop'"
+            id="chartContainer" #cropWiseAres>
+            <h6 *ngIf="isCropFullScreen === true" class="mb-3 mt-2">
+              Crop wise Target vs Producation{{'('+activeSeasonData+')'}}
+            </h6>
+
+            <div class="chart-fixed-size"
+              [style.width.px]="!isCropFullScreen ? getCropWiseChartCanvasWidth() : getCropWiseChartCanvasWidthFullScreen()">
+
+
+              <canvas baseChart [data]="cropChartData" [type]="'bar'" [options]="chartOptions"
+                [ngStyle]="isCropFullScreen === false ? { height: '300px' } : {height: '900px'}"
+                (chartClick)="onChartClick($event)">
+              </canvas>
+            </div>
+            <div class="icons-div download" #CropWisemenu>
+              <div class="dropdown" [ngClass]="{'show': showCropWiseDownloadMenu}" style="position: relative;">
+                <button class="btn btn-light download-hover" (click)="toggleCropDownloadMenu()"
+                  style="position: absolute; top: 0; right: 0; background-color: white;">
+                  &#9776;
+                </button>
+                <div class="dropdown-menu dropdown-menu-right show" *ngIf="showCropWiseDownloadMenu"
+                  style="display: block; margin-top: 30px;">
+                  <a class="dropdown-item" (click)="downloadCropWisePng()">Download PNG</a>
+                  <a class="dropdown-item" (click)="downloadCropWiseExcle()">Download EXCEL</a>
+                </div>
+              </div>
+            </div>
+            <button *ngIf="isCropFullScreen === true" (click)="toggleFullscreen()" class="fullscreen-btn-crop"
+              title="Minimize">
+              <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen" class="img-fluid">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Cards -->
+      <div class="col-md-7 mb-1 pt-1 pl-0">
+        <div class="row gap-wrapper m-0">
+          <div class="col pb-2 pl-1 pr-1" *ngFor="let card of rightCards">
+            <div class="card text-center text-white pt-2" style="align-items: center;"
+              [ngStyle]="{ 'background': card.gradient }">
+              <div div class="d-flex flex-column justify-content-center align-items-center" style="height: 100%;" (click)="card.route && navigate(card,apiResponseData)"
+                [class.clickable]="card.route">
+                <h6 style="font-size: 14px;">{{ card.label }}</h6>
+                <h6 style="font-size: 14px;">{{ card.labelSecond }}</h6>
+                <h5 style="font-size: 20px; font-weight: bold; white-space: pre-line; padding-top: 25px;">
+                  {{ card.value }}
+                </h5>
+              </div>
+              <div class="text-start d-none">
+                <h5 style="font-size: 20px; font-weight: bold; white-space: pre-line; padding-top: 25px;">
+                  {{ card.value }}
+                </h5>
+              </div>     
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12 p-1 mb-1 chart-res">
+          <div class="card p-3 h-100 chart">
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="mb-0">Bspc wise Target vs Producation {{'('+selectedYearRange+')'}}</h6>
+              <div class="d-flex align-items-center gap-2">
+
+                <div class="position-relative crop-dropdown-container" style="width: 160px;">
+                  <div
+                    class="form-control form-control-sm custom-black-border d-flex justify-content-between align-items-center"
+                    (click)="toggleBspcDropdown()" [title]="selectedBspcName || 'Select Bspc'"
+                    style="height: 31px; padding: 4px 8px; font-size: 13px; cursor: pointer;">
+                    {{ selectedBspcName?.length > 15 ? (selectedBspcName.substring(0,15) + '...') : (selectedBspcName ||
+                    'Select bspc') }}
+                    <i class="fa-solid fa-angle-down downicon" (click)="toggleBspcDropdown()"></i>
+                  </div>
+
+                  <div class="dropdown-menu show w-100 mt-1 shadow-sm" *ngIf="showbspcDropdown"
+                    style="max-height: 250px; overflow-x: hidden; overflow-y: auto; position: absolute; z-index: 1000;">
+                    <input type="text" class="form-control form-control-sm mb-1 custom-input"
+                      placeholder="Search Bspc..." style="height: 31px; font-size: 13px;"
+                      [formControl]="bspcSearchInput" (click)="$event.stopPropagation()" autofocus>
+                    <button type="button" class="dropdown-item py-1 px-2"
+                      style="font-size: 13px; height: 31px; font-weight: bold; background-color: #eaeaea;;"
+                      (click)="selectAllBspcOption()">
+                      All
+                    </button>
+                    <button type="button" class="dropdown-item py-1 px-2" style="font-size: 13px; height: 31px;"
+                      *ngFor="let bspc of bspcDataList" (click)="selectBspcOption(bspc)">
+                      {{ bspc.bspc_name }}
+                    </button>
+                  </div>
+                </div>
+                <button (click)="toggleBspcFullscreen()" class="fullscreen-btn" title="Maximize">
+                  <!-- ⛶ -->
+                  <img [src]="'../../../assets/icons/maximize.svg'" alt="Fullscreen" class="img-fluid">
+                </button>                
+              </div>
+            </div>
+            <div [ngClass]="isBspcFullScreen === false ? 'chart-scroll-container' : 'chart-scroll-container-crop'"
+              id="chartBspcContainer" #bspcWiseAres>
+              <h6 *ngIf="isBspcFullScreen === true" class="mb-3 mt-2">
+                Bspc wise Target vs Producation {{'('+activeSeasonData+')'}}
+              </h6>
+
+              <div class="chart-fixed-size"
+                [style.width.px]="!isBspcFullScreen ? getBspcWiseChartCanvasWidth() : getBspcWiseChartCanvasWidthFullScreen()">
+                <canvas baseChart [data]="bspcChartData" [type]="'bar'" [options]="chart2Options"
+                  [ngStyle]="isBspcFullScreen === false ? { height: '300px' } : {height: '900px'}"
+                  (chartClick)="onBspcChartClick($event)">
+                </canvas>
+              </div>
+              <div class="icons-div download" #BspcWisemenu>
+                <div class="dropdown" [ngClass]="{'show': showBspcWiseDownloadMenu}" style="position: relative;">
+                  <button class="btn btn-light download-hover" (click)="toggleBspcDownloadMenu()"
+                    style="position: absolute; top: 0; right: 0; background-color: white;">
+                    &#9776;
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-right show" *ngIf="showBspcWiseDownloadMenu"
+                    style="display: block; margin-top: 30px;">
+                    <a class="dropdown-item" (click)="downloadBspcWisePng()">Download PNG</a>
+                    <a class="dropdown-item" (click)="downloadBspcWiseExcle()">Download EXCEL</a>
+                  </div>
+                </div>
+              </div>
+              <button *ngIf="isBspcFullScreen === true" (click)="toggleFullscreen()" class="fullscreen-btn-crop"
+                title="Minimize">
+                <img [src]="'../../../assets/icons/minimize.svg'" alt="Fullscreen" class="img-fluid">
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

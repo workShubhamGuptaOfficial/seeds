@@ -1,0 +1,411 @@
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+        <div class="main-content-form-wrapper px-0 py-2">
+
+
+            <!-- <span class="heading_notofied filting1">
+                        List of Breeder Seed Production Center
+                    </span> -->
+            <div class="col-12 d-flex justify-content-start mb-0 filting">
+                <button class="filter-btn" (click)="toggleFilter()">
+                    <i class="fa fa-filter"></i> Filter Options
+                </button>
+            </div>
+            <div class="row">
+                <div *ngIf="showFilter" class="col-12 pl-3">
+                    <form [formGroup]="ngForm" style="width: 100%;">
+                        <div class="col-12 mt-2">
+
+                            <div class="row">
+                                <div class="col-md-4 pl-2 pr-2 pr-md-0">
+                                    <div class="col-md-12 ml-md-1">
+                                        <label for="Crop Name" class="search_txt">State</label>
+                                    </div>
+                                    <div class="col-12 pr-md-0">
+                                        <div ngbDropdown class="d-inline-block w-100 ">
+
+                                            <button class="btn takeplacholder w-100 crop toggle-button" id="state"
+                                                ngbDropdownToggle
+                                                style="text-align: left;font-weight:400;">{{selected_state
+                                                && (selected_state.length>30) ?
+                                                (selected_state.substring(0,30)+'...'):selected_state? selected_state
+                                                :'Select State'}}</button>
+
+                                            <div class="dropdown-menu w-100" ngbDropdownMenu="state"
+                                                aria-labelledby="sortMenu">
+                                                <input type="text" class="form-control px-4"
+                                                    formControlName="state_text">
+                                                <button class="dropdown-item" (click)="state_select(null)">All</button>
+                                                <button class="dropdown-item" *ngFor="let state of state_data"
+                                                    (click)="state_select(state)" #dropdownItem
+                                                    [attr.data-parent-name]="'state'">
+                                                    {{state && state.state_name ? state.state_name :''}}
+
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="pl-0 toggle-button" ngbDropdown>
+                                            <i class="fa-solid fa-angle-down downicon" (click)="cnClick()"></i>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4 pl-2 pl-md-0 pr-2 pr-md-0">
+                                    <div class="col-md-12 ml-md-1">
+                                        <label for="Crop Name" class="search_txt">District</label>
+                                    </div>
+                                    <div class="col-12 pr-md-0">
+                                        <div ngbDropdown class="d-inline-block w-100 "
+                                            [ngClass]=" disabledfieldDist   ? 'disabledfield' : ''">
+                                            <button class="btn takeplacholder w-100 crop toggle-button" id="district"
+                                                ngbDropdownToggle style="text-align: left;">{{selected_district &&
+                                                (selected_district.length>30) ?
+                                                (selected_district.substring(0,30)+'...'):selected_district?
+                                                selected_district :'Select District'}}</button>
+
+                                            <div class="dropdown-menu w-100" ngbDropdownMenu="district"
+                                                aria-labelledby="sortMenu">
+                                                <input type="text" class="form-control px-4"
+                                                    formControlName="district_text">
+                                                <button class="dropdown-item"
+                                                    (click)="district_select(null)">All</button>
+                                                <button class="dropdown-item" *ngFor="let data of breeder_data_district"
+                                                    (click)="district_select(data)" #dropdownItem
+                                                    [attr.data-parent-name]="'district'">
+                                                    {{data && data.district_name ? data.district_name :''}}
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                        <div class="pl-0 toggle-button" ngbDropdown
+                                            [ngClass]=" disabledfieldDist   ? 'disabledfield' : ''">
+                                            <i class="fa-solid fa-angle-down downicon" (click)="cdClick()"></i>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4 pl-2 pl-md-0 pr-2">
+                                    <div class="col-md-12 ml-md-1">
+                                        <label for="Crop Name" class="search_txt">Name of Production Centre </label>
+                                    </div>
+                                    <div class="col-12">
+                                        <div ngbDropdown class="d-inline-block w-100 "
+                                            [ngClass]=" disabledfieldAgency ? 'disabledfield' : ''">
+                                            <button class="btn takeplacholder w-100 crop toggle-button" id="agency"
+                                                ngbDropdownToggle style="text-align: left;">{{selected_agency &&
+                                                (selected_agency.length>30) ?
+                                                (selected_agency.substring(0,30)+'...'):selected_agency? selected_agency
+                                                :'Select Name of the Project Cord...'}}</button>
+
+                                            <div class="dropdown-menu w-100" ngbDropdownMenu="agency"
+                                                aria-labelledby="sortMenu">
+                                                <input type="text" class="form-control px-4"
+                                                    formControlName="agency_text">
+                                                <button class="dropdown-item" (click)="agency_select(null)">All</button>
+                                                <button class="dropdown-item" *ngFor="let data of breeder_data_name"
+                                                    (click)="agency_select(data)" #dropdownItem
+                                                    [attr.data-parent-name]="'agency'">
+                                                    {{data && data.agency_name ? data.agency_name :''}}
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                        <div class="pl-0 toggle-button" ngbDropdown
+                                            [ngClass]="disabledfieldAgency ? 'disabledfield' : ''">
+                                            <i class="fa-solid fa-angle-down downicon" (click)="caClick()"></i>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- table for exel Download start -->
+                <div style="display:none" class="row data-row">
+
+                    <table id="excel-table" class="table table-wrapper  table-responsive px-4">
+                        <thead>
+                            <tr>
+                                <th [attr.colspan]="3">List of Breeder Seed Production Center</th>
+                            </tr>
+                            <tr>
+                                <th>State</th>
+                                <th>District</th>
+                                <th [attr.colspan]="2">Name of Production Centre</th>
+                            </tr>
+                            <tr>
+                                <td>{{selected_state ? selected_state :'NA'}}</td>
+                                <td>{{selected_district ? selected_district :'NA'}}</td>
+                                <td [attr.colspan]="2">{{selected_agency ? selected_agency:'NA'}}</td>
+                            </tr>
+                            <tr></tr>
+                        
+                            <tr class="data-row-header ">
+                                <th scope="col" class="col-md-1 py-3 sn-report">S/N</th>
+                                <th scope="col" class="col-md-6 py-3">Name of BSPC </th>
+                                <!-- <th scope="col" class="col-md-6 py-3">Short Name </th> -->
+                                <th scope="col" class="col-md-6 py-3">BSPC Code </th>
+                                <th scope="col" class="col-md-6 py-3">State</th>
+                                <th scope="col" class="col-md-6 py-3">District</th>
+                                <th scope="col" class="col-md-6 py-3">Address</th>
+                                <th scope="col" class="col-md-6 py-3">Contact Officer Name</th>
+                                <th scope="col" class="col-md-6 py-3">Contact Officer Designation</th>
+                                <th scope="col" class="col-md-6 py-3">Mobile </th>
+                                <th scope="col" class="col-md-6 py-3">Email </th>
+                                <th scope="col" class="col-md-6 py-3">Status </th>
+                            </tr>
+                        </thead>
+                        <tbody *ngFor="let data of completeData; let dataIndex=index">
+                            <tr>
+
+                                <td>{{ dataIndex + 1}}</td>
+                                <td>
+
+                                    <span style="cursor: pointer;" data-toggle="tooltip"
+                                        data-placement="bottom">{{data&&data.agency_name || ' '}}</span>
+                                </td>
+                                <!-- <td>
+                                    <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom" title="{{data &&
+                                            data.agency_detail && data.agency_detail.short_name &&
+                                            data.agency_detail.m_state.short_name || 'NA' }}">{{data &&
+                                        data.agency_detail && data.agency_detail.short_name &&
+                                        data.agency_detail.short_name || 'NA' }}</span>
+                                </td> -->
+                                <td>
+
+                                    <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom" title="{{data &&
+                                           data.code ?
+                                            data.code :'NA' }}">{{data && data.code ? ( data.code) :'NA' }}</span>
+                                </td>
+                                <td class="address-cell">
+
+                                    <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom" title="{{data &&
+                                                    data.state || 'NA' }}">{{data &&
+                                        data.state || 'NA' }}</span>
+                                </td>
+                                <td class="address-cell">
+
+                                    <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom" title="{{data && data.district 
+                                                     || 'NA' }}">{{data && data.district|| 'NA' }}</span>
+                                </td>
+
+                                <td class="address-cell">
+
+                                    <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom" title="{{data 
+                                                    && data.address || 'NA' }}">{{data
+                                        && data.address || 'NA' }}</span>
+                                </td>
+                                <td class="address-cell">
+                                    <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                        data-placement="bottom" title="{{data &&
+                                                     data.contact_person_name || 'NA'
+                                                    }}">{{data &&
+                                        data.contact_person_name || 'NA'
+                                        }}</span>
+                                </td>
+                                <td class="">
+                                    <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                        data-placement="bottom" title="{{data &&
+                                                     data.designation
+                                                    || 'NA'
+                                                    }}">{{data &&
+                                        data.designation || 'NA'
+                                        }}</span>
+                                </td>
+                                <td class="address-cell">
+                                    <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                        data-placement="bottom" title="{{data &&
+                                                    data.mobile_number || 'NA'
+                                                    }}">{{data &&
+                                        data.mobile_number || 'NA'
+                                        }}</span>
+                                </td>
+                                <td class="address-cell">
+                                    <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                        data-placement="bottom" title="{{data &&
+                                                    data.email || 'NA'
+                                                    }}">{{data &&
+                                        data.email || 'NA'
+                                        }}</span>
+                                </td>
+
+                                <td class="address-cell">
+                                    <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                        data-placement="bottom" title="{{data && data.status===1 ? 'ACTIVE' :'INACTIVE' 
+                                                    }}">{{data && data.status===1 ?
+                                        'ACTIVE' :'INACTIVE'
+                                        }}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- table for exel Download end -->
+
+
+                <div class="col-12 px-4">
+                    <div class="list-wrapper px-4 py-3">
+                        <div class="row d-md-flex data-row-header extra-header">
+                            <div
+                                class="col-12 col-md-12 py-3 d-flex justify-content-between align-items-center text-white">
+                                <div class="mx-auto">List of Breeder Seed Production Center</div>
+                                <div>(Total: {{ totalIndenters }})</div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12  pt-3">
+
+                            <div class="search-export-container mb-2">
+                                <input type="text" class="form-control search-input input1" placeholder="Search"
+                                    [(ngModel)]="searchText" (input)="onSearch()" />
+
+                                <div class="dropdown float-right export_dropdown drop1">
+                                    <button type="button" (click)="myFunction()"
+                                        class="form-button  search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-0"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down"
+                                            aria-hidden="true"> </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <a (click)="downloadP()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a>
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+
+                        <div class="row data-row">
+                            <table class="table table-bordered  table-responsive">
+                                <thead class="height">
+                                    <tr class="data-row-header">
+                                        <th scope="col" class="col-md-1 py-3 sn-report "><span class="now">S/N </span>
+                                        </th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Name of BSPC</span>
+                                        </th>
+                                        <!-- <th scope="col" class="col-md-6 py-3"><span class="now">Short Name </span> </th> -->
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">BSPC Code </span> </th>
+                                        <th scope="col" class="col-md-6 py-3"> <span class="now">State</span></th>
+                                        <th scope="col" class="col-md-6 py-3"> <span class="now">District</span></th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Address</span></th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Contact Officer
+                                                Name</span></th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Contact Officer
+                                                Designation</span></th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Mobile</span></th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Email ID</span> </th>
+                                        <th scope="col" class="col-md-6 py-3"><span class="now">Status</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody *ngFor="let data of completeData; let dataIndex=index">
+                                    <tr>
+                                        <td class="sn-td-report">
+                                            <span>{{ dataIndex + 1}}.</span>
+                                        </td>
+                                        <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                data.agency_name || 'NA'}}</span>
+                                        </td>
+                                        <!-- <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom"
+                                                title="{{data &&
+                                                    data.agency_detail && data.agency_detail.short_name &&
+                                                    data.agency_detail.m_state.short_name || 'NA' }}">{{data &&
+                                                data.agency_detail && data.agency_detail.short_name &&
+                                                data.agency_detail.short_name || 'NA' }}</span>
+                                        </td> -->
+                                        <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom"
+                                                title="{{data &&
+                                                   data.code ?
+                                                    data.code :'NA' }}">{{data && data.code ? data.code :'NA' }}</span>
+                                        </td>
+                                        <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom"
+                                                title="{{data &&
+                                                    data.state || 'NA' }}">{{data &&
+                                                data.state || 'NA' }}</span>
+                                        </td>
+                                        <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom"
+                                                title="{{data && data.district 
+                                                     || 'NA' }}">{{data && data.district|| 'NA' }}</span>
+                                        </td>
+
+                                        <td class="address-cell">
+
+                                            <span style="cursor: pointer;" data-toggle="tooltip" data-placement="bottom"
+                                                title="{{data 
+                                                    && data.address || 'NA' }}">{{data
+                                                && data.address || 'NA' }}</span>
+                                        </td>
+                                        <td class="address-cell">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom" title="{{data &&
+                                                     data.contact_person_name || 'NA'
+                                                    }}">{{data &&
+                                                data.contact_person_name || 'NA'
+                                                }}</span>
+                                        </td>
+                                        <td class="">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom" title="{{data &&
+                                                     data.designation
+                                                    || 'NA'
+                                                    }}">{{data &&
+                                                data.designation || 'NA'
+                                                }}</span>
+                                        </td>
+                                        <td class="address-cell">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom" title="{{data &&
+                                                    data.mobile_number || 'NA'
+                                                    }}">{{data &&
+                                                data.mobile_number || 'NA'
+                                                }}</span>
+                                        </td>
+                                        <td class="address-cell">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom" title="{{data &&
+                                                    data.email || 'NA'
+                                                    }}">{{data &&
+                                                data.email || 'NA'
+                                                }}</span>
+                                        </td>
+
+                                        <td class="address-cell">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom" title="{{data && data.status===1 ? 'ACTIVE' :'INACTIVE' 
+                                                    }}">{{data && data.status===1 ?
+                                                'ACTIVE' :'INACTIVE'
+                                                }}</span>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 px-3   py-3">
+                    <!-- <app-pagination-ui></app-pagination-ui> -->
+                </div>
+                <div *ngIf="completeData && completeData.length < 1" class="px-2 py-3 w-100" style="height: 50px;">
+
+                    <div class="d-flex verticle-content-middle justify-content-center w-100">
+                        No Data Found.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

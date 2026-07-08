@@ -1,0 +1,344 @@
+<div class="main-inventory">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 title-inventory pl-2 pb-3 pt-0">
+            <span class="ml-3">
+                State Login- Re-planning Screen
+            </span>
+            <!-- <div *ngIf="loading">Loading…</div> -->
+            <form [formGroup]="ngForm">
+                <!-- first card ui -->
+                <div class="col-16">
+                    <div class="col-12 pb-2 pt-2 pr-0">
+                        <div class="row card-inventory form-group formargin">
+
+                            <div class="col-12 pt-1 pl-1 formargin mb-3">
+
+                                <!-- FLEX ROW: three wide fields + right aligned button -->
+                                <div class="d-flex align-items-end flex-nowrap" style="width: 118%;">
+
+                                    <!-- Year -->
+                                    <div class="me-2 flex-grow-1 col-3">
+                                        <label class="label-inventory required">Year of Indent</label>
+                                        <select class="form-control input-inventory" formControlName="year">
+                                            <option value="">Select Year</option>
+                                            <option *ngFor="let yr of inventoryYearData" [value]="yr.year">
+                                                {{ yr.year_range }}
+                                            </option>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- Season -->
+                                    <div class="me-2 flex-grow-1 ml-2  col-3 ">
+                                        <label class="label-inventory required">Season</label>
+                                        <select class="form-control input-inventory" formControlName="season">
+                                            <option value="">Select Season</option>
+                                            <option *ngFor="let season of inventorySeasonData" [value]="season.season">
+                                                {{season.season}}</option>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- Crop -->
+                                    <div class="me-2 flex-grow-1 ml-2 col-3">
+                                        <label class="label-inventory required">Crop</label>
+                                        <select class="form-control input-inventory" formControlName="crop">
+                                            <option value="">Select Crop</option>
+                                            <option *ngFor="let crop of inventoryCropData" [value]="crop.crop_code">
+                                                {{ crop.crop_name }}
+                                            </option>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- Search button fixed small width, right aligned -->
+                                    <div style="width:140px" class="text-end ml-2">
+                                        <button id="isSubmitBtn"
+                                            class="form-button btn-inventory search w-100 text-center"
+                                            (click)="searchData()">
+                                            Search
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- second ui  -->
+                <div class="col-12 col-md-12 col-lg-12 pt-3" *ngIf="isCrop && srpCheckallBspcFinalsubmitBtn">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- Search and Filter Container -->
+                                <div
+                                    class="col-12 d-flex align-items-center justify-content-between flex-wrap mb-2 gap-3 pt-3">
+                                    <!-- Search Input -->
+                                    <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Available Varieties" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--third ui-->
+                <div class="col-12 col-md-12 col-lg-12 pt-0" *ngIf="isCrop && srpCheckallBspcFinalsubmitBtn">
+
+
+                    <div class="col-12 pt-3 col-md-12 col-lg-12 pt-2 " *ngIf="isCrop ">
+
+                        <div class=" card-inventory  p-3" style="margin-left: -31px;width: 105%;">
+
+
+
+                            <div formArrayName="bspc">
+                                <div class="table-responsive custom-table-scroll ">
+                                    <table class="table table-bordered">
+
+                                        <!-- Header -->
+                                        <thead class="data-row-header">
+                                            <tr>
+                                                <th style="width: 15%">Variety Name</th>
+                                                <th style="width: 15%">Target Breeder Seed Quantity (Qt.)</th>
+                                                <th style="width: 15%">Tentative Breeder Seed Quantity (Qt.)</th>
+                                                <th style="width: 20%">Replacement Variety Name</th>
+                                                <th style="width: 20%">Tentative Qty (Qt.)</th>
+                                                <th style="width: 15%">Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <ng-container *ngFor="let group of filteredBspc; let i = index">
+                                                <tr [formGroupName]="i">
+
+                                                    <!-- Variety Name -->
+                                                    <td>
+                                                        <input type="text" class="form-control  "
+                                                            style=" text-align: center;" formControlName="variety_name"
+                                                            readonly />
+                                                    </td>
+
+                                                    <!-- Target Quantity -->
+                                                    <td>
+                                                        <input type="number" class="form-control"
+                                                            style=" text-align: center;"
+                                                            formControlName="target_breeder_seed" readonly />
+                                                    </td>
+
+                                                    <!-- Tentative Quantity -->
+                                                    <td>
+                                                        <input type="number" class="form-control"
+                                                            style=" text-align: center;"
+                                                            formControlName="tentative_quantity" readonly />
+                                                    </td>
+
+                                                    <!-- Replacement Data -->
+                                                    <td>
+                                                        <div formArrayName="replaces">
+                                                            <div *ngFor="let r of getReplacesArray(group).controls; let j = index"
+                                                                [formGroupName]="j"
+                                                                class="mb-2 d-flex gap-2 replaces-row">
+                                                                <input type="text" class="form-control"
+                                                                    style=" text-align: center;"
+                                                                    formControlName="replace_variety_name" readonly />
+
+
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div formArrayName="replaces">
+                                                            <div *ngFor="let r of getReplacesArray(group).controls; let j = index"
+                                                                [formGroupName]="j"
+                                                                class="mb-2 d-flex gap-2 replaces-row">
+                                                                <input type="number" class="form-control"
+                                                                    style=" text-align: center;"
+                                                                    formControlName="replace_quantity" readonly />
+
+                                                            </div>
+
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div formArrayName="replaces">
+
+                                                            <div *ngFor="let r of getReplacesArray(group).controls; let j = index"
+                                                                [formGroupName]="j"
+                                                                class="mb-2 d-flex gap-2 replaces-row">
+                                                                <select class="form-control" *ngIf="!isFinalSubmitButtonHide 
+                                                                    && r.get('replace_variety_name')?.value !== '-'" formControlName="replace_is_accept">
+
+                                                                    <option [ngValue]="">Select</option>
+                                                                    <option *ngFor="let data of statusData"
+                                                                        [ngValue]="data.id">
+                                                                        {{ data.name }}
+                                                                    </option>
+
+                                                                </select>
+
+
+
+                                                                <input *ngIf="isFinalSubmitButtonHide" type="text"
+                                                                    class="form-control text-center"
+                                                                    [value]="getReplaceAcceptReject(group, j)" readonly
+                                                                    style="margin-bottom: 6px; margin-left: 79px; width: 100px;" />
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+
+
+                                                    <!-- Action -->
+                                                    <!-- <td>
+              <button type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="removeBspc(i)">
+                Delete
+              </button>
+            </td> -->
+
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- main grid data====  -->
+
+                    <!-- New Variety Section -->
+
+
+                    <!-- New Variety Section -->
+                    <!-- && newVarietyArr?.length -->
+                    <div class="col-12 pt-3 col-md-12 col-lg-12 pt-2 " *ngIf="isCrop ">
+
+                        <div class=" card-inventory  p-3" style="margin-left: -31px;width: 105%;">
+
+                            <!-- 🔹 Heading Only Once -->
+                            <h5 class="mb-3 fw-bold">New Variety Details</h5>
+
+                            <div formArrayName="newVarietyArr">
+
+                                <div class="table-responsive custom-table-scroll">
+                                    <table class="table table-bordered">
+
+                                        <!-- 🔹 Header Only Once -->
+                                        <thead class="data-row-header">
+
+                                            <tr class="">
+                                                <th style="width: 25%">Variety Name</th>
+                                                <th style="width: 20%">Tentative Qty (Qt.)</th>
+                                                <th style="width: 20%">Action</th>
+                                                <th style="width: 20%">Required Qty (Qt.)</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr *ngFor="let ele of newVarietyArr.controls; let i = index"
+                                                [formGroupName]="i">
+
+                                                <!-- Variety Name -->
+                                                <td>
+                                                    <input type="text" class="form-control"
+                                                        formControlName="new_variety_name" readonly />
+                                                </td>
+
+                                                <!-- Available Quantity -->
+                                                <td>
+                                                    <input type="number" class="form-control"
+                                                        formControlName="new_quantity_available" readonly />
+                                                </td>
+
+                                                <!-- Action Column -->
+                                                <td *ngIf="!isFinalSubmitButtonHide">
+                                                    <select class="form-control" formControlName="new_is_accept">
+                                                        <option [ngValue]="null">Select</option>
+                                                        <option *ngFor="let data of statusData2" [ngValue]="data.id">
+                                                            {{ data.name }}
+                                                        </option>
+                                                    </select>
+                                                </td>
+
+                                                <!-- Readonly Action -->
+                                                <td *ngIf="isFinalSubmitButtonHide">
+                                                    <input type="text" class="form-control" [value]="
+                                                        ele.get('new_is_accept')?.value === 1 ? 'Accept' :
+                                                        ele.get('new_is_accept')?.value === 0 ? 'Reject' :
+                                                        '-'
+                                                    " readonly />
+                                                </td>
+
+                                                <!-- Required Quantity -->
+                                                <td *ngIf="!isFinalSubmitButtonHide">
+                                                    <input type="number" class="form-control"
+                                                        formControlName="new_quantity_required" min="0"
+                                                        [readonly]="ele.get('new_is_accept')?.value !== 1"
+                                                        placeholder="Enter Quantity" (keypress)="checkDecimal($event)"
+                                                        (keypress)="checkLength($event, 10)" />
+                                                </td>
+
+                                                <!-- Readonly Required Qty -->
+                                                <td *ngIf="isFinalSubmitButtonHide">
+                                                    <input type="text" class="form-control"
+                                                        [value]="ele.get('new_quantity_required')?.value || '-'"
+                                                        readonly />
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+
+                                    </table>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- buttons -->
+                    <div class="col-12 pt-2" *ngIf="isCrop">
+                        <div class="row justify-content-end">
+                            <div class="col-auto">
+
+                            </div>
+                            <div class="col-auto" *ngIf="!isFinalSubmitButtonHide">
+                                <button (click)="draftPopup()"
+                                    class="clear-form-button btn-inventory d-inline-flex justify-content-center align-items-center mb-3">
+                                    Save as Draft
+                                </button>
+                            </div>
+                            <div class="col-auto" *ngIf="!isFinalSubmitButtonHide">
+                                <button (click)="saveEditPopup()"
+                                    class="clear-form-button btn-inventory d-inline-flex justify-content-center align-items-center mb-3">
+                                    Submit
+                                </button>
+                            </div>
+
+                            <div class="col-auto" *ngIf="isFinalSubmitButtonHide">
+                                <button (click)="onAddSpa()"
+                                    class="clear-form-button btn-inventory d-inline-flex justify-content-center align-items-center mb-3">
+                                    Add SPA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+</div>

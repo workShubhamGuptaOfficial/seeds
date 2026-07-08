@@ -1,0 +1,348 @@
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.main-inventory {
+  background: #fff;
+  border-radius: 10px;
+  margin: 15px;
+  padding: 12px 18px 20px;
+  color: #000;
+}
+
+
+
+/* =========================================
+   TITLES
+========================================= */
+
+.title-inventory1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card-inventory {
+  border-radius: 10px;
+  background: #b64b1d0d;
+}
+
+
+
+/* =========================================
+   LABELS
+========================================= */
+
+.label-inventory,
+.left-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1c1c1c;
+}
+
+.required::after,
+.left-heading::after {
+  content: " *";
+  color: red;
+}
+
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.form-control,
+.input-inventory,
+.toggle-button {
+  border: 1px solid #b64b1d !important;
+  border-radius: 6px;
+}
+
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-inventory1,
+.form-button {
+  background: #b64b1d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn-inventory1 {
+  height: 38px;
+}
+
+.form-button.search {
+  width: 110px !important;
+  height: 36px !important;
+}
+
+
+
+/* =========================================
+   TABLE CONTAINER
+========================================= */
+
+.table-container {
+
+  max-height: 75vh;
+
+  overflow: auto;
+
+  position: relative;
+
+  border: 1px solid #d5d5d5;
+
+  border-radius: 10px;
+
+  background: #fff;
+
+}
+
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.report-table {
+
+  border-collapse: collapse;
+
+  width: max-content;
+
+  min-width: 100%;
+
+}
+
+
+
+/* =========================================
+   TABLE COMMON
+========================================= */
+
+.report-table th,
+.report-table td {
+
+  border: 1px solid #cfcfcf;
+
+  padding: 10px;
+
+  text-align: center;
+
+  vertical-align: middle;
+
+  white-space: nowrap;
+
+  background: #fff;
+
+  font-size: 14px;
+
+}
+
+
+
+/* =========================================
+   HEADER STICKY
+========================================= */
+
+.report-table thead th {
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
+  background: #b64b1d;
+
+  color: #fff;
+
+  font-weight: 600;
+
+}
+
+
+
+/* =========================================
+   FOOTER STICKY
+========================================= */
+
+.report-table tfoot {
+
+  position: sticky;
+
+  bottom: 0;
+
+  z-index: 99;
+
+}
+
+
+
+/* =========================================
+   FOOTER ROWS
+========================================= */
+
+.total-indent-row td {
+
+  background: #f1f1f1 !important;
+
+  font-weight: 700;
+
+}
+
+
+
+.total-production-row td {
+
+  background: #fff3cd !important;
+
+  font-weight: 700;
+
+}
+
+
+
+/* =========================================
+   TEXT COLORS
+========================================= */
+
+.text-success {
+
+  color: green !important;
+
+  font-weight: 700;
+
+}
+
+
+
+.text-danger {
+
+  color: red !important;
+
+  font-weight: 700;
+
+}
+
+
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+input[formControlName="global_search"] {
+
+  border-radius: 6px;
+
+  height: 40px;
+
+}
+
+
+
+/* =========================================
+   EXPORT DROPDOWN
+========================================= */
+
+.dropdown-menu {
+
+  border-radius: 8px;
+
+  border: 1px solid #ddd;
+
+}
+
+
+
+/* =========================================
+   TABLE HOVER
+========================================= */
+
+.report-table tbody tr:hover td {
+
+  background: #f7f7f7;
+
+}
+
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.table-container::-webkit-scrollbar {
+
+  width: 10px;
+
+  height: 10px;
+
+}
+
+
+
+.table-container::-webkit-scrollbar-thumb {
+
+  background: #999;
+
+  border-radius: 10px;
+
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .main-inventory {
+
+    margin: 5px;
+
+    padding: 10px;
+
+  }
+
+  .report-table {
+
+    min-width: 1200px;
+
+  }
+
+}
+
+.text-warning {
+  color: #ff8800 !important;
+   font-weight: 700;
+}
+.main-cell {
+
+    background: #fff3e6 !important;
+
+    /* color: #ff8800 !important; */
+
+    font-weight: 700;
+}
+.indent-row td {
+
+    background: #fff3e6 !important;
+
+    font-weight: 700;
+
+    color: #173b70;
+
+}

@@ -1,0 +1,435 @@
+<div class="main-inventory">
+    <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 title-inventory pl-2 pb-3 pt-0">
+            <span class="ml-3">
+                <!-- Seed Rolling Planing Variety Wise -->
+            </span>
+            <form [formGroup]="ngForm">
+
+                <!-- first card ui  -->
+                <div class="col-12">
+
+                    <!-- 🔹 Back Button on Top Left -->
+                    <div class="d-flex justify-content-start mb-2 " style="margin-left: -8px;">
+                        <button id="isSubmitBtn" (click)="goBack()"
+                            class="form-button btn-inventory search d-inline-flex align-items-center justify-content-center px-2 py-1"
+                            style="width: auto; min-width: unset; gap: 6px; font-size: 13px;">
+                            <i class="fa fa-arrow-left" style="font-size: 12px;"></i>
+                            Go Back to Crop Selection Page
+                        </button>
+                    </div>
+
+                    <!-- 🔹 Card: Crop Details -->
+                    <!-- iterate through crop_wise_json -->
+                    <div *ngIf="crop_wise_json" class="mb-3">
+                        <div class="card card-inventory form-group"
+                            style="width: 102%; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; padding: 8px; margin-left: -12px;">
+
+                            <div class="card-body p-3">
+                                <h5 class="card-title fw-bold mb-3" style="font-size: 17px;">Crop Details</h5>
+
+                                <!-- 🔹 Year | Season | Crop -->
+                                <div class="row text-start mb-3" style="font-size: 15px;">
+                                    <div class="col-md-4 d-flex align-items-center">
+                                        <label class="label-inventory mb-0 me-2"><strong>Year: &nbsp;</strong></label>
+                                        <span>{{ crop_wise_json?.year }}-{{ ((crop_wise_json?.year)-2000)+1 }}</span>
+                                    </div>
+
+                                    <div class="col-md-4 d-flex align-items-center">
+                                        <label class="label-inventory mb-0 me-2"><strong>Season: &nbsp;</strong></label>
+                                        <span>{{ crop_wise_json?.season }}</span>
+                                    </div>
+
+                                    <div class="col-md-4 d-flex align-items-center">
+                                        <label class="label-inventory mb-0 me-2"><strong>Crop: &nbsp;</strong></label>
+                                        <span>{{ crop_wise_json?.crop_name }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- 🔹 Total Area | Total Required | Remaining Required -->
+                                <div class="row text-start mb-2" style="font-size: 15px;">
+                                    <div class="col-md-4 d-flex align-items-center">
+                                        <label class="label-inventory mb-0 me-2"><strong>Total Area:&nbsp;
+                                            </strong></label>
+                                        <span>{{ crop_wise_json?.total_area | number: '1.2-2' }} (Lakh Ha)</span>
+                                    </div>
+
+                                    <div class="col-md-4 d-flex align-items-center gap-2">
+                                        <label class="label-inventory mb-0"><strong>Total Required Certified Seeds:
+                                                &nbsp;</strong></label>
+                                        <span class="ms-2">{{ crop_wise_json?.total_required | number: '1.2-2' }}
+                                            (Qt.)</span>
+                                    </div>
+
+                                   <div class="col-md-4 d-flex align-items-center">
+                                        <label class="label-inventory mb-0 me-2"><strong>Remaining Required Certified Seeds:
+                                                &nbsp;</strong></label>
+                                        <span class="fw-bold" [ngClass]="{'text-danger': crop_wise_json?.rem_req_seeds > 0,
+                      'text-success': crop_wise_json?.rem_req_seeds === 0 }">
+                                            {{ crop_wise_json?.rem_req_seeds | number:'1.2-2' }} (qtls)
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <ng-template #noData>
+                        <p class="text-muted">No crop data available.</p>
+                    </ng-template>
+
+                </div>
+
+                <!-- second ui  -->
+                <div class="col-12 col-md-12 col-lg-12 pt-3">
+                    <div class="row card-inventory form-group">
+                        <div class="col-12">
+                            <div class="row">
+                                <!-- Search and Filter Container -->
+                                <div
+                                    class="col-12 d-flex align-items-center justify-content-between flex-wrap mb-2 gap-3 pt-3">
+                                    <!-- Search Input -->
+                                    <div class="d-flex align-items-end gap-2 flex-wrap">
+                                        <input type="text" class="form-control search-input rounded-pill px-3"
+                                            placeholder="Search" formControlName="global_search"
+                                            style="max-width: 250px; border: 1px solid #c96a2b; height: 38px;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--third ui -->
+                <!-- *ngIf="isFinalSubmitButtonHide" -->
+                <!-- *ngIf="isFinalSubmitButtonHide" -->
+
+                <div class="col-12 col-md-12 col-lg-12 pt-0" *ngIf="isFinalSubmitButtonHide">
+                    <div class=" row card-inventory form-group">
+                        <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12">
+                            <!-- Header Row -->
+
+                            <!-- Header Row -->
+                            <div class="row d-none d-md-flex data-row-header text-center fw-bold">
+                                <div class="col-md-1 py-3">S.No.</div>
+                                <div class="col-md-2 py-3">Variety</div>
+                                <div class="col-md-2 py-3">Notification Year</div>
+                                <div class="col-md-2 py-3">Required Qty of Certified Seeds (Qt.)
+                                    <br>({{yearRangeCertified}})
+                                </div>
+                                <div class="col-md-2 py-3">Foundation Seed (Qt.) <br>({{yearRangeFoundation}})</div>
+                                <div class="col-md-2 py-3">Breeder Seed (Qt.)<br>({{yearRangeBreeder}})</div>
+                                <div class="col-md-0 py-3">Action</div>
+                                <!-- <div class="col-8 col-md-1 py-3 text-center fw-bold" style="margin-top: -2px;">
+                                        Action
+                                    </div> -->
+                                <!-- Pin Header Column -->
+                                <!-- <div class="col-8 col-md-1 py-3 text-center fw-bold" style="margin-top: -2px;">
+                                        Pin
+                                    </div> -->
+                            </div>
+
+                            <div formArrayName="bspc" style="max-height: 350px; overflow-x: hidden;overflow-y: auto;"
+                                class="row1">
+                                <ng-container *ngFor="let data of filteredBspc ; let i = index">
+                                    <div [formGroupName]="i" [ngStyle]="{'background-color':data?.value?.data_color}">
+                                        <div class="data-row align-items-center text-center d-flex flex-wrap w-100">
+
+                                            <!-- INDEX -->
+                                            <div class="col-md-1 py-2">{{ i + 1 }}
+                                            </div>
+
+                                            <!-- VARIETY NAME -->
+                                            <div class="col-md-2 py-2 " style="text-align: start;">
+                                                <a class="">
+                                                    {{ data.get('variety_name')?.value }}
+                                                </a>
+                                            </div>
+
+
+                                            <!-- YEAR -->
+                                            <div class="col-md-2 py-2">{{ data.get('notification_year')?.value
+                                                }}</div>
+
+                                            <!-- REQUIRED QUANTITY -->
+                                            <!-- [ngClass]="{ 'row-locked': data.get('is_active')?.value === false }" -->
+                                            <div class="col-md-2 py-2">
+                                                <div class="bspc-row w-100 text-center">
+                                                    <input type="number"
+                                                        class="form-control form-control-sm text-center"
+                                                        formControlName="Req_Qty_of_breeder_seed" (keypress)="checkDecimal($event)"
+                                                        (input)="handleSeedInput(i)"  placeholder="Enter Qty" />
+                                                </div>
+                                            </div>
+
+                                            <!-- FOUNDATION SEED -->
+                                            <!-- [ngClass]="{ 'row-locked': data.get('is_active')?.value === false }" -->
+                                            <div class="col-md-2 py-2">
+                                                <div class="bspc-row w-100 text-center">
+                                                    <input type="number" (keypress)="checkDecimal($event)"
+                                                        class="form-control form-control-sm text-center"
+                                                        formControlName="foundation_seed" />
+                                                </div>
+                                            </div>
+
+                                            <!-- BREEDER SEED -->
+                                            <!-- [ngClass]="{ 'row-locked': data.get('is_active')?.value === false }" -->
+                                            <div class="col-md-2 py-2">
+                                                <div class="bspc-row w-100 text-center">
+                                                    <input type="number"
+                                                    (keypress)="checkDecimal($event)"
+                                                        class="form-control form-control-sm text-center"
+                                                        formControlName="breeder_seed" />
+                                                </div>
+                                            </div>
+
+
+                                            <div
+                                                class="col-6 col-md-1 py-3 d-flex align-items-center justify-content-center crop-item">
+                                                <input type="checkbox" formControlName="is_active"
+                                                    class="form-control" />
+                                                <label class="switch small-switch mb-0"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <!-- <div style="max-height: 350px; overflow-x: hidden;overflow-y: auto;
+                            border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;" class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12"> -->
+                        <!-- Dynamic Rows -->
+
+                        <!-- </div> -->
+
+                        <!-- No Data Message -->
+                        <div *ngIf="
+                        filterPaginateSearch &&
+                        filterPaginateSearch.initialized &&
+                        (!filterPaginateSearch.itemList ||
+                        filterPaginateSearch.itemList.length < 1)" class="px-2 py-3 w-100 text-center"
+                            style="height: 50px;">
+                            No Data Found.
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-12 pt-2" *ngIf="isFinalSubmitButtonHide">
+                    <div class="row justify-content-end">
+
+                        <div class="col-auto">
+                            <button (click)="saveVariety('draft')"
+                                class="clear-form-button btn-inventory d-inline-flex justify-content-center align-items-center mb-3">
+                                <!-- Save as Draft -->
+                                Add to list
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- fourth ui -->
+                <ng-container>
+                    <!-- ui -->
+                    <!-- five ui tabular formate -->
+                    <div class="add-to-list-header" *ngIf="this.srpVarietyWiseFinal.length > 0">
+                        <span class="ml-0">
+                            Final Data For Submission
+                        </span>
+                    </div>
+
+                    <div class="col-12 col-md-12 col-lg-12 pt-0" *ngIf=" this.srpVarietyWiseFinal.length > 0 ">
+                        <div class="row card-inventory-white form-group">
+                            <div class="col-12">
+                                <!-- Header Row -->
+                                <div class="list-wrapper">
+                                    <div class="row d-none d-md-flex data-row-header-2">
+                                        <div class="col-6 col-md-1 d-flex align-items-center justify-content-center">
+                                            S/N
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-2 py-2 d-flex flex-column align-items-center justify-content-center text-center">
+                                            Variety Name</div>
+
+                                        <div
+                                            class="col-6 col-md-2 py-2 d-flex align-items-center justify-content-center">
+                                            Notification Year
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-2 py-2 d-flex align-items-center justify-content-center text-center">
+                                            Required Qty of Certified Seed (Qt.)<br> ({{yearRangeCertified}})
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-2 py-2 d-flex flex-column align-items-center justify-content-center text-center">
+                                            Foundation Seed (Qt.)<br>({{yearRangeFoundation}})
+                                        </div>
+                                        <div
+                                            class="col-6 col-md-2 py-2 d-flex flex-column align-items-center justify-content-center text-center">
+                                            Breeder Seed (Qt.)<br>({{yearRangeBreeder}})
+                                        </div>
+
+                                        <div *ngIf="isFinalSubmitButtonHide"
+                                            class="col-6 col-md-1 py-2 d-flex align-items-center justify-content-center">
+                                            Action
+                                        </div>
+                                    </div>
+
+                                    <!-- 🔹 Scrollable Container -->
+                                    <div class="row1"
+                                        style="max-height: 350px; overflow-x: hidden; 
+                                            overflow-y: auto; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;">
+
+                                        <!-- Dynamic Rows -->
+                                        <div formArrayName="srpVarietyWiseFinal">
+                                            <div *ngFor="let fg of srpVarietyWiseFinal.controls; let i= index">
+                                                <div [ngStyle]="{'background-color':fg?.value?.data_color}"
+                                                    [formGroupName]="i" class="row data-row-1  py-1">
+                                                    <!-- your existing row content -->
+                                                    <!-- S/N -->
+                                                    <div
+                                                        class="col-6 col-md-1 py-1 d-flex align-items-center justify-content-center pb-0">
+                                                        <span>
+                                                            {{ i + 1 }}
+                                                        </span>
+                                                    </div>
+
+                                                    <!-- variety Name -->
+                                                    <div
+                                                        class="col-6 col-md-2 py-1 d-flex flex-column align-items-center justify-content-center text-center">
+                                                        <!-- <span *ngIf="!fg.get('is_final_submit')?.value; else link">
+                                                            {{ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['variety_name'].value}}
+                                                        </span>
+
+                                                        <ng-template #link>
+                                                            <a class="underline-link py-1"
+                                                                [routerLink]="['/seed-rolling-planing-variety-wise']"
+                                                                [queryParams]="{ id: fg.get('id')?.value }">
+                                                                {{ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['crop_name'].value}}
+                                                            </a>
+                                                        </ng-template> -->
+                                                        <!-- <div class="col-6 col-md-2 py-2 " style="text-align: start;"> -->
+                                                        <a href="javascript:void(0)"
+                                                            class="text-primary text-decoration-underline"
+                                                            (click)="viewVarietyDetail(ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['variety_code'].value)">
+                                                            {{ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['variety_name'].value}}
+                                                        </a>
+
+                                                        <!-- </div> -->
+                                                    </div>
+
+
+                                                    <!-- Total Area -->
+                                                    <div
+                                                        class="col-6 col-md-2 py-1 d-flex align-items-center justify-content-center">
+                                                        <div class="w-fit-content form-group">
+                                                            <label class="d-md-none"><b>Notification Year(in Lakh
+                                                                    Ha):</b>&nbsp;</label>
+                                                            <span>
+                                                                {{ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['notification_year'].value}}</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div
+                                                        class="col-6 col-md-2 py-1 d-flex align-items-center justify-content-center">
+                                                        <div class="w-fit-content form-group">
+                                                            <label class="d-md-none"><b>Required Qty of Certified Seed
+                                                                    (Qt.):</b>&nbsp;</label>
+                                                            <span>
+                                                                {{(ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['required_qty_of_certified_seeds'].value
+                                                                | number:'1.2-2') }}</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- SRR Value -->
+                                                    <div
+                                                        class="col-6 col-md-2 py-1 d-flex align-items-center justify-content-center">
+                                                        <div class="w-fit-content form-group">
+                                                            <label class="d-md-none">
+                                                                <b>Foundation Seed (Qt.) </b>&nbsp;
+                                                            </label>
+                                                            <span>
+                                                                {{ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['foundation_seed'].value
+                                                                | number:'1.2-2'}}
+
+                                                                <!-- {{ getfoundationSeed(i) !== null ? (getfoundationSeed(i) | number:'1.2-2') : 'NA' }} -->
+                                                            </span>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Qty of Seed Required -->
+                                                    <div
+                                                        class="col-6 col-md-2 py-1 d-flex align-items-center justify-content-center">
+                                                        <div class="w-fit-content  form-group">
+                                                            <label class="d-md-none">
+                                                                <b> Breeder Seed (Qt.) ({{
+                                                                    unitValue ? unitValue : '' }}):</b>
+                                                            </label>
+                                                            <span>
+                                                                {{(ngForm.controls['srpVarietyWiseFinal']['controls'][i].controls['breeder_seed'].value
+                                                                | number:'1.2-2')||'NA'}}
+                                                                <!-- {{
+                                                                ngForm.get('srpVarietyWiseFinal')?.controls[i]?.get('breeder_seed')?.value
+                                                                != null
+                                                                ?
+                                                                (ngForm.get('srpVarietyWiseFinal')?.controls[i]?.get('breeder_seed')?.value
+                                                                | number:'1.2-2')
+                                                                : 'NA'
+                                                                }} -->
+                                                                <!-- {{ getBreederSeed(i) !== null ? (getBreederSeed(i) | number:'1.2-2') : 'NA' }} -->
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <!-- [class.disabled-btn]="fg.get('is_final_submit')?.value"
+                                                            [disabled]="fg.get('is_final_submit')?.value" -->
+                                                    <div class="col-6 col-md-1 py-1 d-flex align-items-center justify-content-center crop-item"
+                                                        *ngIf="isFinalSubmitButtonHide">
+                                                        <button class="list-action-buttons"
+                                                            (click)="removeData(fg.get('id')?.value)"><img
+                                                                src="assets/images/delete.svg"></button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- Total area Calculated -->
+                                        </div>
+                                    </div>
+
+                                    <!-- No Data Message -->
+                                    <div *ngIf=" this.srpVarietyWiseFinal.length < 1 "
+                                        class="px-2 py-3 w-100 text-center" style="height: 50px;">
+                                        No Data Found.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 pt-2">
+                            <div class="row justify-content-end">
+                                <div class="col-auto">
+                                </div>
+                                <!-- *ngIf="isFinalSubmitButtonHide" -->
+                                <!-- [disabled]="isFinalSubmitButtonHide !== 0" -->
+
+                                <div class="col-12 pt-2">
+                                    <div class="row justify-content-end">
+                                        <div class="col-auto">
+                                        </div>
+                                        <div class="col-auto">
+                                            <button (click)="finalizeDataSubmit()" *ngIf="isFinalSubmitButtonHide"
+                                                class="final-submit-form-button btn-inventorys d-inline-flex justify-content-center align-items-center mb-3">
+                                                Forward to PD / PC
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </form>
+        </div>
+    </div>
+</div>

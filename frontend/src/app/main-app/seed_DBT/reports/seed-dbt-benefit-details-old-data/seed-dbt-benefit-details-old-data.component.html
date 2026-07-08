@@ -1,0 +1,369 @@
+<div class="row my-4 w-100 mx-0">
+  <div class="col-12 d-flex justify-content-center verticle-content-middle">
+    <div class="main-content-form-wrapper px-0 py-2">
+      <div class="row">
+        <form [formGroup]="ngForm">
+          <div class="col-12 px-4 mt-2">
+            <div class="row">
+              <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                <span class="heading_notofied">Seed DBT Details</span>
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+
+              <div class="col-md-4 pl-2 pt-0">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Year</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <select class=" form-control input-inventory" formControlName="finyear">
+                    <option value="">Select Year </option>
+                    <option *ngFor="let year of yearList" value="{{year.finyear}}">
+                      <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                      {{year.finyear}}
+                    </option>
+                  </select>
+
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Season</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsSeasonList"
+                    [data]="seasonList" formControlName="season_name" [placeholder]="'Select Season'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading ">Crop Group</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsCropGrpList"
+                    [data]="cropGrpList" formControlName="group_name" [placeholder]="'Select Crop Group'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-1 
+                ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading">Crop</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsCropList"
+                    [data]="cropDropdownList" formControlName="crop_name" [placeholder]="'Select Crop'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+
+              <div class="col-md-4 pl-2 pt-1 
+                ">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading">Variety</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown class="custom-multiselect" [settings]="dropdownSettingsVarietyList"
+                    [data]="vareityDropdownList" formControlName="variety_name" [placeholder]="'Select Variety'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+
+              <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                <button type="button"
+                  class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                  (click)="onSearchDBT()"
+                  [disabled]="!ngForm.get('finyear')?.value || !ngForm.get('season_name')?.value"> Search </button>
+
+                <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                  class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                  Clear
+                </button>
+
+                <div class="dropdown float-right export_dropdown" *ngIf="row.years?.length > 0">
+                  <button (click)="myFunction()"
+                    class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                    style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                    </i></button>
+                  <div id="myDropdown" class="dropdown-content">
+                    <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="20px" height="20px">
+                      PDF</a> -->
+                    <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                <hr _ngcontent-cvx-c131="" class="separator m-0">
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="col-12 px-4 data-row " *ngIf="showGrid"
+          id="seed-dbt-Benefit-Details-old-data-download-excel-tables">
+          <div class="list-wrapper px-4 py-3">
+
+            <div class="row d-md-flex data-row-header extra-header">
+              <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                <div class="fs-title">
+                  Seed DBT Benefit Details Old Data
+                </div>
+                <div class="fs-unit">
+                  Unit: Quintal
+                </div>
+              </div>
+            </div>
+
+
+            <div class="row data-row">
+              <div class="table-responsive table-container">
+                <table class="table table-bordered text-center">
+                  <thead>
+                    <tr></tr>
+                    <tr class="data-row-header">
+                      <th>SNo.</th>
+                      <th>Year</th>
+                      <th>State</th>
+                      <th>District</th>
+                      <th>Season</th>
+                      <th>Crop Group</th>
+                      <th>Crop</th>
+                      <th>Variety</th>
+                      <th>Farmer Name</th>
+                      <th>Father Name/Hushand Name</th>
+                      <th>Quantity of Seeds Distributed (in Kgs)</th>
+                      <th>Assistance on Seed</th>
+                      <th>Total Assistance Seed Cost in Rs.</th>
+                      <th>Mode of Subsidy</th>
+                    </tr>
+                  </thead>
+
+                  <tbody *ngIf="row.years?.length > 0; else noData">
+
+                    <ng-container *ngFor="let year of row.years; let aIndex = index">
+                      <ng-container *ngFor="let state of year.states; let sIndex = index">
+                        <ng-container *ngFor="let district of state.districts; let dsIndex = index">
+                          <ng-container *ngFor="let season of district.seasons; let bIndex = index">
+                            <ng-container *ngFor="let group of season.groups; let gIndex = index">
+                              <ng-container *ngFor="let crop of group.crops; let cIndex = index">
+                                <ng-container *ngFor="let variety of crop.varieties; let dIndex = index">
+                                  <ng-container *ngFor="let record of variety.records; let eIndex = index">
+
+                                    <tr>
+
+                                      <!-- S.No -->
+                                      <td
+                                        *ngIf="sIndex===0 && dsIndex===0 && bIndex===0 && gIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="year.totalRecords">
+                                        {{ aIndex + 1 }}
+                                      </td>
+
+                                      <!-- Year -->
+                                      <td
+                                        *ngIf="sIndex===0 && dsIndex===0 && bIndex===0 && gIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="year.totalRecords">
+                                        {{ year.year }}
+                                      </td>
+
+                                      <!-- State -->
+                                      <td
+                                        *ngIf="dsIndex===0 && bIndex===0 && gIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="state.totalRecords">
+                                        {{ state.state }}
+                                      </td>
+
+                                      <!-- District -->
+                                      <td *ngIf="bIndex===0 && gIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="district.totalRecords">
+                                        {{ district.district }}
+                                      </td>
+
+                                      <!-- Season -->
+                                      <td *ngIf="gIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="season.totalRecords">
+                                        {{ season.season }}
+                                      </td>
+
+                                      <!-- Group -->
+                                      <td *ngIf="cIndex===0 && dIndex===0 && eIndex===0"
+                                        [attr.rowspan]="group.totalRecords">
+                                        {{ group.group_name }}
+                                      </td>
+
+                                      <!-- Crop -->
+                                      <td *ngIf="dIndex===0 && eIndex===0" [attr.rowspan]="crop.totalRecords">
+                                        {{ crop.crop_name }}
+                                      </td>
+
+                                      <!-- Variety -->
+                                      <td *ngIf="eIndex===0" [attr.rowspan]="variety.rowspan">
+                                        {{ variety.variety_name }}
+                                      </td>
+
+                                      <!-- Farmer Details -->
+                                      <td>{{ record.farmer_name }}</td>
+
+                                      <td>
+                                        {{ record.father_name }}
+                                      </td>
+
+                                      <td>{{ record.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ record.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ record.total_asst_quantity | number:'1.2-2' }}</td>
+
+                                      <!-- Mode -->
+                                      <td>{{ record.mode }}</td>
+
+                                    </tr>
+
+                                    <!-- Crop Total -->
+                                    <tr *ngIf="dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="4"><b>Crop Total</b></td>
+                                      <td>{{ crop.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ crop.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ crop.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <!-- Group Total -->
+                                    <tr *ngIf="cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="5"><b>Group Total</b></td>
+                                      <td>{{ group.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ group.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ group.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <!-- Season Total -->
+                                    <tr *ngIf="gIndex === season.groups.length - 1 &&
+                             cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="6"><b>Season Total</b></td>
+                                      <td>{{ season.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ season.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ season.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <!-- District Total -->
+                                    <tr *ngIf="bIndex === district.seasons.length - 1 &&
+                             gIndex === season.groups.length - 1 &&
+                             cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="7"><b>District Total</b></td>
+                                      <td>{{ district.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ district.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ district.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <!-- State Total -->
+                                    <tr *ngIf="dsIndex === state.districts.length - 1 &&
+                             bIndex === district.seasons.length - 1 &&
+                             gIndex === season.groups.length - 1 &&
+                             cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="8"><b>State Total</b></td>
+                                      <td>{{ state.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ state.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ state.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <!-- Year Total -->
+                                    <tr *ngIf="sIndex === year.states.length - 1 &&
+                             dsIndex === state.districts.length - 1 &&
+                             bIndex === district.seasons.length - 1 &&
+                             gIndex === season.groups.length - 1 &&
+                             cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1" class="total-record">
+
+                                      <td colspan="10"><b>Year Total</b></td>
+                                      <td>{{ year.totals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ year.totals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+                                      <td>{{ year.totals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+
+                                    </tr>
+
+                                    <tr class="total-record" style="opacity:1" *ngIf="sIndex === year.states.length - 1 &&
+                             dsIndex === state.districts.length - 1 &&
+                             bIndex === district.seasons.length - 1 &&
+                             gIndex === season.groups.length - 1 &&
+                             cIndex === group.crops.length - 1 &&
+                             dIndex === crop.varieties.length - 1 &&
+                             eIndex === variety.records.length - 1">
+                                      <td colspan="10" class="total-label-grand"><b>Grand Total</b></td>
+                                      <td>{{ row.grandTotals?.asst_quantity | number:'1.2-2' }}</td>
+                                      <td>{{ row.grandTotals?.quantity_seed_distributed | number:'1.2-2' }}</td>
+
+                                      <td>{{ row.grandTotals?.total_asst_quantity | number:'1.2-2' }}</td>
+                                      <td>-</td>
+                                    </tr>
+                                  </ng-container>
+                                </ng-container>
+                              </ng-container>
+                            </ng-container>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+
+                  </tbody>
+                  <ng-template #noData>
+                    <tbody>
+                      <tr>
+                        <td colspan="26" class="text-center py-5 text-muted" style="font-size: 16px;">
+                          No data found
+                        </td>
+                      </tr>
+                    </tbody>
+                  </ng-template>
+                </table>
+
+
+
+              </div>
+            </div>
+
+            <div class="col-12 col-md-12 col-lg-12 px-4 px-md-3 py-1 pb-4 pl-4">
+              <app-pagination-ui></app-pagination-ui>
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

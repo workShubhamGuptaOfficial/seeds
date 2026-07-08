@@ -1,0 +1,356 @@
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+        <div class="main-content-form-wrapper px-0 py-2">
+
+
+
+            <form [formGroup]="ngForm">
+
+
+
+                <div class="col-md-10 pl-4 pb-1 pt-2 pb-md-3">
+                    <span class="heading_notofied">Freeze/UnFreeze ZSRM Data</span>
+                </div>
+
+                <!-- first card ui  -->
+
+                <!-- start sectio 1  -->
+                <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12 pt-1">
+                    <div class="card-inventory">
+                        <div class="row for-width ">
+                            <!-- form Name -->
+
+                            <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+
+                                <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                    <label for="form_code" class="left-heading required ">Form Name</label>
+                                </div>
+                                <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                    <select class=" form-control input-inventory" formControlName="form_code">
+                                        <option value="">Please Select Form Name</option>
+                                        <option *ngFor="let form of formNameList" value="{{form.table_name}}">
+                                            <!-- {{ year.year }}-{{ ((year.year % 100) + 1) < 10 ? '0' : '' }}{{ (year.year % 100) + 1 }} -->
+                                            {{form.form_name}}
+                                        </option>
+                                    </select>
+                                    <div class="errorMessage"
+                                        *ngIf="ngForm.controls['form_code'].invalid && (ngForm.controls['form_code'].dirty || ngForm.controls['form_code'].touched)">
+                                        <span *ngIf=" ngForm.controls['form_code'].errors?.['required']">
+                                            Please Select Form Name.
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- year of indent -->
+                            <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+                                <div class="row">
+                                    <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                        <label for="year" class="left-heading required ">Year</label>
+                                    </div>
+                                    <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                        <select class=" form-control input-inventory" formControlName="year">
+                                            <option value="">Please Select Year</option>
+                                            <option *ngFor="let year of inventoryYearData" value="{{year.year}}">
+
+                                                {{year.year}}
+                                            </option>
+                                        </select>
+                                        <div class="errorMessage"
+                                            *ngIf="ngForm.controls['year'].invalid && (ngForm.controls['year'].dirty || ngForm.controls['year'].touched)">
+                                            <span *ngIf=" ngForm.controls['year'].errors?.['required']">
+                                                Please Select Year.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- season  -->
+                            <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+                                <div class="row">
+                                    <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                        <label for="season" class="left-heading required">Season</label>
+                                    </div>
+                                    <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                        <select class="form-control input-inventory" formControlName="season">
+                                            <option value="">Please Select Season</option>
+                                            <option *ngFor="let season of inventorySeasonData"
+                                                value="{{season.season}}">
+
+                                                {{season.season}}
+                                            </option>
+
+                                        </select>
+                                        <div class="errorMessage"
+                                            *ngIf=" ngForm.controls['season'].invalid && (ngForm.controls['season'].dirty || ngForm.controls['season'].touched)">
+                                            <span *ngIf="ngForm.controls['season'].errors?.['required']">
+                                                Please Select Season.
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- State -->
+                            <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+                                <div class="row">
+
+
+                                    <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                        <div class="col-12">
+                                            <label for="Crop Group" class="left-heading required">State</label>
+                                        </div>
+                                        <div class="col-12 pr-md-0 ">
+                                            <ng-multiselect-dropdown [settings]="dropdownSettingsState"
+                                                [data]="inventoryStateNameData" formControlName="state_name"
+                                                [placeholder]="'Select State'">
+                                            </ng-multiselect-dropdown>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="isShowTable &&rows.years?.length > 0">
+
+                    <div class="list-wrapper px-4 py-3">
+
+                        <!-- <div class="row data-row"> -->
+                        <div class="card-body p-0">
+                            
+                            <div class="table-responsive  table-wrapper" >
+                                <!-- table-hover -->
+                                <table class="table table-bordered text-center " id="fs-download-excel-tables">
+                                    <!--  TABLE HEADER -->
+                                    <thead class="data-row-header text-center">
+                                        <tr></tr>
+                                        <tr class="report-info-row">
+                                            <th colspan="1"></th>
+                                            <th colspan="2">Year: {{ ngForm.get('year')?.value }}</th>
+                                            <th colspan="2">Season: {{ ngForm.get('season')?.value }}</th>
+                                            <th *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'" colspan="19">
+                                                Date: {{ today | date:'dd/MM/yyyy' }}</th>
+                                            <th *ngIf="ngForm.get('form_code')?.value === 'zsrmReqFs'" colspan="9">
+                                                Date: {{ today | date:'dd/MM/yyyy' }}</th>
+
+                                        </tr>
+                                        <tr class="data-row-header">
+                                            <th class="year-col" rowspan="2">Year</th>
+                                            <th rowspan="2">Season</th>
+                                            <th rowspan="2">State</th>
+                                            <th rowspan="2">Crop</th>
+                                            <th rowspan="2">Variety</th>
+                                            <th rowspan="2">Requirement</th>
+                                            <th colspan="6" *ngIf="ngForm.get('form_code')?.value === 'zsrmReqFs'">
+                                                Availability
+                                            </th>
+
+                                            <!-- ✅ Otherwise show Certified Seed -->
+                                            <th colspan="8" *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                Certified Seed
+                                            </th>
+
+                                            <th colspan="8" *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                Quality
+                                                Seed</th>
+                                            <th rowspan="2">Total</th>
+                                            <th rowspan="2">Surplus/Shortfall</th>
+
+                                        </tr>
+
+                                        <tr *ngIf="ngForm.get('form_code')?.value === 'zsrmReqFs'"
+                                            class="data-row-header">
+                                            <th>DOA</th>
+                                            <th>SAU</th>
+                                            <th>NSC</th>
+                                            <th>SSC</th>
+                                            <th>Private</th>
+                                            <th>Others </th>
+
+                                        </tr>
+
+                                        <tr *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'"
+                                            class="data-row-header">
+                                            <th>DOA</th>
+                                            <th>SAU</th>
+                                            <th>NSC</th>
+                                            <th>SSC</th>
+                                            <th>Private</th>
+                                            <th>Others</th>
+                                            <th>Seedhubs</th>
+                                            <th>Total</th>
+
+                                            <th>DOA</th>
+                                            <th>SAU</th>
+                                            <th>NSC</th>
+                                            <th>SSC</th>
+                                            <th>Private</th>
+                                            <th>Others</th>
+                                            <th>Seedhubs</th>
+                                            <th>Total</th>
+                                        </tr>
+
+                                    </thead>
+
+                            
+                                    <tbody >
+                                        <!--  Loop Crops -->
+                                        <ng-container *ngFor="let year of rows.years; let aIndex = index">
+                                            <ng-container *ngFor="let season of year.seasons; let bIndex = index">
+                                                <ng-container *ngFor="let state of season.states; let sIndex = index">
+                                                    <ng-container *ngFor="let crop of state.crops; let cIndex = index">
+                                                        <ng-container
+                                                            *ngFor="let variety of crop.varieties; let dIndex = index">
+                                                            <ng-container
+                                                                *ngFor="let record of variety.records; let eIndex = index">
+                                                                <tr>
+                                                                    <!-- YEAR -->
+                                                                    <td *ngIf="bIndex===0 && sIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                                                        [attr.rowspan]="year.rowSpan">
+                                                                        {{ year.year }}
+                                                                    </td>
+
+                                                                    <!-- SEASON -->
+                                                                    <td *ngIf="sIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                                                        [attr.rowspan]="season.rowSpan">
+                                                                        {{ season.season }}
+                                                                    </td>
+
+                                                                    <!-- STATE -->
+                                                                    <td *ngIf="cIndex===0 && dIndex===0 && eIndex===0"
+                                                                        [attr.rowspan]="state.rowSpan">
+                                                                        {{ state.state_name }}
+                                                                    </td>
+
+                                                                    <!-- CROP -->
+                                                                    <td *ngIf="dIndex===0 && eIndex===0"
+                                                                        [attr.rowspan]="crop.rowSpan">
+                                                                        {{ crop.crop_name }}
+                                                                    </td>
+                                                                    <!-- VARIETY -->
+                                                                    <td *ngIf="eIndex===0"
+                                                                        [attr.rowspan]="variety.rowSpan">
+                                                                        {{ variety.variety_name }}
+                                                                    </td>
+                                                                    <!-- DATA -->
+                                                                    <td>{{ ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ? (record.req |
+                                                                        number:'1.2-2') : (record.req|
+                                                                        number:'1.2-2') }}
+                                                                    </td>
+                                                                    <td>{{ ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ? (record.doa |
+                                                                        number:'1.2-2'):( record.doaCs|
+                                                                        number:'1.2-2')
+                                                                        }}</td>
+                                                                    <td>{{ ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ?(record.sau |
+                                                                        number:'1.2-2'): (record.sauCs|
+                                                                        number:'1.2-2') }}
+                                                                    </td>
+                                                                    <td>{{ ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ?(record.nsc|
+                                                                        number:'1.2-2') : (record.nscCs |
+                                                                        number:'1.2-2')}}
+                                                                    </td>
+                                                                    <td>{{ ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ?(record.ssc |
+                                                                        number:'1.2-2') : (record.sscCs |
+                                                                        number:'1.2-2')}}
+                                                                    </td>
+                                                                    <td>{{ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ? (record.pvt| number:'1.2-2') :
+                                                                        (record.pvtCs| number:'1.2-2')}}</td>
+
+                                                                    <td>{{ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs' ? (record.others|
+                                                                        number:'1.2-2') :
+                                                                        (record.othersCs | number:'1.2-2')}}</td>
+                                                                            <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.seedhubsCs|
+                                                                        number:'1.2-2')}}</td>
+                                                                        <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.totalCs|
+                                                                        number:'1.2-2')}}</td>
+                                                                   
+                                                                  
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.doaQs|number:'1.2-2') }}</td>
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{(record.sauQs|number:'1.2-2') }}</td>
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{(record.nscQs|number:'1.2-2') }}</td>
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.sscQs|number:'1.2-2')}}</td>
+                                                                       
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{(record.pvtQs |number:'1.2-2')}}</td>
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{(record.othersQs |  number:'1.2-2')}}</td>
+                                                                     <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.seedhubsQs|  number:'1.2-2')}}</td>
+                                                                    <td
+                                                                        *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">
+                                                                        {{ (record.totalQs|
+                                                                        number:'1.2-2')}}</td>
+                                                                   <td>{{ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs'?
+                                                                        ( record.total |
+                                                                        number:'1.2-2'):(record.totalCsAndQs|
+                                                                        number:'1.2-2') }}</td>
+                                                                        <!-- <td *ngIf="ngForm.get('form_code')?.value !== 'zsrmReqFs'">{{ ngForm.get('form_code')?.value !== 'zsrmReqFs' ?record.shtorsur: record.sscCs }}</td> -->
+  <td>{{ngForm.get('form_code')?.value ===
+                                                                        'zsrmReqFs'?
+                                                                       ( record.shtorsur|
+                                                                        number:'1.2-2'):(record.shtorsurCsAndQs |
+                                                                        number:'1.2-2')
+                                                                        }}</td>
+                                                                        
+                                                                </tr>
+
+                                                            </ng-container>
+                                                        </ng-container>
+                                                    </ng-container>
+                                                </ng-container>
+                                            </ng-container>
+                                        </ng-container>
+                                        <!--  No Data Row -->
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            </div>
+                     
+
+                    </div>
+                    <div class="col-12 pt-4 pb-2 buttons-phone d-flex" style="gap:10px">
+                        <button
+                            class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                            [ngClass]="{'activeBtn': !isFreezeData, 'disableBtn': isFreezeData}"
+                            [disabled]="isFreezeData" (click)="freezeData()">
+
+                            Freeze
+                        </button>
+
+                        <button
+                            class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                            [ngClass]="{'activeBtn': isFreezeData, 'disableBtn': !isFreezeData}"
+                            [disabled]="!isFreezeData" (click)="unFreezeData()">
+                            UnFreeze
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

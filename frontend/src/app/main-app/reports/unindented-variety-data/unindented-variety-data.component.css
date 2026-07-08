@@ -1,0 +1,311 @@
+:root {
+  font-family: 'Inter', sans-serif;
+}
+
+@supports (font-variation-settings: normal) {
+  :root {
+    font-family: 'Inter var', sans-serif;
+  }
+}
+
+.main-inventory {
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  margin: 2%;
+  padding-left: 2%;
+  padding-right: 2%;
+  padding-bottom: 2%;
+}
+
+.title-inventory {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #1C1C1C;
+}
+
+.card-inventory {
+  border-radius: 10px;
+  background: #B64B1D0D;
+  padding: 15px;
+}
+
+.left-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1C1C1C;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.required::after {
+  content: " *";
+  color: red;
+}
+
+.input-inventory {
+  border: 1px solid #B64B1D !important;
+  height: 40px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.input-inventory:focus {
+  box-shadow: none !important;
+  border-color: #B64B1D !important;
+}
+
+.btn-inventory {
+  background: #B64B1D;
+  color: #FFFFFF;
+  border: none;
+}
+
+.search2 {
+  width: 160px !important;
+  height: 37px !important;
+  background: #E97E15 !important;
+  color: #FFFFFF !important;
+  border-radius: 5px !important;
+  border: none !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search2:hover {
+  background: #E97E15 !important;
+}
+
+.data-row-header {
+  background: #E97E15;
+  border-top-right-radius: 15px;
+  border-top-left-radius: 15px;
+  margin: 0.2%;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.data-row {
+  border: 1px solid #E5E5E5;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  background-color: #FFFFFF;
+  margin: 0.2%;
+  padding-left: 10px;
+  padding-right: 10px;
+  min-height: 60px;
+}
+
+.data-row * {
+  font-size: 14px !important;
+  letter-spacing: 0px;
+  color: #000000;
+  word-break: break-word;
+}
+
+.verticle-content-middle {
+  align-items: center !important;
+  display: flex;
+}
+
+.list-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.text-end {
+  text-align: end !important;
+}
+
+.disableButton {
+  background-color: #afb7bb !important;
+  cursor: not-allowed;
+  border-radius: 4px;
+}
+
+.form-control {
+  border-color: #B64B1D !important;
+}
+
+h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1C1C1C;
+}
+
+.no-data {
+  font-size: 16px;
+  color: #666;
+  padding: 20px 0;
+}
+
+.table-count {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1C1C1C;
+}
+
+.btn-align {
+  width: 100%;
+}
+
+.w-fit-content {
+  width: fit-content;
+}
+
+.pagination-wrapper {
+  margin-top: 15px;
+}
+
+@media screen and (max-width: 1200px) {
+
+  .main-inventory {
+    zoom: 0.95;
+  }
+}
+
+@media screen and (max-width: 992px) {
+
+  .search2 {
+    width: 100% !important;
+  }
+
+  .card-inventory {
+    padding: 12px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+
+  .data-row-header {
+    display: none !important;
+  }
+
+  .data-row {
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    padding: 10px;
+  }
+
+  .data-row div {
+    width: 100%;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .main-inventory {
+    margin: 1%;
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .search2 {
+    margin-top: 10px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+
+  .title-inventory {
+    font-size: 15px;
+  }
+
+  .left-heading {
+    font-size: 13px;
+  }
+
+  .input-inventory {
+    font-size: 13px;
+  }
+
+  h5 {
+    font-size: 14px;
+  }
+}
+
+.disabled-dropdown {
+  background-color: #e9ecef !important;
+  cursor: not-allowed;
+}
+
+.filter-header {
+
+  background: #8C3F0F;
+
+  color: #FFFFFF;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  position: relative;
+
+  height: 40px;
+
+  border-radius: 4px;
+}
+
+.filter-title {
+
+  font-size: 20px;
+
+  font-weight: 600;
+}
+
+.filter-total {
+
+  position: absolute;
+
+  right: 20px;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+
+.is-invalid {
+  border: 1px solid #dc3545 !important;
+}
+
+.invalid-feedback {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.disabled-export-btn {
+
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  pointer-events: none;
+}
+
+
+.merged-table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  table-layout: fixed;
+}
+
+.merged-table td {
+
+  vertical-align: middle !important;
+
+  border: 1px solid #E5E5E5;
+
+  padding: 12px;
+
+  font-size: 14px;
+}

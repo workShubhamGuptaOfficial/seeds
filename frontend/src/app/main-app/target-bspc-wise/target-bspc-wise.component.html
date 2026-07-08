@@ -1,0 +1,299 @@
+<div class="p-3 border rounded">
+  <h4>Target Indenter Wise</h4>
+  <div class="applied-filters-section mb-3 p-2 applied-filter-bar">
+  <div class="row text-white fw-bold d-flex flex-nowrap align-items-center">
+    <div class="text-start flex-grow-1 indent"> Year of Indent : {{ appliedFilters.year }} </div>
+    <div class="text-center flex-grow-1 "> Season : {{ getSeasonDisplay(appliedFilters.season) }}</div>
+    <div class="text-end flex-grow-1 Type"> Crop Type : {{ appliedFilters.crop_type }}</div>
+  </div>
+</div>
+  <!-- STATE LEVEL -->
+  <div *ngIf="currentLevel === 'state'">
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">Indenter Wise Group</div>
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" class="form-control search-input res-input" placeholder="Search Keyword"
+        [(ngModel)]="searchKeyword" (input)="applySearch()" style="width: 300px;" />
+      <div class="d-flex gap-2">
+        <div class="filterbtn">
+          <button class="filter-btn" (click)="toggleFilter()">
+            <i class="fa fa-filter"></i> Filter Options
+          </button>
+        </div>
+
+        <div class="position-relative">
+          <button class="form-button search d-inline-flex align-items-center red-export-btn"
+            (click)="showExportOptions = !showExportOptions"> Export To <i class="bi bi-caret-down-fill ms-1"></i>
+          </button>
+          <ul class="dropdown-menu" [class.show]="showExportOptions" style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="showFilterSection" class="row mb-2">
+      <div class="col-md-3">
+        <label class="search_text">States</label>
+        <select class="form-control" [(ngModel)]="filter.user_name" (change)="applyFilter()">
+          <option value="">All</option>
+          <option *ngFor="let user of userNames" [value]="user">{{ user }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="search_text">Lifted %</label>
+        <select class="form-control" [(ngModel)]="filter.liftedPercent" (change)="applyFilter()">
+          <option value="">All</option>
+          <option value="50">Above 50%</option>
+          <option value="75">Above 75%</option>
+          <option value="90">Above 90%</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>States</th>
+            <th>No. of Crops</th>
+            <th>No. of Varieties</th>
+            <th>Total Indent ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredData; let i = index">
+            <td>{{i+1}}</td>
+            <td class="text-primary cursor-pointer" (click)="getStateDetails(item)">{{item?.user_name || 'NA'}}</td>
+            <td class="text-primary cursor-pointer" (click)="showCropDetailsTable(item)">{{item?.total_crops || 0}}</td>
+            <td class="text-primary cursor-pointer" (click)="showVarietyDetailsFromState(item)" style="text-decoration: underline; cursor: pointer;">{{item?.total_varieties || 0}} </td>
+            <td class="fw-bold"> {{ item?.total_indent_quantity || 0}} </td>
+            <td class="fw-bold"> {{item?.total_allocated_quantity || 0 }}</td>
+            <td class="fw-bold"> {{ item?.total_lifting_quantity || 0}} </td>
+            <td class="fw-bold">{{ item?.lifted_percentage || 0 }}%</td>
+          </tr>
+        </tbody>
+      <tfoot class="total-row" style="background-color: #f8f9fa;">
+        <tr>
+          <td colspan="2" class="fw-bold">Total</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_crops') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_varieties') }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_indent_quantity') | number:'1.2-2' }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_allocated_quantity') | number:'1.2-2' }}</td>
+          <td>{{ calculateColumnSum(filteredData, 'total_lifting_quantity') | number:'1.2-2' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- DETAILS LEVEL -->
+  <div *ngIf="currentLevel === 'details'">
+    <div class="d-flex justify-content-between align-items-center header-wrapper-button">
+      <h5 class="fw-bold mb-0 text-primary"></h5>
+      <button class="form-button search mb-3 res-btn" (click)="goBack()">Back</button>
+    </div>
+
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">Indenter Wise Crop</div>
+    <div class="middle_line" *ngIf="appliedFilters.year || appliedFilters.season || appliedFilters.crop_type"></div>
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" class="form-control search-input res-input" placeholder="Search Keyword"
+        [(ngModel)]="searchKeyword" (input)="applySearch()" style="width: 300px;" />
+
+      <div class="position-relative">
+        <button class="form-button search d-inline-flex align-items-center red-export-btn"
+          (click)="showExportOptions = !showExportOptions"> Export To <i class="bi bi-caret-down-fill ms-1"></i>
+        </button>
+        <ul class="dropdown-menu" [class.show]="showExportOptions" style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>SPA Name</th>
+            <th>Crops Name</th>
+            <th>No. of Varieties</th>
+            <th>Total Indent ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifting %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of filteredData; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{d?.spa_name || 'NA'}}</td>
+            <td [title]="d?.crop_names">{{ d?.crop_names?.length > 30 ? (d?.crop_names | slice:0:30) + '...' : (d?.crop_names || 'NA')}}</td>
+            <td class="text-primary cursor-pointer" (click)="showVarietyDetailsFromStateDetails(d)" style="text-decoration: underline; cursor: pointer;">{{d?.no_of_varieties || '0'}} </td>
+            <td class="fw-bold"> {{ d?.total_indent_quantity || 0 }}</td>
+            <td class="fw-bold"> {{ d?.total_allocated_quantity || 0 }}</td>
+            <td class="fw-bold"> {{ d?.total_lifting_quantity || 0 }}</td>
+            <td>{{ d?.lifted_percentage || 0 }}%</td>
+          </tr>
+
+          <tr *ngIf="filteredData.length === 0">
+            <td colspan="8" class="text-center text-muted">No data found.</td>
+          </tr>
+        </tbody>
+        <tfoot class="total-row" style="background-color: #f8f9fa;">
+          <tr>
+            <td colspan="3" class="fw-bold">Total</td>
+            <td>{{ calculateColumnSum(filteredData, 'no_of_varieties') }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'total_indent_quantity') | number:'1.2-2' }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'total_allocated_quantity') | number:'1.2-2' }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'total_lifting_quantity') | number:'1.2-2' }}</td>
+            <td> </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- GROUP LEVEL -->
+  <div *ngIf="currentLevel === 'group'">
+    <div class="d-flex justify-content-between align-items-center header-wrapper-button">
+      <h5 class="fw-bold mb-0 text-primary"></h5>
+      <button class="form-button search mb-3 res-bn" (click)="goBack()">Back</button>
+    </div>
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">Indenter Wise Crop</div>
+    <div class="middle_line" *ngIf="appliedFilters.year || appliedFilters.season || appliedFilters.crop_type"></div>
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" class="form-control search-input res-input" placeholder="Search Keyword"
+        [(ngModel)]="searchKeyword" (input)="applySearch()" style="width: 300px;" />
+      <div class="position-relative">
+        <button class="form-button search d-inline-flex align-items-center red-export-btn"
+          (click)="showExportOptions = !showExportOptions"> Export To <i class="bi bi-caret-down-fill ms-1"></i>
+        </button>
+        <ul class="dropdown-menu" [class.show]="showExportOptions" style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-responsive" *ngIf="showCropDetails">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>Crop Name</th>
+            <th>No. of Varieties</th>
+            <th>Indent ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifting %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let crop of filteredData; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{crop.crop_name}}</td>
+            <td class="text-primary cursor-pointer" (click)="showVarietyDetailsTable(crop)">{{crop.no_of_varieties}}</td>
+            <td> {{ crop?.indent_quantity || 0 }} </td>
+            <td> {{ crop?.allocated_quantity || 0 }} </td>
+            <td> {{ crop?.lifted_quantity || 0 }} </td>
+            <td> {{ crop?.lifted_percentage || 0}}%</td>
+          </tr>
+          <tr *ngIf="filteredData.length === 0">
+            <td colspan="8" class="text-center text-muted">No data found.</td>
+          </tr>
+        </tbody>
+        <tfoot class="total-row" style="background-color: #f8f9fa;">
+          <tr>
+            <td colspan="2" class="fw-bold">Total</td>
+            <td>{{ calculateColumnSum(filteredData, 'no_of_varieties') }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'indent_quantity') | number:'1.2-2' }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'allocated_quantity') | number:'1.2-2' }}</td>
+            <td>{{ calculateColumnSum(filteredData, 'lifted_quantity') | number:'1.2-2' }}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- VARIETY LEVEL -->
+  <div *ngIf="currentLevel === 'variety'">
+    <div class="d-flex justify-content-between align-items-center header-wrapper-button">
+      <h5 class="fw-bold mb-0 text-primary">
+      <span *ngIf="currentState && !currentCrop && !currentSPA">
+        <!-- {{ currentState?.cropGroup }} - Variety Details -->
+      </span>
+      <span *ngIf="currentCrop">
+        <!-- {{ currentCrop?.cropGroup }} - {{ currentCrop?.cropName }} - Variety Details -->
+      </span>
+      <span *ngIf="currentSPA">
+        <!-- {{ currentState?.cropGroup }} - {{ currentSPA?.spaName }} - Variety Details -->
+      </span>
+    </h5>
+    <button class="form-button search mb-3 res-btn" (click)="goBack()">Back</button>
+    </div>
+    <div class="custom-divider1 text-white fw-bold text-center py-2 mb-2">Indenter Wise Variety</div>
+    <div class="middle_line" *ngIf="appliedFilters.year || appliedFilters.season || appliedFilters.crop_type"></div>
+    <div class="search-export-container d-flex justify-content-between align-items-center">
+      <input type="text" class="form-control search-input res-input" placeholder="Search Keyword"
+        [(ngModel)]="searchKeyword" (input)="applySearch()" style="width: 300px;" />
+      <div class="position-relative">
+        <button class="form-button search d-inline-flex align-items-center red-export-btn"
+          (click)="showExportOptions = !showExportOptions"> Export To <i class="bi bi-caret-down-fill ms-1"></i>
+        </button>
+        <ul class="dropdown-menu" [class.show]="showExportOptions" style="position: absolute; right: 0; left: auto; min-width: 120px; z-index: 1000;">
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToPDF(); showExportOptions = false">PDF</a></li>
+          <li><a class="dropdown-item" href="javascript:void(0)" (click)="exportToExcel(); showExportOptions = false">Excel</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>S.No</th>
+            <th>SPA Name</th>
+            <th>Crop Name</th>
+            <th>Variety Name</th>
+            <th>Indent ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Allocated ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifted ({{ selectedCropType === 'Horticulture' ? 'Kg.' : 'Qt.' }})</th>
+            <th>Lifting %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let variety of filteredData; let i = index">
+            <td>{{i+1}}</td>
+            <td>{{ variety?.user_name || variety?.spa_name || 'NA' }}</td>
+            <td>{{ variety?.crop_name || 'NA' }}</td>
+            <td>{{ variety?.variety_name || 'NA' }}</td>
+            <td>{{ variety?.indent_quantity || 0 }}</td>
+            <td>{{ variety?.allocated_quantity || 0 }}</td>
+            <td>{{ variety?.lifted_quantity || 0 }} </td>
+            <td>{{ variety?.lifted_percentage || 0 }}%</td>
+          </tr>
+          <tr *ngIf="filteredData.length === 0">
+            <td colspan="9" class="text-center text-muted">No data found.</td>
+          </tr>
+        </tbody>
+        <tfoot class="total-row" style="background-color: #f8f9fa;">
+            <tr>
+              <td colspan="4" class="fw-bold">Total</td>
+              <td>{{ calculateColumnSum(filteredData, 'indent_quantity') | number:'1.3-3' }}</td>
+              <td>{{ calculateColumnSum(filteredData, 'allocated_quantity') | number:'1.3-3' }}</td>
+              <td>{{ calculateColumnSum(filteredData, 'lifted_quantity') | number:'1.3-3' }}</td>
+              <td></td>
+            </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>

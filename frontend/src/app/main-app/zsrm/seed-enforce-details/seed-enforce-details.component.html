@@ -1,0 +1,829 @@
+<form [formGroup]="ngForm">
+    <div class="main-inventory 1">
+        <div class="row">
+            <div class="col-12 px-3 mt-2">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 title-inventory pl-0 pt-1 pb-2">
+                    SEED ENFORCEMENT DETAILS
+                </div>
+
+                <!-- Financial card ui  -->
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="row card-inventory-1 form-group pb-3">
+                        <!-- start sectio 1  -->
+                        <div class="col-12 col-md-12 col-lg-12 col-sm-12 col-xl-12 pt-1">
+                            <div class="row for-width">
+                                <!-- year of indent -->
+                                <div class="col-12 col-md-4 col-lg-4 col-xl-2 col-sm-6">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12">
+                                            <label for="financialYear" class="left-heading required ">Financial
+                                                Year</label>
+                                        </div>
+                                        <div class="col-12 col-md-12 col-lg-12 col-lg-12 col-xl-12 pr-1">
+                                            <select class=" form-control input-inventory"
+                                                [ngClass]="disableUpperSection ? 'disableFiel':''"
+                                                formControlName="financialYear">
+                                                <option value="">Please Select Year</option>
+                                                <option *ngFor="let year of inventoryYearData" value="{{year.value}}">
+                                                    {{year.year}}
+                                                </option>
+                                            </select>
+                                            <div class=" errorMessage"
+                                                *ngIf="submitted || ngForm.controls['financialYear'].invalid && (ngForm.controls['financialYear'].dirty || ngForm.controls['financialYear'].touched)">
+                                                <span *ngIf=" ngForm.controls['financialYear'].errors?.['required']">
+                                                    Please Select Financial Year.
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="isShowForm">
+                    <!-- Number of Seed Inspectors Notified -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            1.Number of Seed Inspectors Notified
+                        </div>
+
+                        <div class="section-body">
+                            <!-- your form fields -->
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div class="row card-inventory form-group">
+                                    <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                                        <div class="row form-group pl-2">
+                                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                                <div class="row">
+                                                    <!-- Under Seeds Act, 1966 -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="req" class="left-heading required">
+                                                                    i.Under Seeds Act, 1966
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="text"
+                                                                    (input)="sumFields( 'inspectorsTotal','inspectorsSeedsAct1966','inspectorsSeedsControlOrder1983')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="inspectorsSeedsAct1966"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['inspectorsSeedsAct1966'].invalid && ngForm.controls['inspectorsSeedsAct1966'].dirty || ngForm.controls['inspectorsSeedsAct1966'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['inspectorsSeedsAct1966'].errors?.['required']">
+                                                                        Enter the value of Under Seeds Act, 1966.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  ii. Seeds (Control) Order, 1983 -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="req" class="left-heading required">
+                                                                    ii. Seeds (Control) Order, 1983
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields( 'inspectorsTotal','inspectorsSeedsAct1966','inspectorsSeedsControlOrder1983')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="inspectorsSeedsControlOrder1983"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['inspectorsSeedsControlOrder1983'].invalid && ngForm.controls['inspectorsSeedsControlOrder1983'].dirty || ngForm.controls['inspectorsSeedsControlOrder1983'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['inspectorsSeedsControlOrder1983'].errors?.['required']">
+                                                                        Enter the value of Under Seeds Act, 1966.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Total -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="req" class="left-heading required">
+                                                                    Total
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number" readonly
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="inspectorsTotal"
+                                                                    placeholder="0"
+                                                                    (keypress)="validateDecimal($event)">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['inspectorsTotal'].invalid && ngForm.controls['inspectorsTotal'].dirty || ngForm.controls['inspectorsTotal'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['inspectorsTotal'].errors?.['required']">
+                                                                        Enter the value of Total.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Regarding Licenses -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            2. Details Regarding Licenses
+                        </div>
+                        <div class="section-body">
+                            <!-- your form fields -->
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div class="row card-inventory form-group">
+                                    <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                                        <div class="row form-group pl-2">
+                                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                                <div class="row">
+                                                    <!-- Under Seeds Act, 1966 -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="newLicensesIssued"
+                                                                    class="left-heading required">
+                                                                    i. New licenses issued during the financial year
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('totalLicenses','newLicensesIssued','totalLicensesAtYearEnd','licensesCancelled','licensesSuspended')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="newLicensesIssued"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['newLicensesIssued'].invalid && ngForm.controls['newLicensesIssued'].dirty || ngForm.controls['newLicensesIssued'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['newLicensesIssued'].errors?.['required']">
+                                                                        Enter the value of New licenses issued during
+                                                                        the financial year.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  ii.Licenses cancelled during the financial year -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="licensesCancelled"
+                                                                    class="left-heading required">
+                                                                    ii. Licenses cancelled during the financial year
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('totalLicenses','newLicensesIssued','totalLicensesAtYearEnd','licensesCancelled','licensesSuspended')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="licensesCancelled"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['licensesCancelled'].invalid && ngForm.controls['licensesCancelled'].dirty || ngForm.controls['licensesCancelled'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['licensesCancelled'].errors?.['required']">
+                                                                        Enter the value of Licenses cancelled during the
+                                                                        financial year.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  iii. Licenses suspended during the financial year -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="licensesSuspended"
+                                                                    class="left-heading required">
+                                                                    iii. Licenses suspended during the financial year
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('totalLicenses','newLicensesIssued','totalLicensesAtYearEnd','licensesCancelled','licensesSuspended')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="licensesSuspended"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['licensesSuspended'].invalid && ngForm.controls['licensesSuspended'].dirty || ngForm.controls['licensesSuspended'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['licensesSuspended'].errors?.['required']">
+                                                                        Enter the value Licenses suspended during the
+                                                                        financial year.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  iv. Total number of licenses on the last day of the financial year under report -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="totalLicensesAtYearEnd"
+                                                                    class="left-heading required">
+                                                                    iv.Total number of licenses on the last day of the
+                                                                    financial year under report
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('totalLicenses','newLicensesIssued','totalLicensesAtYearEnd','licensesCancelled','licensesSuspended')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="totalLicensesAtYearEnd"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['totalLicensesAtYearEnd'].invalid && ngForm.controls['totalLicensesAtYearEnd'].dirty || ngForm.controls['totalLicensesAtYearEnd'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['totalLicensesAtYearEnd'].errors?.['required']">
+                                                                        Enter the value of Total number of licenses on
+                                                                        the last day of the
+                                                                        financial year under report.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Total -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="req" class="left-heading required">
+                                                                    Total
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number" readonly
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="totalLicenses"
+                                                                    placeholder="0"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 to 8 form -->
+                    <div class="section-card">
+                        <!-- <div class="section-header">
+                       2. Details Regarding Licenses
+                    </div> -->
+                        <div class="section-body">
+                            <!-- your form fields -->
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div class="row card-inventory form-group">
+                                    <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                                        <div class="row form-group pl-2">
+                                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                                <div class="row">
+                                                    <!--  3. Number of Samples Drawn -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="samplesDrawn" class="left-heading required">
+                                                                    3.Number of Samples Drawn
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="samplesDrawn"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['samplesDrawn'].invalid && ngForm.controls['samplesDrawn'].dirty || ngForm.controls['samplesDrawn'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['samplesDrawn'].errors?.['required']">
+                                                                        Enter the value of Samples Drawn.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 4. No. of samples found sub-standard-->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="samplesSubStandard"
+                                                                    class="left-heading required">
+                                                                    4.No. of samples found sub-standard
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="samplesSubStandard"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['samplesSubStandard'].invalid && ngForm.controls['samplesSubStandard'].dirty || ngForm.controls['samplesSubStandard'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['samplesSubStandard'].errors?.['required']">
+                                                                        Enter the value of samples found sub-standard.
+                                                                    </span>
+
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 5.No. of seed dealers sold sub-standard seed -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="dealersSubStandardSeed"
+                                                                    class="left-heading required">
+                                                                    5.No. of seed dealers sold sub-standard seed
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="dealersSubStandardSeed"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['dealersSubStandardSeed'].invalid && ngForm.controls['dealersSubStandardSeed'].dirty || ngForm.controls['dealersSubStandardSeed'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['dealersSubStandardSeed'].errors?.['required']">
+                                                                        Enter the value of seed dealers sold
+                                                                        sub-standard seed.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 6.No. of cases in which warning issued -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="warningIssued"
+                                                                    class="left-heading required">
+                                                                    6.No. of cases in which warning issued
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="warningIssued"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['warningIssued'].invalid && ngForm.controls['warningIssued'].dirty || ngForm.controls['warningIssued'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['warningIssued'].errors?.['required']">
+                                                                        Enter the value of cases in which warning
+                                                                        issued.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 7.Number of stop sale orders issued -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="stopSaleOrders"
+                                                                    class="left-heading required">
+                                                                    7.Number of stop sale orders issued
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="stopSaleOrders"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['stopSaleOrders'].invalid && ngForm.controls['stopSaleOrders'].dirty || ngForm.controls['stopSaleOrders'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['stopSaleOrders'].errors?.['required']">
+                                                                        Enter the value of stop sale orders issued.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- 8.Number of stop sale orders issued -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="casesFiledInCourt"
+                                                                    class="left-heading required">
+                                                                    8.Number of cases filed in the court
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="casesFiledInCourt"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['casesFiledInCourt'].invalid && ngForm.controls['casesFiledInCourt'].dirty || ngForm.controls['casesFiledInCourt'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['casesFiledInCourt'].errors?.['required']">
+                                                                        Enter the value of cases filed in the court.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Total d-none-->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3 d-none" *ngIf="false">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="totalWarning" class="left-heading required">
+                                                                    Total
+                                                                </label>
+                                                            </div>
+                                                            <!-- totalWarning -->
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number" value="0" readonly
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="" placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['totalWarning'].invalid && ngForm.controls['totalWarning'].dirty || ngForm.controls['totalWarning'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['totalWarning'].errors?.['required']">
+                                                                        Enter the value of Total.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Number of Convictions Secured -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            3.Number of Convictions Secured
+                        </div>
+
+                        <div class="section-body">
+                            <!-- your form fields -->
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div class="row card-inventory form-group">
+                                    <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+
+
+                                        <div class="row form-group pl-2">
+                                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                                <div class="row">
+                                                    <!-- i. Fine -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="fine" class="left-heading required">
+                                                                    i. Fine
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('convictionTotal', 'fine', 'imprisonment')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="fine" placeholder="Enter value"
+                                                                    (keypress)="validateDecimal($event)">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['fine'].invalid && ngForm.controls['fine'].dirty || ngForm.controls['fine'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['fine'].errors?.['required']">
+                                                                        Enter the value of Fine.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  ii.Imprisonment -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="imprisonment" class="left-heading required">
+                                                                    ii. Imprisonment
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    (input)="sumFields('convictionTotal', 'fine', 'imprisonment')"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="imprisonment"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="validateDecimal($event)">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['imprisonment'].invalid && ngForm.controls['imprisonment'].dirty || ngForm.controls['imprisonment'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['imprisonment'].errors?.['required']">
+                                                                        Enter the value of Imprisonment.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  Total -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="convictionTotal"
+                                                                    class="left-heading required">
+                                                                    Total
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number" readonly
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="convictionTotal"
+                                                                    placeholder="0"
+                                                                    (keypress)="validateDecimal($event)"
+                                                                    (input)="formatDecimal('inspectorsTotal')"
+                                                                    inputmode="decimal">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-body">
+                            <!-- your form fields -->
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div class="row card-inventory form-group">
+                                    <div class="col-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                                        <div class="row form-group pl-2">
+                                            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                                                <div class="row">
+                                                    <!--  10. Number of cases sub-judice -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="casesSubJudice"
+                                                                    class="left-heading required">
+                                                                    10.Number of cases sub-judice
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="casesSubJudice"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['casesSubJudice'].invalid && ngForm.controls['casesSubJudice'].dirty || ngForm.controls['casesSubJudice'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['casesSubJudice'].errors?.['required']">
+                                                                        Enter the value of cases sub-judice.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--  11 Forfeiture -->
+                                                    <div class="col-sm-12 col-md-6 col-lg-6 pl-3">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-5 col-lg-5 pl-3">
+                                                                <label for="casesForfeiture"
+                                                                    class="left-heading required">
+                                                                    11.Forfeiture
+                                                                </label>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-7 col-lg-7 pl-3">
+                                                                <input type="number"
+                                                                    class=" form-control input-inventory"
+                                                                    formControlName="casesForfeiture"
+                                                                    placeholder="Enter value"
+                                                                    (keypress)="allowOnlyInteger($event)"
+                                                                    (paste)="blockNonIntegerPaste($event)"
+                                                                    pattern="[0-9]*" inputmode="numeric">
+                                                                <div class="username errorMessage"
+                                                                    *ngIf="submitted ||ngForm.controls['casesForfeiture'].invalid && ngForm.controls['casesForfeiture'].dirty || ngForm.controls['casesForfeiture'].touched">
+                                                                    <span
+                                                                        *ngIf=" ngForm.controls['casesForfeiture'].errors?.['required']">
+                                                                        Enter the value of Forfeiture.
+                                                                    </span>
+
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-sm-12 col-md-6 col-lg-12 col-xl-12 title-inventory 
+                                                                     d-flex justify-content-center align-items-center custom-fs">
+                                                                    {{ this.isChangeMessage }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!-- button section -->
+                                            <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10">
+                                                <button
+                                                    class="btn-inventory-cancel search d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                                    (click)="revertDataCancelation()"
+                                                    style="border: 2px solid #B64B1D;">Cancel</button>
+                                                <button
+                                                    class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                                    (click)="addEnfromentData()" style="border: 2px solid #B64B1D;"
+                                                    *ngIf="!is_update">Add</button>
+
+                                                <button
+                                                    class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3"
+                                                    (click)="addEnfromentData()" *ngIf="is_update">Update</button>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

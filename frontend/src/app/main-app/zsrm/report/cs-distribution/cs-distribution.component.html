@@ -1,0 +1,353 @@
+<div class="row my-4 w-100 mx-0">
+  <div class="col-12 d-flex justify-content-center verticle-content-middle">
+    <div class="main-content-form-wrapper px-0 py-2">
+      <div class="row">
+        <form [formGroup]="ngForm">
+          <div class="col-12 px-4 mt-2">
+            <div class="row">
+              <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                <span class="heading_notofied">CS Distribution (Variety-wise) </span>
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+              <div class="col-md-1 pl-4 pb-2"
+                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+              </div>
+
+
+              <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Year</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsYear" [data]="inventoryYearData"
+                    formControlName="year_of_indent" [placeholder]="'Select Year'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0 pl-md-0">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Season</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsSeason" [data]="seasonList"
+                    formControlName="season" [placeholder]="'Select Season'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+              <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0 pl-md-0">
+                <div class="col-12">
+                  <label for="Crop Group" class="left-heading required">Crop Name</label>
+                </div>
+                <div class="col-12 pr-md-0">
+                  <ng-multiselect-dropdown [settings]="dropdownSettingsCropList" [data]="cropDropdownList"
+                    formControlName="crop_name" [placeholder]="'Select Crop Name'">
+                  </ng-multiselect-dropdown>
+
+                </div>
+              </div>
+
+              <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                <button type="button"
+                  class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                  [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                  class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                  Clear
+                </button>
+
+
+                <div class="dropdown float-right export_dropdown" *ngIf="row.years?.length > 0">
+                  <button (click)="myFunction()"
+                    class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                    style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                    </i></button>
+                  <div id="myDropdown" class="dropdown-content">
+
+                    <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                <hr _ngcontent-cvx-c131="" class="separator m-0">
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="col-12 px-4 data-row" *ngIf="row.years?.length > 0" id="cs-download-excel-tables">
+          <!-- <div>
+                  CS Quality Seed Requirement & Availablity <span>09-02-2026</span> 
+                </div> -->
+          <div class="list-wrapper px-4 py-3">
+
+            <div class="row d-md-flex data-row-header extra-header">
+              <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                <div class="fs-title">
+                  CS Distribution (Variety-wise)
+                </div>
+                <div class="fs-unit">
+                  Unit: Quintal
+                </div>
+              </div>
+            </div>
+            <div class="row data-row">
+              <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                  <thead>
+                    <tr></tr>
+                    <tr class="data-row-header">
+                      <th class="year-col" rowspan="2">Year</th>
+                      <th rowspan="2">Season</th>
+                      <th rowspan="2">Crop</th>
+                      <th rowspan="2">Variety</th>
+                      <!-- <th rowspan="2">Requirement</th> -->
+
+                      <th colspan="8">Certified Seed</th>
+                      <th colspan="8">Quality Seed</th>
+
+                      <th rowspan="2">Total</th>
+                      <!-- <th rowspan="2">Surplus/Shortfall</th> -->
+                    </tr>
+
+
+
+                    <tr class="data-row-header">
+                      <th>SSC</th>
+                      <th>SAU</th>
+                      <th>DOA</th>
+                      <th>NSC</th>
+                      <th>SeedHubs</th>
+                      <th>Private</th>
+                      <th>Others</th>
+                      <th>Total</th>
+
+                      <th>SSC</th>
+                      <th>SAU</th>
+                      <th>DOA</th>
+                      <th>NSC</th>
+                      <th>SeedHubs</th>
+                      <th>Private</th>
+                      <th>Others</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+
+                    <ng-container *ngFor="let year of row.years; let aIndex = index">
+                      <ng-container *ngFor="let season of year.seasons; let bIndex = index">
+                        <ng-container *ngFor="let crop of season.crops; let cIndex = index">
+                          <ng-container *ngFor="let variety of crop.varieties; let dIndex = index">
+                            <ng-container *ngFor="let record of variety.records; let eIndex = index">
+
+                              <tr>
+
+                                <td class="year-col" *ngIf="bIndex===0 && cIndex===0 && dIndex===0 && eIndex===0"
+                                  [attr.rowspan]="year.totalRecords">
+                                  {{ year.year }}
+                                </td>
+
+                                <td *ngIf="cIndex===0 && dIndex===0 && eIndex===0"
+                                  [attr.rowspan]="(season.totalRecords)">
+                                  {{ season.season }}
+                                </td>
+                                <td *ngIf="dIndex===0 && eIndex===0" [attr.rowspan]="crop.totalRecords">
+                                  {{ crop.crop_name }}
+                                </td>
+
+                                <td *ngIf="eIndex===0" [attr.rowspan]="variety.rowspan">
+                                  {{ variety.variety_name }}
+                                </td>
+
+                                <!-- <td>{{ record?.req }}</td> -->
+                                <td>{{ record?.sscCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.sauCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.doaCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.nscCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.seedhubsCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.pvtCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.othersCs | number:'1.2-2'}}</td>
+                                <td>{{ record?.totalCs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ record?.sscQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.sauQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.doaQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.nscQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.seedhubsQs | number:'1.2-2' }}</td>
+                                <td>{{ record?.pvtQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.othersQs | number:'1.2-2'}}</td>
+                                <td>{{ record?.totalQs | number:'1.2-2'}}</td>
+
+
+
+                                <td>{{ record?.total | number:'1.2-2'}}</td>
+                                <!-- <td>{{ record?.shtorsur }}</td> -->
+
+                              </tr>
+
+
+
+                              <tr class="total-record" style="opacity:0.7" *ngIf="
+                                    
+                                    dIndex ===crop.varieties.length-1 &&
+                                    eIndex=== variety.records.length-1 
+                                  ">
+                                <td colspan="2" class="total-label-crop"><b>Crop Total</b></td>
+                                <!-- <td>{{ crop.totals?.req }}</td> -->
+                                <td>{{ crop.totals?.sscCs | number:'1.2-2'}}</td>
+                                  <td>{{ crop.totals?.sauCs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.doaCs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.nscCs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.seedhubsCs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.pvtCs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.othersCs | number:'1.2-2'}}</td>
+                                <td>{{crop.totals?.totalCs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ crop.totals?.sscQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.sauQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.doaQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.nscQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.seedhubsQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.pvtQs | number:'1.2-2'}}</td>
+                                <td>{{ crop.totals?.othersQs | number:'1.2-2'}}</td>
+                                <td>{{crop.totals?.totalQs | number:'1.2-2'}}</td>
+
+
+
+
+                                <td>{{ crop.totals?.total | number:'1.2-2'}}</td>
+                                <!-- <td>{{crop.totals?.shtorsur}}</td> -->
+                              </tr>
+
+                              <tr class="total-record" style="opacity:0.8" *ngIf="
+                                    cIndex === season?.crops.length - 1 && 
+                                    dIndex ===crop?.varieties.length-1 &&
+                                    eIndex=== variety?.records.length-1 
+                                  ">
+                                <td class="total-label-season" colspan="3"><b>Season Total</b></td>
+                                <!-- <td>{{ season?.totals.req }}</td> -->
+                                <td>{{ season?.totals.sscCs | number:'1.2-2'}}</td>
+                                 <td>{{ season?.totals.sauCs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.doaCs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.nscCs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.seedhubsCs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.pvtCs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.othersCs | number:'1.2-2'}}</td>
+                                <td>{{season.totals?.totalCs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ season?.totals.sscQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.sauQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.doaQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.nscQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.seedhubsQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.pvtQs | number:'1.2-2'}}</td>
+                                <td>{{ season?.totals.othersQs | number:'1.2-2'}}</td>
+                                <td>{{season.totals?.totalQs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ season?.totals.total | number:'1.2-2'}}</td>
+                                <!-- <td>{{season?.totals.shtorsur}}</td> -->
+                              </tr>
+
+                              <tr class="total-record" style="opacity:0.9" *ngIf="
+                                    bIndex === year.seasons.length - 1 && 
+                                    cIndex===season.crops.length-1 &&
+                                    dIndex ===crop.varieties.length-1 &&
+                                    eIndex=== variety.records.length-1 
+                                  ">
+                                <td class="total-label-year" colspan="4"><b>Year Total</b></td>
+                                <!-- <td>{{ year?.totals?.req }}</td> -->
+                                <td>{{ year?.totals?.sscCs | number:'1.2-2' }}</td>
+                                 <td>{{ year?.totals?.sauCs | number:'1.2-2' }}</td>
+                                <td>{{ year.totals?.doaCs | number:'1.2-2' }}</td>
+                                <td>{{ year.totals?.nscCs | number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.seedhubsCs | number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.pvtCs | number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.othersCs | number:'1.2-2'}}</td>
+                                <td>{{year.totals?.totalCs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ year.totals?.sscQs | number:'1.2-2'}}</td>
+                                 <td>{{ year?.totals?.sauQs | number:'1.2-2' }}</td>
+                                <td>{{ year.totals?.doaQs | number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.nscQs | number:'1.2-2' }}</td>
+                                <td>{{ year.totals?.seedhubsQs | number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.pvtQs| number:'1.2-2'}}</td>
+                                <td>{{ year.totals?.othersQs | number:'1.2-2'}}</td>
+                                <td>{{year.totals?.totalQs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ year.totals?.total | number:'1.2-2'}}</td>
+                                <!-- <td>{{year.totals?.shtorsur}}</td> -->
+                              </tr>
+
+                              <tr class="total-record" style="opacity:1" *ngIf="
+                                    aIndex===row.years.length-1 &&
+                                    bIndex === year.seasons.length - 1 && 
+                                    cIndex===season.crops.length-1 &&
+                                    dIndex ===crop.varieties.length-1 &&  
+                                    eIndex=== variety.records.length-1 
+                                  ">
+                                <td class="total-label-grand" colspan="4"><b>Grand Total</b></td>
+                                <!-- <td>{{ row.grandTotals?.req }}</td> -->
+                                <td>{{ row.grandTotals?.sscCs | number:'1.2-2'}}</td>
+                                 <td>{{ row.grandTotals?.sauCs | number:'1.2-2' }}</td>
+                                <td>{{ row.grandTotals?.doaCs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.nscCs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.seedhubsCs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.pvtCs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.othersCs | number:'1.2-2'}}</td>
+                                <td>{{row.grandTotals?.totalCs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ row.grandTotals?.sscQs | number:'1.2-2'}}</td>
+                                 <td>{{ row.grandTotals?.sauQs | number:'1.2-2' }}</td>
+                                <td>{{ row.grandTotals?.doaQs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.nscQs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.seedhubsQs | number:'1.2-2' }}</td>
+                                <td>{{ row.grandTotals?.pvtQs | number:'1.2-2'}}</td>
+                                <td>{{ row.grandTotals?.othersQs | number:'1.2-2'}}</td>
+                                <td>{{row.grandTotals?.totalQs | number:'1.2-2'}}</td>
+
+
+                                <td>{{ row.grandTotals?.total | number:'1.2-2'}}</td>
+                                <!-- <td>{{row.grandTotals?.shtorsur}}</td> -->
+                              </tr>
+
+                            </ng-container>
+                          </ng-container>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+
+                  </tbody>
+                </table>
+                <ng-template #noVarietyData>
+                  <p class="text-center">No Data Found</p>
+                </ng-template>
+              </div>
+              <ng-template #noVarietyData>
+                <div class="text-center">
+                  <p>No Data Found</p>
+                </div>
+              </ng-template>
+              <ng-template #noVarietyData>
+                <div class="text-center w-100">
+                  <p>No Data Found</p>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

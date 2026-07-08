@@ -1,0 +1,172 @@
+<div class="row my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+        <div class="main-content-form-wrapper px-0 py-2">
+            <div class="row">
+                <div class="col-12 pl-4 pb-3 px-4 mt-2 ml-2">
+                <div class="w-100">
+                    <form [formGroup]="ngForm">
+                        <div class="col-12 px-3 mt-2">
+
+                            <div class="col-md-12 col-sm-12 pl-3 pb-0">
+                                <span class="heading_notofied"> SPAs Reports</span>
+                            </div>
+
+
+                            <div class="col-12 mt-3">
+                                <div class="row ">
+                                    <div class="col-12 col-md-4 pr-0 py-2
+                                        py-md-0 mt-3 mt-md-0">
+                                       
+                                        <div class="col-12  mt-0 px-0">
+                                             <div class="col-12 px-0">
+                                                <label for="Indenter Code" class="search_txt">Indenter</label>
+                                            </div>
+                                                <div class="col-12 px-0" >
+                                                    <ng-multiselect-dropdown
+                                                        [settings]="dropdownSettingsState"
+                                                        [data]="indenterList"
+                                                        formControlName="state_code"
+                                                      
+                                                        [placeholder]="'Select Indenter'">
+                                                    </ng-multiselect-dropdown>
+                                                </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3 pl-3 buttons-phone">
+                                <button type="submit" class="form-button search d-inline-flex
+                                        justify-content-center verticle-content-middle" (click)="search()">
+                                    Search
+                                </button>
+                                <button class="clear-form-button ml-3 mt-3 mt-md-2
+                                        d-inline-flex justify-content-center
+                                        verticle-content-middle" (click)="clear()">
+                                    Clear
+                                </button>
+
+                                <div class="dropdown float-right export_dropdown"  *ngIf="spaWiseReportList.length">
+                                    <button type="button" (click)="myFunction()" class="form-button search ml-1 mt-3 mt-md-2
+                                            d-inline-flex justify-content-center
+                                            verticle-content-middle mb-2 mx-0" style="font-size: 87%;">Export To
+                                        &nbsp;<i class="fa fa-angle-down" aria-hidden="true"> </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a>
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div _ngcontent-cvx-c131="" class="col-12 px-3 mt-3">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+                <div class="col-12 px-4">
+                    <div class="list-wrapper px-4 py-3">
+                        <div class="row d-md-flex data-row-header extra-header">
+                            <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                               SPAs Report
+                            </div>
+                        </div>
+                        <div class="row data-row" id="spa-report-table">
+                            <table class="table table-bordered table-responsive table-resposible-height" >
+                                <thead>
+                                    <tr class="data-row-header">
+                                        <th scope="col" class="col-md-0 sn-report ">S/N</th>
+                                        <th scope="col" class="col-md-2">Name of SPA</th>
+                                        <th scope="col" class="col-md-1">SPA Code</th>
+                                        <th scope="col" class="col-md-1">District </th>
+                                        <th scope="col" class="col-md-1">Block Name</th>
+                                        <th scope="col" class="col-md-2">Name & Designation of Contact Person</th>
+                                        <th scope="col" class="col-md-1">Mobile</th>
+                                        <th scope="col" class="col-md-2">Email</th>
+                                        <th scope="col" class="col-md-1">Status</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody *ngIf="spaWiseReportList && spaWiseReportList.length > 0; ">
+                                    <tr *ngFor="let data of spaWiseReportList; let dataIndex=index">
+                                        <td class="col-md-1">
+                                            <span>{{dataIndex+1}}</span>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">
+                                                {{data && (data?.spaName|uppercase) || 'NA'}}
+                                            </span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer; word-break: break-word;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                data.spaCode || 'NA'
+                                                }}</span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                ( data.districtName |uppercase) || 'NA'}}</span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                (data.blockName|uppercase) || 'NA'}}</span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                (data.ownerName|uppercase) || 'NA'}}</span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                data.ownerPhoneNumber || 'NA'}}</span>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <span style="cursor: pointer;" data-toggle="tooltip"
+                                                data-placement="bottom">{{data &&
+                                                (data.Email|uppercase) || 'NA'}}</span>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                                <tbody *ngIf="!spaWiseReportList || spaWiseReportList.length < 1;">
+
+                                    <tr>
+
+                                        <td class="text-center " colspan="10">
+
+                                            <p><b>No Data Found</b></p>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-12 px-3   py-3">
+                    <app-pagination-ui></app-pagination-ui>
+                </div>
+                <div *ngIf="spaWiseReportList && spaWiseReportList.initialized &&(!spaWiseReportList.itemList || spaWiseReportList.itemList.length < 1)"
+                    class="px-2 py-3 w-100" style="height: 50px;">
+                    <div class="d-flex verticle-content-middle justify-content-center w-100">
+                        No Data Found.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

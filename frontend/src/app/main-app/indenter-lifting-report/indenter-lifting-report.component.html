@@ -1,0 +1,181 @@
+<form [formGroup]="ngForm">
+    <div class="row my-4 w-100 mx-0">
+        <div class="col-12 d-flex justify-content-center verticle-content-middle">
+            <div class="main-content-form-wrapper px-0 py-2">
+                <div class="row">
+                    <div class="col-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-12 pl-4 pb-2 pb-md-3" style="font: normal Poppins 600 20px/30px; letter-spacing: 0px; font-weight: bold; font-size: 20px; color: #1C1C1C;">
+                                Indenter Lifting Report
+                            </div>
+                            <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Year of Indent</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <select class="form-select form-control for-downicon-remove" aria-label="Default select example" formControlName="year_of_indent">
+                                        <option value="" selected disabled>Select Year of Indent</option>
+                                        <option *ngFor="let data of yearsData" [value]="data.year">
+                                            {{ data  ? data.year_name : 'NA'}}</option>
+                                    </select>
+                                        <!-- <div class=" errorMessage"
+                                                *ngIf="submitted || ngForm.controls['year_of_indent'].invalid && (ngForm.controls['year_of_indent'].dirty || ngForm.controls['year_of_indent'].touched)">
+                                                <span *ngIf=" ngForm.controls['year_of_indent'].errors?.['required']">
+                                                    Please Select Year.
+                                                </span>
+                                        </div> -->
+                                    <div class="pl-0 toggle-button" ngbDropdown id="crop_group">
+                                        <i class="fa-solid fa-angle-down downicon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                           <div class="col-md-4 pl-2 pl-md-0 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Season</label>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select form-control for-downicon-remove" aria-label="Default select example" formControlName="season">
+                                        <option value="" selected disabled>Select Season</option>
+                                        <option *ngFor="let data of seasonData" [value]="data.season_code">
+                                           {{data.season_name}}</option>
+                                    </select>
+                                        <!-- <div class=" errorMessage" *ngIf="submitted || ngForm.controls['season'].invalid && (ngForm.controls['season'].dirty || ngForm.controls['season'].touched)">
+                                            <span *ngIf=" ngForm.controls['season'].errors?.['required']">
+                                                    Please Select Season.
+                                             </span>
+                                        </div> -->
+                                    <div class="pl-0 toggle-button" ngbDropdown id="crop_group">
+                                        <i class="fa-solid fa-angle-down downicon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                 <div class="col-12">
+                                        <label for="Crop Group" class="left-heading">Crop Name</label>
+                                        </div>
+                                        <div class="col-12 pr-md-0">
+                                        <ng-multiselect-dropdown [settings]="dropdownSettingsCropList" [data]="cropData"
+                                            formControlName="crop_code" [placeholder]="'Select Crop Name'">
+                                        </ng-multiselect-dropdown>
+
+                                </div>
+                            </div>
+                            <div _ngcontent-cvx-c131="" class="col-12 pt-0 pt-md-4 pl-0 ml-2 search-cancle-button buttons-phone pt-3">
+                              <button _ngcontent-cvx-c131="" (click)="onSearch()" class="form-button   search ml-0 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-3" 
+                                    id="searchData"> Search 
+                              </button>
+                              <button _ngcontent-cvx-c131="" (click)="onClear()" class="clear-form-button d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    Clear
+                              </button>
+                                <div class="dropdown float-right export_dropdown">
+                                    <button (click)="myFunction()" class="form-button  search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-3"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                                        </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt="">Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+                            <div class="col-12 px-3" *ngIf="originalData?.length>0">
+                                <div class="row">
+                                    <div class="col-11">
+                                        <div class="search-export-container mb-2 pt-3 pl-2">
+                                            <input type="text"
+                                                class="form-control search-input"
+                                                placeholder="Search Keyword"
+                                                formControlName="global_search"
+                                                (input)="onSearchChange()">
+                                        </div>
+                                    </div>
+                                    <div class="col-1 pt-3">
+                                        <span>
+                                            Unit: Qt
+                                           
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="list-wrapper px-4 py-3">
+                                    <div>
+                                    
+                                        <div class="row data-row">
+                                            <table id="excel-table-data" class="table table-bordered ble-responsive">
+                                                <thead>
+                                                    <tr class="data-row-header">
+                                                        <th scope="col" class="col-md-2" style="width:1%;">S.No</th>
+                                                        <th scope="col" class="col-md-2">Crop Name</th>
+                                                        <th scope="col" class="col-md-2" >Variety Name</th>
+                                                        <th scope="col" class="col-md-2">Parental Line</th>
+                                                        <th scope="col" class="col-md-2">Indented Quantity</th>
+                                                        <th scope="col" class="col-md-2">Allocated Quantity</th>
+                                                        <th scope="col" class="col-md-3">Lifting Quantity</th>
+                                                        <th scope="col" class="col-md-3">Lifting Percentage</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <ng-container *ngFor="let crop of dataToDisplay; let dataIndex=index">
+                                                        <ng-container *ngFor="let variety of crop.variety_data; let varietyIndex=index" >
+                                                            <ng-container *ngFor="let varietyLine of variety.variety_line_data; let varietyLineIndex=index" >
+                                                                <tr>
+                                                                     <td *ngIf="varietyIndex === 0 && varietyLineIndex === 0"
+                                                                        [attr.rowspan]="getSnRowSpan(crop)">
+                                                                         {{ dataIndex + 1 }}
+                                                                    </td>
+                                                                     <td *ngIf="varietyIndex === 0 && varietyLineIndex === 0"
+                                                                                [attr.rowspan]="getCropRowSpan(crop)">
+                                                                            {{ crop?.crop_name }}
+                                                                    </td>
+                                                                    <td *ngIf="varietyLineIndex === 0"
+                                                                        [attr.rowspan]="getVarietyRowSpan(variety)">
+                                                                        {{ variety?.variety_name }}
+                                                                    </td>
+                                                                    <td>{{varietyLine?.variety_line_name || '-'}}</td>
+                                                                    <td class="text-align-center">{{(varietyLine.indenter_quantity | number : '1.2-2')}}</td>
+                                                                    <td class="text-align-center">{{(varietyLine.allocation_quantity | number : '1.2-2')}}</td>
+                                                                    <td class="text-align-center">{{ (varietyLine.lifting_quantity | number : '1.2-2')}}</td>
+                                                                    <td class="text-align-center">
+                                                                        {{ (varietyLine.lifting_percentage | number:'1.2-2') + '%'  }}
+                                                                    </td> 
+                                                                </tr>
+                                                            </ng-container>
+                                                        </ng-container> 
+                                                            <tr class="total-record" style="opacity:0.7">
+                                                                <td colspan="3" class="total-label-crop" >Crop Total</td>
+                                                                <td class="text-align-center">{{(crop.crop_total.indenter | number:'1.2-2') }}</td>
+                                                                <td class="text-align-center">{{(crop.crop_total.allocation | number:'1.2-2') }}</td>
+                                                                <td class="text-align-center">{{ (crop.crop_total.lifting | number:'1.2-2') }}</td>
+                                                                <td class="text-align-center">
+                                                                        {{(crop.crop_total.lifting_percentage | number:'1.2-2') + '%' }}
+                                                                </td> 
+                                                            </tr>  
+                                                    </ng-container>
+                                                    <tr class="total-record" *ngIf="dataToDisplay?.length> 0">
+                                                        <td [colSpan]="4" class="grandtotal-label">Grand Total</td>
+                                                        <td class="text-align-center">{{(grandTotals.indenter  | number : '1.2-2')}}</td>
+                                                        <td class="text-align-center">{{(grandTotals.allocation  | number : '1.2-2')}}</td>
+                                                        <td class="text-align-center">{{(grandTotals.lifting  | number : '1.2-2')}}</td>
+                                                        <td class="text-align-center">
+                                                                {{ (grandTotals.lifting_percentage  | number:'1.2-2') + '%' }}
+                                                        </td> 
+                                                    </tr>
+                                                </tbody>
+                                                <tr *ngIf="dataToDisplay?.length == 0">
+                                                    <td style = "text-align: center" colspan="8">No Data Found.</td>
+                                                </tr>
+                                            </table>
+                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,274 @@
+<div class="row my-4 w-90 mx-0" *ngIf="!showReport">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+        <div class="main-content-form-wrapper px-0 py-2">
+            <!-- <div class="row"> -->
+                <form [formGroup]="ngForm">
+                    <div class="col-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                                <span class="heading_notofied">Conversion of Foundation Seed into Certified Seed</span>
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+
+
+                            <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Year</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <select class="form-select form-control" aria-label="Default select example"
+                                        formControlName="year_of_indent" (change)="getSeason()">
+                                        <option value="" selected disabled>Select Year</option>
+                                        <option *ngFor="let item of inventoryYearData" [value]="item.value">
+                                            {{ item.year }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 pl-2 pt-0 pr-2 py-2 py-md-0 pr-md-0 pl-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Season</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <select class="form-select form-control" aria-label="Default select example"
+                                        formControlName="season">
+                                        <option value="" selected disabled>Select Season</option>
+                                        <option *ngFor="let data of seasonList" [value]="data.value">
+                                            {{data.season}}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                                <button
+                                    class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                                    [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                                <button (click)="clear()"  [disabled]="!ngForm.valid"
+                                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    Clear
+                                </button>
+
+
+                                <div class="dropdown float-right export_dropdown">
+                                    <button (click)="myFunction()"
+                                        class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down"
+                                            aria-hidden="true"> </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- rows.length -->
+                <div class="container-fluid mt-3" *ngIf="isSearched">
+                    <div class="card shadow-sm">
+                        <div class="list-wrapper px-4 py-3">
+                            <div class="row d-md-flex ">
+                                <div class="col-11 col-md-11 py-2 d-flex justify-content-center extra-header">
+                                    Conversion of
+                                    Foundation Seed into Certified Seed
+                                </div>
+                                <div class="col-1 col-md-1 py-2 d-flex justify-content-center extra-header">
+                                    Unit: Quintal
+                                </div>
+                                   <div class="col-11 col-md-12 py-2 d-flex justify-content-center extra-header1">
+
+                                    <div class="col-md-4 py-2">
+                                        Year:
+                                        {{ngForm.controls['year_of_indent'].value || ''}}
+                                    </div>
+
+                                    <div class="col-md-4 py-2">
+                                        Season :
+                                        {{ngForm.controls['season'].value || ''}}
+                                    </div>
+
+                                    <div class="col-md-4 py-2 text-end">
+                                        As on Date :
+                                        {{ today | date:'dd/MM/yyyy' }}
+                                    </div>
+
+                                </div>
+
+                                <div class="card-body p-0">
+                                    <div class="table-wrapper">
+                                        <!-- table-hover -->
+                                        <table class="table table-bordered custom-table  mb-0"
+                                            id="fs-download-excel-tables">
+                                            <!--  TABLE HEADER -->
+                                            <thead class="data-row-header text-center">
+                                                <tr></tr>
+                                              
+                                                <tr>
+                                                    <th>S.No.</th>
+                                                    <th>Crop</th>
+                                                    <!-- <th>SPA Code</th> -->
+                                                    <th>SPA Name</th>
+                                                    <th>Sector</th>
+                                                    <th class="text-end">FS Used</th>
+                                                    <th class="text-end">CS Produced from FS</th>
+                                                     <th class="text-end">SMR Achived</th>
+                                                    <th class="text-end">CS to CS Production</th>
+                                                    <th class="text-end">Total CS Produced</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <!--  Loop Crops -->
+                                                <ng-container *ngFor="let crop of rows; let index = index">
+
+                                                    <!--  Loop SPA -->
+                                                    <ng-container *ngFor="let spa of crop?.spa_data; let i = index">
+
+                                                        <tr>
+                                                            <td *ngIf="i === 0"
+                                                                [attr.rowspan]="(crop?.spa_data?.length || 0) + 1"
+                                                                class="fw-bold bg-light text-start">
+                                                                {{ index+1 }}
+                                                            </td>
+                                                            <!-- Crop Name Rowspan -->
+                                                            <td *ngIf="i === 0"
+                                                                [attr.rowspan]="crop?.spa_data?.length || 1"
+                                                                class="crop-link w-bold text-start">
+                                                                <a (click)="openReport(crop?.crop_code,crop?.crop_name)"
+                                                                    class="text-decoration-none text-primary fw-bold">
+                                                                    {{crop?.crop_name }}
+                                                                </a>
+                                                            </td>
+
+                                                            <!-- <td class="text-center">{{ spa?.spa_code }}</td> -->
+                                                            <td class="text-start">{{ spa?.spa_name }}</td>
+                                                            <td class="text-center">{{ spa?.spa_sector }}</td>
+                                                            <td class="text-center">{{ spa?.FS_used | number:'1.2-2' }}</td>
+                                                            <td class="text-center">{{ spa?.CS_prod_from_FS |number:'1.2-2' }}</td>
+                                                            <td class="text-center">{{((spa.FS_used)? ((spa?.CS_prod_from_FS || 0) / (spa?.FS_used ||0)):spa.FS_used )| number:'1.2-2'}}
+                                                            </td>
+                                                            <td class="text-center">{{ spa?.CS_to_CS_prod | number:'1.2-2'
+                                                                }}</td>
+                                                            <!-- Total Cs Produce COLUMN -->
+                                                            <td class="text-center">
+                                                                {{
+                                                                ( (spa?.CS_prod_from_FS || 0) + (spa?.CS_to_CS_prod ||
+                                                                0) )
+                                                                | number:'1.2-2'
+                                                                }}
+                                                            </td>
+                                                        </tr>
+
+                                                    </ng-container>
+
+                                                    <!--  Crop Total Row -->
+                                                    <tr *ngIf="crop?.spa_data?.length" class="fw-bold ">
+                                                        <!-- <td></td> -->
+                                                        <td colspan="3" class="crop-wise-total text-start">
+                                                            Total ({{ crop?.crop_name }})
+                                                        </td>
+                                                        <td class="crop-wise-total text-center">
+                                                            {{ getTotal(crop?.spa_data, 'FS_used') | number:'1.2-2' }}
+                                                        </td>
+                                                        <td class="crop-wise-total text-center">
+                                                            {{ getTotal(crop?.spa_data, 'CS_prod_from_FS') |
+                                                            number:'1.2-2' }}
+                                                        </td>
+
+                                                        <td class="crop-wise-total text-center">
+                                                            {{((getTotal(crop?.spa_data, 'FS_used'))?(getTotal(crop?.spa_data, 'CS_prod_from_FS') /getTotal(crop?.spa_data, 'FS_used')):getTotal(crop?.spa_data, 'FS_used')) | number:'1.2-2'}}
+                                                        </td>
+
+                                                        <td class="crop-wise-total text-center">
+                                                            {{ getTotal(crop?.spa_data, 'CS_to_CS_prod') |
+                                                            number:'1.2-2' }}
+                                                        </td>
+                                                        
+                                                        <td class="crop-wise-total text-center">
+                                                            {{
+                                                            (
+                                                            getTotal(crop?.spa_data, 'CS_prod_from_FS') +
+                                                            getTotal(crop?.spa_data, 'CS_to_CS_prod')
+                                                            )
+                                                            | number:'1.2-2'
+                                                            }}
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                                <!--  No Data Row -->
+                                                <tr *ngIf="isSearched && rows.length < 1">
+                                                    <td colspan="7" class="text-center text-muted py-4">
+                                                        No data available
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot *ngIf="rows.length > 0">
+                                                <tr class="grand-total-row">
+                                                    <td colspan="4" class="text-end">
+                                                        GRAND TOTAL (All Crops)
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        {{ getGrandTotal('FS_used') | number:'1.2-2' }}
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        {{ getGrandTotal('CS_prod_from_FS') | number:'1.2-2' }}
+                                                    </td>
+
+                                                    <td class="crop-wise-total text-center">
+                                                        {{((getGrandTotal('FS_used'))?(getGrandTotal('CS_prod_from_FS') /getGrandTotal('FS_used')):getGrandTotal('FS_used')) | number:'1.2-2'}}
+                                                    </td>
+
+                                                    <td class="text-center">
+                                                        {{ getGrandTotal('CS_to_CS_prod') | number:'1.2-2' }}
+                                                    </td>
+                                                    <td class="text-center">
+                                                        {{
+                                                        (
+                                                        getGrandTotal('CS_prod_from_FS') +
+                                                        getGrandTotal('CS_to_CS_prod')
+                                                        )
+                                                        | number:'1.2-2'
+                                                        }}
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                     <!--  No Data Row -->
+                <!-- <div *ngIf="isSearched && (rows.length < 1)"
+                    class="px-2 py-3 w-100" style="height: 50px;">
+                    <div class="d-flex verticle-content-middle justify-content-center w-100">
+                        No Data Found.
+                    </div>
+                </div> -->
+            </div>
+        <!-- </div> -->
+    </div>
+</div>
+<!-- Child View -->
+<div *ngIf="showReport">
+    <app-conversion-of-foundation-seed-certified-crop-wise [pageTitle]="pageTitle" [reportTitle]="reportTitle"
+        [unit]="unit" [year]="ngForm.value.year_of_indent" [season]="ngForm.value.season" [cropData]="selectedCrop"
+        [columns]="columns" (back)="onBack()">
+    </app-conversion-of-foundation-seed-certified-crop-wise>
+</div>

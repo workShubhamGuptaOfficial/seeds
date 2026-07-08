@@ -1,0 +1,476 @@
+<form [formGroup]="ngForm">
+
+  <div class="main-inventory row my-4 w-90 py-1">
+
+    <div class="row">
+
+      <div class="col-12  pl-3 pt-1  ml-3"
+        style="font: normal Poppins 600 20px/30px; letter-spacing: 0px; font-weight: bold; font-size: 20px; color: #1C1C1C;">
+        Unindented Varieties Report
+      </div>
+
+      <!-- MAIN FILTERS -->
+
+      <div class="col-12 btn-align">
+
+        <div class="row card-inventory form-group py-3">
+
+          <!-- ROW 1 -->
+
+          <!-- Year -->
+
+          <div class="col-md-4 col-sm-6 col-12 mb-3">
+
+            <label class="left-heading required">
+              Year of Indent
+            </label>
+
+            <select class="form-control input-inventory" [class.is-invalid]="shouldShowError('year_of_indent')"
+              formControlName="year_of_indent">
+
+              <option value="">
+                Select Year
+              </option>
+
+              <option *ngFor="let item of yearData" [value]="item.filter_key">
+
+                {{ item.filter_value }}
+              </option>
+            </select>
+
+            <div *ngIf="shouldShowError('year_of_indent')" class="invalid-feedback d-block">
+
+              {{ validationErrors.year_of_indent }}
+            </div>
+          </div>
+
+          <!-- Season -->
+
+          <div class="col-md-4 col-sm-6 col-12 mb-3">
+
+            <label class="left-heading required">
+              Season
+            </label>
+
+            <select class="form-control input-inventory" [class.is-invalid]="shouldShowError('season')"
+              formControlName="season">
+
+              <option value="">
+                Select Season
+              </option>
+
+              <option *ngFor="let item of seasonData" [value]="item.filter_value">
+
+                {{ item.filter_key }}
+              </option>
+            </select>
+
+            <div *ngIf="shouldShowError('season')" class="invalid-feedback d-block">
+
+              {{ validationErrors.season }}
+            </div>
+          </div>
+
+          <!-- Crop Type -->
+
+          <div class="col-md-4 col-sm-6 col-12 mb-3">
+
+            <label class="left-heading ">
+              Crop Type
+            </label>
+            <!-- [class.is-invalid]="shouldShowError('crop_type')" -->
+            <select class="form-control input-inventory" formControlName="crop_type">
+
+              <option value="">
+                Select Crop Type
+              </option>
+
+              <option *ngFor="let item of cropTypeData" [value]="item.filter_value">
+
+                {{ item.filter_key }}
+              </option>
+            </select>
+
+            <!-- <div
+              *ngIf="shouldShowError('crop_type')"
+              class="invalid-feedback d-block">
+
+              {{ validationErrors.crop_type }}
+            </div> -->
+          </div>
+
+          <!-- ROW 2 -->
+
+          <!-- Crop Group -->
+
+          <div class="col-md-4 col-sm-6 col-12 mb-2">
+
+            <label class="left-heading ">
+              Crop Group
+            </label>
+            <!-- [class.is-invalid]="shouldShowError('crop_group')" -->
+            <select class="form-control input-inventory" formControlName="crop_group" [disabled]="isCropGroupDisabled"
+              [ngClass]="{
+                  'disabled-dropdown':
+                  isCropGroupDisabled
+                }">
+
+              <option value="">
+                Select Crop Group
+              </option>
+
+              <option *ngFor="let item of cropGroupData" [value]="item.filter_key">
+
+                {{ item.filter_value }}
+              </option>
+            </select>
+
+            <!-- <div
+              *ngIf="shouldShowError('crop_group')"
+              class="invalid-feedback d-block">
+
+              {{ validationErrors.crop_group }}
+            </div> -->
+
+          </div>
+
+          <!-- Search Button -->
+
+          <!-- <div
+            class="col-md-2 col-sm-6 col-12 mb-2 d-flex align-items-end">
+
+            <button
+              type="button"
+              class="btn btn-inventory search2"
+              (click)="searchData()">
+
+              Search
+            </button>
+          </div> -->
+
+          <!-- Clear Button -->
+
+          <!-- <div
+            class="col-md-2 col-sm-6 col-12 mb-2 d-flex align-items-end">
+
+            <button
+              type="button"
+              class="btn btn-inventory search2"
+              (click)="clearForm()">
+
+              Clear
+            </button>
+          </div> -->
+          <div class="col-12 pt-0 pt-md-4 pl-0  search-cancle-button buttons-phone pt-3">
+            <button (click)="searchData()"
+              class="form-button search ml-0 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-3">
+              Search </button>
+            <button (click)="clearForm()"
+              class="clear-form-button d-inline-flex justify-content-center verticle-content-middle mb-3"> Clear
+            </button>
+            <!-- <div   class="dropdown float-right export_dropdown">
+              <button _ngcontent-lle-c393="" class="form-button search ml-1 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-3" style="font-size: 87%;">Export To &nbsp;<i _ngcontent-lle-c393="" aria-hidden="true" class="fa fa-angle-down"></i></button>
+              <div _ngcontent-lle-c393="" id="myDropdown" class="dropdown-content">
+                <a _ngcontent-lle-c393=""><img _ngcontent-lle-c393="" src="assets\icons\excel.jpg" alt="" width="20px">Excel</a>
+              </div>
+            </div> -->
+          </div>
+          <div class="col-12 px-3">
+            <hr class="separator m-0">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDARY FILTERS -->
+
+      <div class="col-12 mt-3" *ngIf="isSearchClicked">
+
+        <div class="row card-inventory py-3 px-2">
+
+          <!-- TOP TITLE BAR -->
+
+          <div class="col-12 mb-3">
+
+            <div class="filter-header">
+
+              <div class="filter-title">
+                Unindented Varieties
+              </div>
+
+              <div class="filter-total">
+                (Total Unindented Varieties:
+                {{ tableData.length }})
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- ROW 1 -->
+
+          <!-- Search Keyword -->
+
+          <div class="col-md-3 col-sm-6 col-12 mb-3">
+
+            <!--            <label class="left-heading">-->
+            <!--              Search Keyword-->
+            <!--            </label>-->
+
+            <input type="text" class="form-control input-inventory" formControlName="search_keyword"
+              placeholder="Search Keyword">
+          </div>
+
+          <!-- Export to Excel -->
+
+          <div class="col-md-7 d-none d-md-block">
+          </div>
+
+          <div class="col-md-2 col-sm-6 col-12 mb-3 d-flex align-items-end">
+
+            <button type="button" class="btn btn-inventory search2 w-100" (click)="exportExcel()"
+              [disabled]="!tableData || tableData.length === 0"
+              [ngClass]="{ 'disabled-export-btn': !tableData || tableData.length === 0 }">
+              Export To Excel
+            </button>
+          </div>
+
+          <!-- ROW 2 -->
+
+          <!-- From Year -->
+
+          <div class="col-md-3 col-sm-6 col-12 mb-2">
+
+            <label class="left-heading">
+              From Notification Year
+            </label>
+
+            <select class="form-control input-inventory" formControlName="from_notification_year">
+
+              <option value="">
+                ALL
+              </option>
+
+              <option *ngFor="let item of notificationYearOptions" [value]="item">
+
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <!-- To Year -->
+
+          <div class="col-md-3 col-sm-6 col-12 mb-2">
+
+            <label class="left-heading">
+              To Notification Year
+            </label>
+
+            <select class="form-control input-inventory" formControlName="to_notification_year">
+
+              <option value="">
+                ALL
+              </option>
+
+              <option *ngFor="let item of notificationYearOptions" [value]="item">
+
+                {{ item }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Crop Name -->
+
+          <!-- <div class="col-md-3 col-sm-6 col-12 mb-2">
+
+            <label class="left-heading">
+              Crop Name
+            </label>
+
+            <select
+              class="form-control input-inventory"
+              formControlName="crop_name">
+
+              <option value="">
+                Select Crop
+              </option>
+
+              <option
+                *ngFor="let item of cropNameOptions"
+                [value]="item">
+
+                {{ item }}
+              </option>
+            </select>
+          </div> -->
+          <div class="col-12 col-md-3 col-lg-3 col-sm-6 col-xl-3 mb-2">
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12 col-xl-12">
+                <label for="year" class="left-heading ">Crop Name</label>
+              </div>
+              <div class="col-md-12 px-2">
+                <div ngbDropdown class="d-inline-block w-100">
+                  <button class="btn takeplacholder w-100 crop toggle-button input-inventory form-control"
+                    id="crop_group" ngbDropdownToggle style="text-align: left;">
+                    {{ selectCrop && (selectCrop.length > 30) ? (selectCrop.substring(0, 30) + '...') : selectCrop ?
+                    selectCrop : 'Select Crop ' }}
+                  </button>
+                  <div class="dropdown-menu w-100" ngbDropdownMenu="crop_group" aria-labelledby="sortMenu">
+                    <input type="text" class="form-control px-4" formControlName="crop_text" (click)="cropdatatext()">
+                    <!--  ALL OPTION -->
+                    <button class="dropdown-item" (click)="cropNameValue('ALL')"> All </button>
+                    <button class="dropdown-item" *ngFor="let data of cropName" (click)="cropNameValue(data)"
+                      #dropdownItem [attr.data-parent-name]="'crop_group'">
+                      <!-- {{ data && data.crop_name ? data.crop_name : '' }} -->
+                      {{ data }}
+                    </button>
+                  </div>
+                </div>
+                <div class="pl-0 toggle-button" ngbDropdown>
+                  <i class="fa-solid fa-angle-down downicon" (click)="cgClick()"></i>
+                </div>
+                <div class="pl-0 toggle-button" ngbDropdown>
+                  <img src="assets/images/16.svg" alt="" srcset="">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TABLE SECTION -->
+
+      <div class="col-12 mt-4" *ngIf="isSearchClicked">
+
+        <!-- TOTAL COUNT -->
+
+        <!-- <div
+          class="d-flex justify-content-between align-items-center mb-2">
+
+          <h5>
+            Total Unindented Varieties :
+            {{ tableData.length }}
+          </h5>
+        </div> -->
+
+        <!-- TABLE -->
+
+        <div class="list-wrapper">
+
+          <!-- TABLE HEADER -->
+
+          <div class="row d-none d-md-flex data-row-header">
+
+            <div class="col-md-1 py-2 d-flex verticle-content-middle">
+
+              S. No.
+            </div>
+
+            <div class="col-md-3 py-2 d-flex verticle-content-middle">
+
+              Crop Group
+            </div>
+
+            <div class="col-md-2 py-2 d-flex verticle-content-middle">
+
+              Crop Name
+            </div>
+
+            <div class="col-md-4 py-2 d-flex verticle-content-middle">
+
+              Variety Name
+            </div>
+
+            <div class="col-md-2 py-2 d-flex verticle-content-middle">
+
+              Notification Year
+            </div>
+          </div>
+
+          <!-- TABLE DATA -->
+
+          <table class="table table-bordered merged-table mb-0">
+
+            <tbody>
+
+              <tr *ngFor="  let item of tableData;  let i = index  ">
+
+                <!-- S.NO -->
+
+                <td class="col-md-1"  
+                  *ngIf="shouldShowMergedCell(i,'crop_group')" [attr.rowspan]="
+                  getMergedRowSpan(  i, 'crop_group' ) ">  
+                   {{ item.crop_sno }}
+                </td>
+
+                <!-- CROP GROUP -->
+
+                <!-- <td class="col-md-3" *ngIf=" shouldShowMergedCell( i, 'crop_group' ) " 
+                [attr.rowspan]=" getMergedRowSpan( i,  'crop_group' ) "> 
+                  {{ item.crop_group || 'NA' }}
+                </td> -->
+
+                <!-- CROP NAME -->
+
+                <!-- <td class="col-md-2" *ngIf=" shouldShowMergedCell( i, 'crop_name', ['crop_group'] )" 
+                  [attr.rowspan]=" getMergedRowSpan( i, 'crop_name', ['crop_group'] ) "> 
+                  {{ item.crop_name || 'NA' }}
+                </td> -->
+                <!-- CROP GROUP -->
+<td *ngIf="item.show_crop_group"
+    [attr.rowspan]="item.rowspan_crop_group">
+  {{ item.crop_group || 'NA' }}
+</td>
+
+<!-- CROP NAME -->
+<td *ngIf="item.show_crop_name"
+    [attr.rowspan]="item.rowspan_crop_name">
+  {{ item.crop_name || 'NA' }}
+</td>
+                <!-- VARIETY NAME -->
+
+                <td class="col-md-4" *ngIf=" shouldShowMergedCell( i, 'variety_name', [ 'crop_group', 'crop_name'])" 
+                  [attr.rowspan]="getMergedRowSpan( i, 'variety_name', [ 'crop_group', 'crop_name' ] ) "> 
+                  {{ item.variety_name || 'NA' }}
+                </td>
+
+                <!-- NOTIFICATION YEAR -->
+
+                <td class="col-md-2" *ngIf=" shouldShowMergedCell( i, 'notification_year', [ 'crop_group', 'crop_name', 'variety_name' ] ) " 
+                  [attr.rowspan]="
+                  getMergedRowSpan( i, 'notification_year', [ 'crop_group', 'crop_name', 'variety_name' ] ) ">
+                  {{ item.notification_year || 'NA' }}
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <!-- NO DATA FOUND -->
+
+          <div *ngIf="tableData.length === 0" class="text-center py-3">
+            No Data Found.
+          </div>
+
+        </div>
+
+        <!-- PAGINATION -->
+
+        <!-- <div
+          class="col-12 px-4 px-md-3 py-1 pb-4 pl-4"
+          *ngIf="tableData.length > 0">
+
+          <app-pagination-ui>
+          </app-pagination-ui>
+
+        </div> -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</form>

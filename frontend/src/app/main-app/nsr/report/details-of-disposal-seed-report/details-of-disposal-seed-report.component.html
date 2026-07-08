@@ -1,0 +1,492 @@
+  <div class="row  my-4 w-100 mx-0">
+    <div class="col-12 d-flex justify-content-center verticle-content-middle">
+      <div class="main-content-form-wrapper px-0 py-2">
+        <div class="row">
+          <form [formGroup]="ngForm">
+            <div class="col-12 px-4">
+                <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                  <span class="heading_notofied">NSR Details of Disposal of Seed Report </span>
+                </div>
+                <div class="col-md-1 pl-4 pb-2"
+                  style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                </div>
+                <div class="col-md-1 pl-4 pb-2"
+                  style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                </div>
+              <div class="row gap_mark_fixed">
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Year</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsYear" [data]="inventoryYearData"
+                        formControlName="year_of_indent" [placeholder]="'Select Year'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6" *ngIf="loginUserType == 'SD'">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Implementing Agency</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsImplementingList" [data]="implementingAgencyList"
+                        formControlName="implementing_agency" [placeholder]="'Select Implementing Agency'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Seed Class</label>
+                    </div>
+                    <div class="col-12 pr-md-0">
+                        <ng-multiselect-dropdown [settings]="dropdownSettingsSeedClass" [data]="seedClassList"
+                            formControlName="seed_class" [placeholder]="'Select Seed Class'">
+                        </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Season</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsSeason" [data]="seasonList"
+                        formControlName="season" [placeholder]="'Select Season'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+
+
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Crop Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsCropList" [data]="cropDropdownList"
+                        formControlName="crop_code" [placeholder]="'Select Crop Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">Variety Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsVarietyList" [data]="varietyList"
+                        formControlName="variety_code" [placeholder]="'Select Variety Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">District Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsDistrictList" [data]="districtList"
+                        formControlName="district_code" [placeholder]="'Select District Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="col-12">
+                      <label for="Crop Group" class="left-heading required">City Name</label>
+                    </div>
+                    <div class="col-12  pr-md-0">
+                      <ng-multiselect-dropdown [settings]="dropdownSettingsCityList" [data]="cityList"
+                        formControlName="city_code" [placeholder]="'Select City Name'">
+                      </ng-multiselect-dropdown>
+
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-12 mt-3 mt-md-6 buttons-phone">
+                  <button type="button"
+                    class="form-button search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3 mx-2"
+                    [disabled]="!ngForm.valid" (click)="onSearch()"> Search </button>
+                  <button type="button" (click)="clear()" [disabled]="isClearDisabled"
+                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                    Clear
+                  </button>
+
+
+                  <div class="dropdown float-right export_dropdown" *ngIf="row.years?.length > 0">
+                    <button (click)="myFunction()"
+                      class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                      style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down" aria-hidden="true">
+                      </i></button>
+                    <div id="myDropdown" class="dropdown-content">
+                      <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt="" width="20px" height="20px"> PDF</a>
+                      <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt="" width="20px" alt=""> Excel</a>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                  <hr _ngcontent-cvx-c131="" class="separator m-0">
+                </div>
+              </div>
+            </div>  
+          </form>
+          <div class="col-12 px-4 data-row"  id="nsr-download-disposal-table" *ngIf="row?.years?.length">
+            <div class="list-wrapper px-4 py-3">
+
+              <div class="row d-md-flex data-row-header extra-header">
+                <div class="col-12 col-md-12 py-3 d-flex justify-content-center">
+                  <div class="fs-title">
+                    NSR Details of Disposal of Seed Report
+                  </div>
+                  <!-- <div class="fs-unit">
+                    Unit: Quintal
+                  </div> -->
+                </div>
+              </div>
+              <div class="row data-row">
+                <div class="table-responsive table-resposible-height">
+                  <table class="table table-bordered text-center">
+                    <thead>
+                        <tr class="data-row-header">
+                          <th class="year-col">Financial Year</th>
+                          <th *ngIf="loginUserType == 'SD'">
+                            User
+                          </th>
+                          <th>Seed Class</th>
+                          <th>Season</th>
+                          <th>Crop Name</th>
+                          <th>Variety Name</th>
+                          <th>District Name</th>
+                          <th>City Name</th>
+                          <th>Indenting Agency</th>
+                          <th>Qty. of seed indented</th>
+                          <th>Qty. approved by DAC for supply</th>
+                          <th>Disposal of Mode Sold(in Qtl)</th>
+                          <th>Disposal of Mode Condemned(in Qtl)</th>
+                          <th>Actual Qty. of seed supplied</th>
+                          <th>Balance Qty. of Seed</th>
+                          <th>Reasons for shortfall in supply if any</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <ng-container *ngIf="loginUserType == 'SD'">
+                          <ng-container *ngFor="let year of row.years; let aIndex = index">
+                            <ng-container *ngFor="let user of year.users; let uIndex = index">
+                              <ng-container *ngFor="let seed of user.seed_classes; let bIndex = index">
+                                <ng-container *ngFor="let season of seed.seasons; let cIndex = index">
+                                  <ng-container *ngFor="let crop of season.crops; let dIndex = index">
+                                    <ng-container *ngFor="let variety of crop.varieties; let eIndex = index">
+                                      <ng-container *ngFor="let district of variety.districts; let fIndex = index">
+                                        <ng-container *ngFor="let city of district.cities; let gIndex = index">
+                                          <ng-container *ngFor="let record of city.records; let hIndex = index">
+                                            <tr>
+                                              <td *ngIf="
+                                                    uIndex===0 &&
+                                                    bIndex===0 &&
+                                                    cIndex===0 &&
+                                                    dIndex===0 &&
+                                                    eIndex===0 &&
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="year.totalRecords">
+                                                {{ year.year_name }}
+                                              </td>
+                                              <td *ngIf="
+                                                    bIndex===0 &&
+                                                    cIndex===0 &&
+                                                    dIndex===0 &&
+                                                    eIndex===0 &&
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="user.totalRecords">
+                                                {{ user.user_name }}
+                                              </td>
+                                              <td *ngIf="
+                                                    cIndex===0 &&
+                                                    dIndex===0 &&
+                                                    eIndex===0 &&
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="seed.totalRecords">
+                                                {{ seed.seed_class }}
+                                              </td>
+                                              <td *ngIf="
+                                                    dIndex===0 &&
+                                                    eIndex===0 &&
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="season.totalRecords">
+                                                {{ season.season_name }}
+                                              </td>
+                                              <td *ngIf="
+                                                    eIndex===0 &&
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="crop.totalRecords">
+                                                {{ crop.crop_name }}
+                                              </td>
+                                              <td *ngIf="
+                                                    fIndex===0 &&
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="variety.totalRecords">
+                                                {{ variety.variety_name }}
+                                              </td>
+                                              <td *ngIf="
+                                                    gIndex===0 &&
+                                                    hIndex===0
+                                                  "
+                                                  [attr.rowspan]="district.totalRecords">
+                                                {{ district.district_name }}
+                                              </td>
+                                              <td *ngIf="hIndex===0"
+                                                  [attr.rowspan]="city.totalRecords">
+                                                {{ city.city_name }}
+                                              </td>
+                                              <td>
+                                                {{ record.indenting_agency_name }}
+                                              </td>
+                                              <td>
+                                                {{ record.qty_seed_indented | number:'1.2-2' }}
+                                              </td>
+                                              <td>
+                                                {{ record.qty_aprroved_dac_supply | number:'1.2-2' }}
+                                              </td>
+                                              <td>
+                                                {{ record.disposal_mode_sold | number:'1.2-2' }}
+                                              </td>
+                                              <td>
+                                                {{ record.disposal_mode_condemned | number:'1.2-2' }}
+                                              </td>
+                                              <td>
+                                                {{ (record.actual_qty_seed_supplied=='Y' ? 'Yes' : 'Pending') }}
+                                              </td>
+                                              <td>
+                                                {{ record?.balance_qty_seed | number:'1.2-2' }}
+                                              </td>
+                                              <td>
+                                                {{ record.reason || '-' }}
+                                              </td>
+                                            </tr>
+                                          </ng-container>
+                                        </ng-container>
+                                      </ng-container>
+                                    </ng-container>
+                                  </ng-container>
+                                </ng-container>
+                              </ng-container>
+                            </ng-container>
+                          </ng-container>
+                         
+                        </ng-container>
+                        <ng-container *ngIf="loginUserType != 'SD'">
+                          <ng-container *ngFor="let year of row.years; let aIndex = index">
+                            <ng-container *ngFor="let seed of year.seed_classes; let bIndex = index">
+                              <ng-container *ngFor="let season of seed.seasons; let cIndex = index">
+                                <ng-container *ngFor="let crop of season.crops; let dIndex = index">
+                                  <ng-container *ngFor="let variety of crop.varieties; let eIndex = index">
+                                    <ng-container *ngFor="let district of variety.districts; let fIndex = index">
+                                      <ng-container *ngFor="let city of district.cities; let gIndex = index">
+                                        <ng-container *ngFor="let record of city.records; let hIndex = index">
+                                          <tr>
+                                            <td *ngIf="
+                                                  bIndex===0 &&
+                                                  cIndex===0 &&
+                                                  dIndex===0 &&
+                                                  eIndex===0 &&
+                                                  fIndex===0 &&
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="year.totalRecords">
+                                              {{ year.year_name }}
+                                            </td>
+                                            <td *ngIf="
+                                                  cIndex===0 &&
+                                                  dIndex===0 &&
+                                                  eIndex===0 &&
+                                                  fIndex===0 &&
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="seed.totalRecords">
+                                              {{ seed.seed_class }}
+                                            </td>
+                                            <td *ngIf="
+                                                  dIndex===0 &&
+                                                  eIndex===0 &&
+                                                  fIndex===0 &&
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="season.totalRecords">
+                                              {{ season.season_name }}
+                                            </td>
+                                            <td *ngIf="
+                                                  eIndex===0 &&
+                                                  fIndex===0 &&
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="crop.totalRecords">
+                                              {{ crop.crop_name }}
+                                            </td>
+                                            <td *ngIf="
+                                                  fIndex===0 &&
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="variety.totalRecords">
+                                              {{ variety.variety_name }}
+                                            </td>
+                                            <td *ngIf="
+                                                  gIndex===0 &&
+                                                  hIndex===0
+                                                "
+                                                [attr.rowspan]="district.totalRecords">
+
+                                              {{ district.district_name }}
+
+                                            </td>
+                                            <td *ngIf="hIndex===0"
+                                                [attr.rowspan]="city.totalRecords">
+
+                                              {{ city.city_name }}
+
+                                            </td>
+
+                                            <td>
+                                              {{ record.indenting_agency_name }}
+                                            </td>
+
+                                            <td>
+                                              {{ record.qty_seed_indented | number:'1.2-2' }}
+                                            </td>
+
+                                            <td>
+                                              {{ record.qty_aprroved_dac_supply | number:'1.2-2' }}
+                                            </td>
+
+                                            <td>
+                                              {{ record.disposal_mode_sold | number:'1.2-2' }}
+                                            </td>
+
+                                            <td>
+                                              {{ record.disposal_mode_condemned | number:'1.2-2' }}
+                                            </td>
+
+                                            <td>
+                                              {{ (record.actual_qty_seed_supplied=='Y' ? 'Yes' : 'Pending') }}
+                                            </td>
+
+                                            <td>
+                                              {{ record?.balance_qty_seed | number:'1.2-2' }}
+                                            </td>
+
+                                            <td>
+                                              {{ record.reason || '-' }}
+                                            </td>
+                                          </tr>
+                                        </ng-container>
+                                      </ng-container>
+                                    </ng-container>
+                                  </ng-container>
+                                </ng-container>
+                              </ng-container>
+                            </ng-container>
+
+                          </ng-container>
+                          
+                        </ng-container>
+                      </tbody>
+                      <tfoot *ngIf="loginUserType == 'SD'">
+                         <tr class="total-record">
+                            <td colspan="9" style="text-align:left;">
+                              <b>Grand Total</b>
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.qty_seed_indented | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.qty_aprroved_dac_supply | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.disposal_mode_sold | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.disposal_mode_condemned | number:'1.2-2' }}
+                            </td>
+                            <td>-</td>
+                            <td>
+                              {{ row.grandTotals?.balance_qty_seed | number:'1.2-2' }}
+                            </td>
+                            <td>-</td>
+                          </tr>
+                      </tfoot>
+                      <tfoot *ngIf="loginUserType != 'SD'">
+                        <tr class="total-record">
+                            <td colspan="8" style="text-align:left;">
+                              <b>Grand Total</b>
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.qty_seed_indented | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.qty_aprroved_dac_supply | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.disposal_mode_sold | number:'1.2-2' }}
+                            </td>
+                            <td>
+                              {{ row.grandTotals?.disposal_mode_condemned | number:'1.2-2' }}
+                            </td>
+                            <td>-</td>
+                            <td>
+                              {{ row.grandTotals?.balance_qty_seed | number:'1.2-2' }}
+                            </td>
+                            <td>-</td>
+                          </tr>
+                      </tfoot>
+                  </table>
+                  <ng-template #noVarietyData>
+                    <p class="text-center">No Data Found</p>
+                  </ng-template>
+                </div>
+                <ng-template #noVarietyData>
+                  <div class="text-center">
+                    <p>No Data Found</p>
+                  </div>
+                </ng-template>
+                <ng-template #noVarietyData>
+                  <div class="text-center w-100">
+                    <p>No Data Found</p>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

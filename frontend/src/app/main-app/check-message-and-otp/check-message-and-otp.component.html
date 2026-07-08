@@ -1,0 +1,32 @@
+<form [formGroup]="ngForm">
+    <div class="main-inventory">
+        <div class=" change-password-wrapper">
+            <label class="title">Message & OTP</label>
+            <div class="card-inventory ">
+                <div >
+
+                    <label for="req" class="left-heading required">
+                        Mobile Number
+                    </label>
+                </div>
+                <div>
+                    <input type="number" class="form-control input-inventory" formControlName="mnumber"
+                        placeholder="Enter Mobile Number">
+                    <div class="username errorMessage"
+                        *ngIf="submitted ||ngForm.controls['mnumber'].invalid && ngForm.controls['mnumber'].dirty || ngForm.controls['mnumber'].touched">
+                        <span *ngIf=" ngForm.controls['mnumber'].errors?.['required']">
+                            Enter the Mobile Number
+                        </span>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-12 col-md-10 col-lg-10 pt-4 pb-2 buttons-phone col-xl-10">
+                <button class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3" (click)="checkMessage(true)">Message </button>
+                <button class="search form-button btn-inventory ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3" (click)="checkMessage(false)">OTP</button>
+                
+            </div>
+        </div>
+    </div>
+</form>

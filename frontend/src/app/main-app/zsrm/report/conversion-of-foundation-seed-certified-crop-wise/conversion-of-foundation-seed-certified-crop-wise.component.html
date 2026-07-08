@@ -1,0 +1,199 @@
+<form [formGroup]="ngForm">
+    <div class="row my-4 w-90 mx-0">
+        <div class="col-12 d-flex justify-content-center verticle-content-middle">
+            <div class="main-content-form-wrapper px-0 py-2">
+                <div class="row">
+
+                    <div class="col-12 px-4 mt-2">
+                        <div class="row">
+                            <div class="col-md-10 pl-4 pb-2 pb-md-3">
+                                <span class="heading_notofied">{{reportTitle}}</span>
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+                            <div class="col-md-1 pl-4 pb-2"
+                                style="font: normal normal 600 20px/30px Poppins; letter-spacing: 0px; color: #1C1C1C;">
+                            </div>
+
+
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Year</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <input type="text" class="form-control" formControlName="year_of_indent" readonly>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Season</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+                                    <input type="text" class="form-control" formControlName="season" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4 pt-0 py-2 py-md-0">
+                                <div class="col-12">
+                                    <label for="Crop Group" class="left-heading required">Crop Name</label>
+                                </div>
+                                <div class="col-12 pr-md-0">
+
+                                    <input type="text" class="form-control" formControlName="crop_code" readonly>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3 mt-md-4 buttons-phone">
+                                <button (click)="goBack()"
+                                    class="clear-form-button ml-2 d-inline-flex justify-content-center verticle-content-middle mb-3">
+                                    ← Back
+                                </button>
+
+                                <div class="dropdown float-right export_dropdown">
+                                    <button (click)="myFunction()"
+                                        class="form-button  search ml-2 d-inline-flex justify-content-center verticle-content-middle mb-2 mx-2"
+                                        style="font-size: 87%;">Export To &nbsp;<i class="fa fa-angle-down"
+                                            aria-hidden="true"> </i></button>
+                                    <div id="myDropdown" class="dropdown-content">
+                                        <!-- <a (click)="download()"> <img src="assets\icons\pdf-icon.png" alt=""
+                                                width="20px" height="20px"> PDF</a> -->
+                                        <a (click)="exportexcel()"> <img src="assets\icons\excel.jpg" alt=""
+                                                width="20px" alt=""> Excel</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div _ngcontent-cvx-c131="" class="col-12 px-4">
+                                <hr _ngcontent-cvx-c131="" class="separator m-0">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- *ngIf="rows.length" -->
+                    <div class="container-fluid mt-3">
+
+                        <div class="card shadow-sm">
+                            <div class="list-wrapper px-4 py-3">
+                                <div class="row d-md-flex ">
+                                    <div class="col-11 col-md-11 py-2 d-flex justify-content-center extra-header">
+                                        {{ reportTitle }}
+                                    </div>
+                                    <div class="col-1 col-md-1 py-2 d-flex justify-content-center extra-header">
+                                        Unit: {{ unit }}
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-wrapper">
+                                            <!-- table-hover -->
+                                            <table class="table table-bordered custom-table  mb-0"
+                                                id="fs-download-excel-tables">
+                                                <!--  TABLE HEADER -->
+                                                <thead class="data-row-header text-center">
+                                                    <tr></tr>
+                                                    <tr class="report-info-row">
+                                                        <th colspan="1"></th>
+                                                        <th colspan="2">Year: {{ year }}</th>
+                                                        <th colspan="2">Season: {{ season }}</th>
+                                                        <th colspan="2">Crop Name:
+                                                            {{ngForm.controls['crop_code'].value}}</th>
+                                                        <th colspan="2">Date: {{ today | date:'dd/MM/yyyy' }}</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>S.No.</th>
+                                                        <th>Variety</th>
+                                                        <!-- <th>SPA Code</th> -->
+                                                        <th>SPA Name</th>
+                                                        <th>Sector</th>
+                                                        <th *ngFor="let col of columns">
+                                                            {{ col.label }}
+                                                        </th>
+                                                        <!-- <th class="text-end">Total CS Produced</th> -->
+                                                    </tr>
+
+                                                </thead>
+
+                                                <tbody>
+                                                    <!--  Loop Crops -->
+                                                    <ng-container *ngFor="let crop of rows; let index = index">
+
+                                                        <!--  Loop SPA -->
+                                                        <ng-container *ngFor="let spa of crop?.spa_data; let i = index">
+                                                            <!-- align-middle  -->
+                                                            <tr>
+                                                                <td *ngIf="i === 0"
+                                                                    [attr.rowspan]="(crop?.spa_data?.length || 0) + 1"
+                                                                    class="fw-bold bg-light text-start">
+                                                                    {{ index+1 }}
+                                                                </td>
+                                                                <!-- Crop Name Rowspan -->
+                                                                <td *ngIf="i === 0"
+                                                                    [attr.rowspan]="crop?.spa_data?.length || 1"
+                                                                    class="fw-bold bg-light text-start">
+                                                                    {{ crop?.variety_name }}
+                                                                </td>
+                                                                <td class="text-start">{{ spa?.spa_name }}</td>
+                                                                <td class="text-start">{{ spa?.spa_sector }}</td>
+                                                                <!-- <td class="text-center">{{ spa?.spa_code }}</td> -->
+                                                                <td *ngFor="let col of columns" class="text-center">
+                                                                    {{ spa[col.key] || 0 | number:'1.2-2' }} 
+                                                                </td>
+                                                            </tr>
+
+                                                        </ng-container>
+
+                                                        <!--  Crop Total Row -->
+
+                                                        <tr *ngIf="crop?.spa_data?.length" class="fw-bold">
+                                                            <td colspan="3" class="crop-wise-total text-start">
+                                                                Total ({{ crop?.variety_name }})
+                                                            </td>
+
+                                                            <td class="crop-wise-total text-center"
+                                                                *ngFor="let key of reportColumns.keys">
+                                                                {{((key!='smrAchived')?getTotal(crop?.spa_data, key):crop?.total?.smrAchived) | number:'1.2-2' }}
+                                                            </td>
+
+                                                            <!-- Dynamic Total Column -->
+                                                            <td class="crop-wise-total text-center" *ngIf="paramData.reportType != 'area'">
+                                                                {{ getTotal(crop?.spa_data, reportColumns.totalKey) |
+                                                                number:'1.2-2' }}
+                                                            </td>
+                                                        </tr>
+                                                    </ng-container>
+                                                    <!--  No Data Row -->
+
+                                                </tbody>
+
+                                                <tfoot *ngIf="rows.length > 0">
+                                                    <tr class="grand-total-row">
+
+                                                        <td colspan="4" class="text-end">
+                                                            GRAND TOTAL (All Variety)
+                                                        </td>
+
+                                                        <td class="text-center" *ngFor="let key of reportColumns.keys">
+                                                            {{((key!=='smrAchived')?grand_total?.[key]:grandTotal?.smrAchived)| number:'1.2-2' }}
+                                                        </td>
+
+                                                        <td class="text-center" *ngIf="paramData.reportType != 'area'">
+                                                            {{grandTotal?.total | number:'1.2-2' }}
+                                                        </td>
+
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!--  No Data Row -->
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
